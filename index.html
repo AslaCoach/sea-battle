@@ -152,6 +152,12 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 .armor-btn.selected { background: var(--bg-info); border-color: #378ADD; }
 .weapon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .hint { font-size: 11px; color: var(--text-tertiary); margin-top: 6px; line-height: 1.5; }
+.map-wrap { background: #0B1D2E; border-radius: var(--r-md); overflow: hidden; cursor: pointer; }
+.map-wrap svg { display: block; width: 100%; }
+.board-list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.board-row { font-size: 12px; padding: 5px 10px; border-radius: var(--r-md); background: var(--bg-secondary); display: flex; align-items: center; gap: 6px; }
+.board-row.good { background: var(--bg-success); color: var(--text-success); }
+.board-row.bad { background: var(--bg-danger); color: #791F1F; }
 @media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
 </style>
 </head>
@@ -230,6 +236,23 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   </div>
 </div>
 
+<div class="card" style="margin-bottom: 12px;">
+  <h3><span class="lbl"><i class="ti ti-map" aria-hidden="true"></i>Battle Map</span><span style="font-size:11px;color:var(--text-tertiary);font-weight:400;">Tap anywhere on the map to move the camera there</span></h3>
+  <div class="map-wrap">
+    <svg id="view-map" viewBox="0 0 800 100" preserveAspectRatio="none">
+      <g id="mapG"></g>
+    </svg>
+  </div>
+  <div class="legend">
+    <span class="key"><span class="swatch" style="background:#534AB7;"></span>Carrier (You)</span>
+    <span class="key"><span class="swatch" style="background:#378ADD;"></span>Escort ships</span>
+    <span class="key"><span class="swatch" style="background:#1D9E75;"></span>Your aircraft</span>
+    <span class="key"><span class="swatch" style="background:#E24B4A;"></span>Enemy ship</span>
+    <span class="key"><span class="swatch" style="background:#EF9F27;"></span>Floating wreck</span>
+    <span class="key"><span class="swatch" style="background:#FFFFFF;opacity:0.3;"></span>What the camera sees now</span>
+  </div>
+</div>
+
 <div class="grid2">
   <div class="card">
     <div id="launch-view">
@@ -304,6 +327,10 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
       <button class="big-btn b-stop" id="car-stop" style="font-size: 13px; padding: 11px;"><i class="ti ti-player-stop" aria-hidden="true"></i>Stop</button>
       <button class="big-btn b-move" id="car-right" style="font-size: 13px; padding: 11px;">Sail Right<i class="ti ti-arrow-big-right" aria-hidden="true"></i></button>
     </div>
+    <div class="sec-title">Boarding party</div>
+    <div class="news" id="board-status">Sail close to an enemy flagship (a big ship) to send Marines aboard.</div>
+    <button class="big-btn" id="board-btn" style="background:#791F1F;color:white;margin-top:6px;" disabled><i class="ti ti-swords" aria-hidden="true"></i>SEND BOARDING PARTY</button>
+    <div id="board-result"></div>
     <div class="sec-title">Rescue and repair deck</div>
     <div class="news" id="repair-status">No sunken aircraft right now.</div>
     <div class="hint">Your battleship, destroyers, and submarine are sailed by AI captains — they hunt the enemy on their own. The supply ship stays close to you. If a plane crashes, sail the carrier to the orange buoy to haul it out — cleaning and reloading takes about 3 minutes.</div>
@@ -380,6 +407,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
     armor: () => { tone(600, 0.15, 'triangle', 0.2); tone(900, 0.15, 'triangle', 0.2, 0.1); },
     haul: () => { tone(120, 0.5, 'sawtooth', 0.18, 0, 240); tone(120, 0.5, 'sawtooth', 0.18, 0.55, 240); noiseSnd(0.3, 700, 0.12, 0.2); },
     ready: () => { tone(659, 0.2, 'triangle', 0.25); tone(880, 0.3, 'triangle', 0.25, 0.18); },
+    charge: () => { tone(300, 0.15, 'square', 0.2); tone(400, 0.15, 'square', 0.2, 0.14); tone(500, 0.2, 'square', 0.22, 0.28); },
   };
 
   /* ================= world constants ================= */
@@ -387,6 +415,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   const H = 450;           // world height
   const WATER = 300;       // waterline y
   const VIEW_W = 800;      // viewport width
+  const MAP_SCALE = 800 / 4000; // battle map strip scale (fixed to world width below)
 
   const SEAS = {
     med:   { name: 'Mediterranean Sea', sky: '#AEDCF7', skyLow: '#D6EEFB', sea: '#2E7CC4', deep: '#1B5A94', sun: '#FFD84D', cloud: '#FFFFFF' },
@@ -425,6 +454,10 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   const JET_TOTAL = 30;
   const HELI_TOTAL = 10;
 
+  const PLAYER_MARINES = 5, PLAYER_MARINE_WIN = 0.9;
+  const ENEMY_GUARDS = 2, ENEMY_GUARD_WIN = 0.01;
+  const BOARD_RANGE = 260;
+
   /* ================= state ================= */
   let seaId = 'med';
   let factionId = 'ethanist';
@@ -453,7 +486,10 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   let lockedId = null;
   let log1 = [], log2 = [];
   let camX = 2000 - VIEW_W / 2;
+  let camTarget = camX;
+  let camShake = 0;
   let followMode = true;
+  let boarding = false;
 
   function sea() { return SEAS[seaId]; }
   function faction() { return FACTIONS[factionId]; }
@@ -503,7 +539,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
     missiles.length = 0; bombs.length = 0; fireRockets.length = 0;
     shots.length = 0; torpedoes.length = 0; effects.length = 0;
     wrecks.length = 0; repairs.length = 0;
-    camX = carrier.x - VIEW_W / 2; followMode = true;
+    camX = carrier.x - VIEW_W / 2; camTarget = camX; camShake = 0; followMode = true;
+    boarding = false;
     const ef = enemyF();
     log1 = [
       { text: '6 ' + ef.small + 's are sailing toward our fleet!', cls: 'bad' },
@@ -897,6 +934,8 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
     updateNames();
     updateHud();
     updateRepairUI();
+    document.getElementById('board-result').innerHTML = '';
+    updateBoardUI();
     pushLog('Battle ' + battleNum + ' begins! Good luck, Captain ' + captain + '.', 'good', 1);
   }
 
@@ -936,7 +975,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
         renderTypeList();
       }
     }
-    if (tick % 12 === 0) updateRepairUI();
+    if (tick % 12 === 0) { updateRepairUI(); updateBoardUI(); }
 
     // enemies advance toward carrier and ram
     enemies.forEach(e => {
@@ -957,6 +996,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
         } else {
           carrier.hp = Math.max(0, carrier.hp - RAM_DMG);
           snd.ramHit();
+          camShake = 16;
           pushLog(e.id + ' rammed the carrier! HP -' + RAM_DMG.toLocaleString(), 'bad', 1);
         }
         updateHud();
@@ -1110,7 +1150,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
           b.age = 0;
           const isAtomic = b.kind === 'atomic';
           const R = isAtomic ? 320 : 70;
-          if (isAtomic) snd.atomicBlast(); else snd.boomSmall();
+          if (isAtomic) { snd.atomicBlast(); camShake = 22; } else snd.boomSmall();
           enemies.forEach(e => {
             if (e.hp > 0 && Math.abs(e.x - b.x) < R) {
               damageEnemy(e, isAtomic ? 99 : (e.type === 'big' ? 2 : 99), isAtomic ? 'ATOMIC blast' : 'Bomb', 2);
@@ -1156,10 +1196,15 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
       if (effects[i].age > 16) effects.splice(i, 1);
     }
 
-    // cameras
-    if (followMode) camX = carrier.x - VIEW_W / 2;
+    // cameras (smoothed pan for a more cinematic, real-feeling camera)
+    if (followMode) camTarget = carrier.x - VIEW_W / 2;
+    camTarget = Math.max(0, Math.min(W - VIEW_W, camTarget));
+    camX += (camTarget - camX) * 0.07;
     camX = Math.max(0, Math.min(W - VIEW_W, camX));
-    document.getElementById('use-fleet').setAttribute('transform', 'translate(' + (-camX) + ',0)');
+    if (camShake > 0.4) camShake *= 0.86; else camShake = 0;
+    const shakeX = camShake ? (Math.random() - 0.5) * camShake : 0;
+    const shakeY = camShake ? (Math.random() - 0.5) * camShake * 0.4 : 0;
+    document.getElementById('use-fleet').setAttribute('transform', 'translate(' + (-camX + shakeX) + ',' + shakeY + ')');
     if (fighter) {
       let pcx = Math.max(0, Math.min(W - VIEW_W, fighter.x - VIEW_W / 2));
       let pcy = Math.max(0, Math.min(H - 300, fighter.y - 150));
@@ -1167,12 +1212,26 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
     }
 
     renderWorld();
+    renderMap();
   }
 
   /* ================= renderer (side view) ================= */
   function shipFlag(x, y, color) {
     return '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y - 16) + '" stroke="#3A3A36" stroke-width="1.5"/>' +
       '<rect x="' + x + '" y="' + (y - 16) + '" width="12" height="8" fill="' + color + '"/>';
+  }
+
+  function crewFigures(cx, baseY, count, color, spacing) {
+    let s = '';
+    const sp = spacing || 13;
+    const startX = cx - ((count - 1) * sp) / 2;
+    for (let i = 0; i < count; i++) {
+      const fx = startX + i * sp;
+      const bob = Math.sin(tick * 0.15 + i * 1.7) * 1.1;
+      s += '<circle cx="' + fx + '" cy="' + (baseY - 9 + bob) + '" r="2.6" fill="' + color + '"/>';
+      s += '<rect x="' + (fx - 1.8) + '" y="' + (baseY - 6 + bob) + '" width="3.6" height="6.5" rx="1" fill="' + color + '"/>';
+    }
+    return s;
   }
 
   function drawCarrier(f) {
@@ -1196,6 +1255,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
       const px = x - 150 + i * 46;
       s += '<path d="M ' + px + ' ' + (WATER - 46) + ' l 20 0 l -6 -7 l -10 0 Z" fill="#1D9E75"/>';
     }
+    s += crewFigures(x - 40, WATER - 44, 4, '#FFFFFF');
     const pct = carrier.hp / carrier.maxHp;
     if (pct <= 0.5 && !defeatShown) {
       const fl = 0.5 + 0.5 * Math.abs(Math.sin(tick * 0.4));
@@ -1216,6 +1276,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
       s += '<rect x="' + (x + 55) + '" y="' + (WATER - 34) + '" width="34" height="12" fill="#3F4650"/><line x1="' + (x + 89) + '" y1="' + (WATER - 28) + '" x2="' + (x + 120) + '" y2="' + (WATER - 34) + '" stroke="#3F4650" stroke-width="4"/>';
       s += '<line x1="' + x + '" y1="' + (WATER - 48) + '" x2="' + x + '" y2="' + (WATER - 66) + '" stroke="#3F4650" stroke-width="2"/>';
       s += shipFlag(x, WATER - 66, f.flag);
+      s += crewFigures(x, WATER - 22, 3, '#E8ECEF');
       s += '<text x="' + x + '" y="' + (WATER + 30) + '" font-size="11" fill="#FFFFFF" opacity="0.9" text-anchor="middle">' + f.prefix + ' ' + s0.name + ' · Battleship</text>';
     } else if (s0.kind === 'destroyer') {
       s += '<path d="M ' + (x - 115) + ' ' + (WATER - 18) + ' L ' + (x + 118) + ' ' + (WATER - 18) + ' L ' + (x + 95) + ' ' + (WATER + 12) + ' L ' + (x - 95) + ' ' + (WATER + 12) + ' Z" fill="#66707C" stroke="#3F4650" stroke-width="1.2"/>';
@@ -1223,6 +1284,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
       s += '<rect x="' + (x - 70) + '" y="' + (WATER - 27) + '" width="24" height="9" fill="#3F4650"/><line x1="' + (x - 70) + '" y1="' + (WATER - 23) + '" x2="' + (x - 92) + '" y2="' + (WATER - 27) + '" stroke="#3F4650" stroke-width="3"/>';
       s += '<line x1="' + (x + 8) + '" y1="' + (WATER - 38) + '" x2="' + (x + 14) + '" y2="' + (WATER - 56) + '" stroke="#3F4650" stroke-width="2"/>';
       s += shipFlag(x + 14, WATER - 56, f.flag);
+      s += crewFigures(x, WATER - 18, 2, '#E8ECEF');
       s += '<text x="' + x + '" y="' + (WATER + 28) + '" font-size="11" fill="#FFFFFF" opacity="0.9" text-anchor="middle">' + f.prefix + ' ' + s0.name + ' · Destroyer</text>';
     } else if (s0.kind === 'supply') {
       s += '<path d="M ' + (x - 105) + ' ' + (WATER - 24) + ' L ' + (x + 105) + ' ' + (WATER - 24) + ' L ' + (x + 88) + ' ' + (WATER + 12) + ' L ' + (x - 88) + ' ' + (WATER + 12) + ' Z" fill="#707A68" stroke="#4A5244" stroke-width="1.2"/>';
@@ -1231,6 +1293,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
       s += '<rect x="' + (x - 9) + '" y="' + (WATER - 40) + '" width="28" height="16" fill="#1D9E75"/>';
       s += '<rect x="' + (x + 55) + '" y="' + (WATER - 52) + '" width="8" height="28" fill="#4A5244"/><line x1="' + (x + 59) + '" y1="' + (WATER - 52) + '" x2="' + (x + 30) + '" y2="' + (WATER - 44) + '" stroke="#4A5244" stroke-width="2"/>';
       s += shipFlag(x + 80, WATER - 30, f.flag);
+      s += crewFigures(x - 20, WATER - 24, 2, '#F5E6C8');
       s += '<text x="' + x + '" y="' + (WATER + 28) + '" font-size="11" fill="#FFFFFF" opacity="0.9" text-anchor="middle">' + f.prefix + ' ' + s0.name + ' · Supply Ship</text>';
     } else if (s0.kind === 'sub') {
       const y = WATER + 82;
@@ -1238,6 +1301,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
       s += '<rect x="' + (x - 14) + '" y="' + (y - 36) + '" width="30" height="18" rx="3" fill="#31404F" stroke="#1E2A36"/>';
       s += '<line x1="' + (x + 1) + '" y1="' + (y - 36) + '" x2="' + (x + 1) + '" y2="' + (y - 48) + '" stroke="#1E2A36" stroke-width="2"/>';
       s += '<circle cx="' + (x - 60) + '" cy="' + y + '" r="4" fill="#9FE1CB" opacity="0.8"/>';
+      s += crewFigures(x + 1, y - 40, 1, '#CFE8F7', 0);
       s += '<text x="' + x + '" y="' + (y + 38) + '" font-size="11" fill="#CFE8F7" opacity="0.85" text-anchor="middle">' + f.prefix + ' ' + s0.name + ' · Submarine</text>';
     }
     return s;
@@ -1268,6 +1332,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
       s += '<rect x="-60" y="-26" width="14" height="8" fill="' + ef.accent + '"/>';
     }
     s += '</g>';
+    s += crewFigures(x, e.type === 'big' ? WATER - 18 : WATER - 12, e.type === 'big' ? 4 : 2, ef.accent);
     if (e.burning) {
       const fl = 0.6 + 0.4 * Math.abs(Math.sin(tick * 0.4));
       s += '<circle cx="' + x + '" cy="' + (WATER - 30) + '" r="14" fill="#EF9F27" opacity="' + fl + '"/>';
@@ -1415,6 +1480,143 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
     document.getElementById('worldG').innerHTML = s;
   }
 
+  function renderMap() {
+    const f = faction();
+    let s = '';
+    s += '<rect x="0" y="0" width="800" height="100" fill="#0B1D2E"/>';
+    for (let wx = 0; wx <= W; wx += 500) {
+      const mx = wx * MAP_SCALE;
+      s += '<line x1="' + mx + '" y1="14" x2="' + mx + '" y2="92" stroke="#1F3A52" stroke-width="1"/>';
+      s += '<text x="' + mx + '" y="10" font-size="8" fill="#5E88A8" text-anchor="middle">' + wx + 'm</text>';
+    }
+    s += '<line x1="0" y1="70" x2="800" y2="70" stroke="#2F5470" stroke-width="1"/>';
+
+    const camMx = camX * MAP_SCALE;
+    const camMw = VIEW_W * MAP_SCALE;
+    s += '<rect x="' + camMx + '" y="16" width="' + camMw + '" height="60" fill="#FFFFFF" opacity="0.12" stroke="#FFFFFF" stroke-width="1" stroke-dasharray="3 3"/>';
+
+    wrecks.forEach(wk => {
+      const mx = wk.x * MAP_SCALE;
+      s += '<circle cx="' + mx + '" cy="70" r="3" fill="#EF9F27"/>';
+    });
+
+    escorts.forEach(e0 => {
+      const mx = e0.x * MAP_SCALE;
+      const y = e0.kind === 'sub' ? 82 : 70;
+      s += '<circle cx="' + mx + '" cy="' + y + '" r="4" fill="#378ADD" stroke="#0C2E4E" stroke-width="1"/>';
+      s += '<text x="' + mx + '" y="' + (y - 8) + '" font-size="8" fill="#BEE0FF" text-anchor="middle">' + e0.name + '</text>';
+    });
+
+    enemies.forEach(e => {
+      if (e.hp <= 0) return;
+      const mx = e.x * MAP_SCALE;
+      const r = e.type === 'big' ? 6 : 3.2;
+      s += '<circle cx="' + mx + '" cy="70" r="' + r + '" fill="#E24B4A" stroke="#501313" stroke-width="1"/>';
+      if (e.type === 'big') s += '<text x="' + mx + '" y="90" font-size="8" fill="#FFC9C0" text-anchor="middle">HP ' + e.hp + '</text>';
+    });
+
+    const cmx = carrier.x * MAP_SCALE;
+    s += '<line x1="' + cmx + '" y1="18" x2="' + cmx + '" y2="86" stroke="#7F77DD" stroke-width="1" opacity="0.5"/>';
+    s += '<path d="M ' + (cmx - 6) + ' 70 L ' + (cmx + 6) + ' 70 L ' + cmx + ' 58 Z" fill="' + f.flag + '" stroke="#26215C" stroke-width="1"/>';
+    s += '<text x="' + cmx + '" y="52" font-size="9" fill="#D9D6FF" text-anchor="middle" font-weight="600">You</text>';
+
+    if (fighter) {
+      const fmx = fighter.x * MAP_SCALE;
+      s += '<circle cx="' + fmx + '" cy="40" r="3" fill="#1D9E75"/>';
+    }
+
+    document.getElementById('mapG').innerHTML = s;
+  }
+
+  /* ================= boarding party ================= */
+  function findBoardTarget() {
+    return enemies.find(e => e.hp > 0 && e.type === 'big' && Math.abs(e.x - carrier.x) < BOARD_RANGE);
+  }
+
+  function updateBoardUI() {
+    const btn = document.getElementById('board-btn');
+    const status = document.getElementById('board-status');
+    if (!btn) return;
+    if (defeatShown || victoryShown || boarding) { btn.disabled = true; return; }
+    const tgt = findBoardTarget();
+    if (tgt) {
+      btn.disabled = false;
+      status.innerHTML = '<div class="item good"><i class="ti ti-anchor" aria-hidden="true"></i> ' + tgt.id + ' is alongside — ready to board!</div>';
+    } else {
+      btn.disabled = true;
+      status.innerHTML = '<div class="item">Sail close to an enemy flagship (a big ship) to send Marines aboard.</div>';
+    }
+  }
+
+  function boardEnemy() {
+    const tgt = findBoardTarget();
+    if (!tgt || boarding || defeatShown) return;
+    boarding = true;
+    document.getElementById('board-btn').disabled = true;
+    snd.charge();
+    pushLog('Boarding party charging onto ' + tgt.id + '!', 'warn', 1);
+
+    const rows = [];
+    for (let i = 1; i <= PLAYER_MARINES; i++) rows.push({ side: 'us', name: 'Marine ' + i, chance: PLAYER_MARINE_WIN, won: null });
+    for (let i = 1; i <= ENEMY_GUARDS; i++) rows.push({ side: 'them', name: 'Enemy Guard ' + i, chance: ENEMY_GUARD_WIN, won: null });
+
+    const box = document.getElementById('board-result');
+    box.innerHTML = '<div class="board-list" id="board-list"></div>';
+    const list = document.getElementById('board-list');
+    rows.forEach((r, idx) => {
+      const row = document.createElement('div');
+      row.className = 'board-row';
+      row.id = 'brow-' + idx;
+      row.innerHTML = '<span class="swatch" style="background:' + (r.side === 'us' ? '#378ADD' : '#A32D2D') + ';"></span>' +
+        (r.side === 'us' ? 'Our ' : 'Enemy ') + r.name + ' — dueling…';
+      list.appendChild(row);
+    });
+
+    rows.forEach((r, idx) => {
+      setTimeout(() => {
+        r.won = Math.random() < r.chance;
+        const el = document.getElementById('brow-' + idx);
+        if (!el) return;
+        el.classList.add(r.won ? 'good' : 'bad');
+        el.innerHTML = '<span class="swatch" style="background:' + (r.side === 'us' ? '#378ADD' : '#A32D2D') + ';"></span>' +
+          (r.side === 'us' ? 'Our ' : 'Enemy ') + r.name + (r.won ? ' wins the duel!' : ' is beaten back.');
+        if (idx === rows.length - 1) {
+          setTimeout(() => finishBoarding(tgt, rows), 500);
+        }
+      }, 220 * (idx + 1));
+    });
+  }
+
+  function finishBoarding(tgt, rows) {
+    const ourWins = rows.filter(r => r.side === 'us' && r.won).length;
+    const theirWins = rows.filter(r => r.side === 'them' && r.won).length;
+    const weWon = ourWins >= theirWins;
+    const box = document.getElementById('board-result');
+    const verdict = document.createElement('div');
+    if (weWon && tgt.hp > 0) {
+      verdict.className = 'victory';
+      verdict.style.marginTop = '8px';
+      verdict.innerHTML = '<span class="victory-icon"><i class="ti ti-flag" aria-hidden="true"></i></span>' +
+        '<div class="head">Boarding successful! We captured ' + tgt.id + '!</div>' +
+        '<div class="subline">' + ourWins + ' of our Marines won their duels versus ' + theirWins + ' of theirs.</div>';
+      snd.ready();
+      damageEnemy(tgt, 99, 'Our boarding party', 1);
+      score += 5;
+      updateHud();
+    } else {
+      verdict.className = 'defeat';
+      verdict.style.marginTop = '8px';
+      verdict.innerHTML = '<span class="defeat-icon"><i class="ti ti-shield" aria-hidden="true"></i></span>' +
+        '<div class="head">Boarding failed — our Marines retreated!</div>' +
+        '<div class="subline">Regroup and try again.</div>';
+      snd.block();
+      pushLog('Our boarding party retreated from ' + tgt.id + '.', 'bad', 1);
+    }
+    box.appendChild(verdict);
+    boarding = false;
+    setTimeout(() => { box.innerHTML = ''; updateBoardUI(); }, 4000);
+  }
+
   /* ================= events ================= */
   document.getElementById('launch-btn').addEventListener('click', launchFighter);
   document.getElementById('shoot-btn').addEventListener('click', shootMissile);
@@ -1448,6 +1650,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 
   document.getElementById('cannon-btn').addEventListener('click', carrierCannons);
   document.getElementById('shipmissile-btn').addEventListener('click', carrierShipMissile);
+  document.getElementById('board-btn').addEventListener('click', boardEnemy);
   document.getElementById('car-left').addEventListener('click', () => { if (!defeatShown) carrier.vx = -armor().speed; });
   document.getElementById('car-right').addEventListener('click', () => { if (!defeatShown) carrier.vx = armor().speed; });
   document.getElementById('car-stop').addEventListener('click', () => { carrier.vx = 0; });
@@ -1459,11 +1662,17 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
   });
   document.getElementById('pan-left').addEventListener('click', () => {
     followMode = false; followBtn.classList.remove('on');
-    camX = Math.max(0, camX - 200);
+    camTarget = Math.max(0, camTarget - 220);
   });
   document.getElementById('pan-right').addEventListener('click', () => {
     followMode = false; followBtn.classList.remove('on');
-    camX = Math.min(W - VIEW_W, camX + 200);
+    camTarget = Math.min(W - VIEW_W, camTarget + 220);
+  });
+  document.getElementById('view-map').addEventListener('click', (ev) => {
+    const rect = ev.currentTarget.getBoundingClientRect();
+    const relX = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+    followMode = false; followBtn.classList.remove('on');
+    camTarget = Math.max(0, Math.min(W - VIEW_W, relX * W - VIEW_W / 2));
   });
 
   document.getElementById('sel-sea').addEventListener('change', e => {
