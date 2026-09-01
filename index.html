@@ -3,317 +3,317 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sea Battle · USS Liberty Command Bridge</title>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.34.0/dist/tabler-icons.min.css">
+<title>Sea Battle · Command Bridge</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.34.0/iconfont/tabler-icons.min.css">
 <style>
 :root {
-  --color-background-primary: #ffffff;
-  --color-background-secondary: #f5f4ed;
-  --color-background-tertiary: #e8e6db;
-  --color-background-success: #EAF3DE;
-  --color-background-info: #E6F1FB;
-  --color-background-warning: #FAEEDA;
-  --color-background-danger: #FCEBEB;
-  --color-text-primary: #1a1a17;
-  --color-text-secondary: #5F5E5A;
-  --color-text-tertiary: #888780;
-  --color-text-success: #27500A;
-  --color-text-info: #0C447C;
-  --color-text-warning: #854F0B;
-  --color-text-danger: #791F1F;
-  --color-border-tertiary: rgba(0,0,0,0.1);
-  --color-border-secondary: rgba(0,0,0,0.2);
-  --border-radius-md: 8px;
-  --border-radius-lg: 12px;
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f4ed;
+  --bg-tertiary: #e8e6db;
+  --bg-success: #EAF3DE;
+  --bg-info: #E6F1FB;
+  --bg-danger: #FCEBEB;
+  --text-primary: #1a1a17;
+  --text-secondary: #5F5E5A;
+  --text-tertiary: #888780;
+  --text-success: #27500A;
+  --border-light: rgba(0,0,0,0.1);
+  --border-mid: rgba(0,0,0,0.2);
+  --r-md: 8px;
+  --r-lg: 12px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--color-text-primary);
-  background: #faf9f4;
-  padding: 24px 16px;
+  font-size: 16px; line-height: 1.6; color: var(--text-primary);
+  background: #faf9f4; padding: 20px 14px;
 }
-.page { max-width: 780px; margin: 0 auto; }
+.page { max-width: 980px; margin: 0 auto; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 button { font-family: inherit; }
+select {
+  font-family: inherit; font-size: 13px; font-weight: 500;
+  padding: 6px 10px; border-radius: var(--r-md);
+  border: 0.5px solid var(--border-mid); background: var(--bg-primary);
+  color: var(--text-primary); cursor: pointer;
+}
 input[type="range"] {
   -webkit-appearance: none; appearance: none;
-  height: 4px; background: var(--color-background-tertiary);
-  border-radius: 999px; outline: none;
+  height: 4px; background: var(--bg-tertiary); border-radius: 999px; outline: none;
 }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none; appearance: none;
-  width: 18px; height: 18px; border-radius: 50%;
-  background: var(--color-text-primary); cursor: pointer; border: none;
+  width: 18px; height: 18px; border-radius: 50%; background: var(--text-primary); cursor: pointer; border: none;
 }
-input[type="range"]::-moz-range-thumb {
-  width: 18px; height: 18px; border-radius: 50%;
-  background: var(--color-text-primary); cursor: pointer; border: none;
-}
-.k3-top { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 12px; gap: 10px; flex-wrap: wrap; }
-.k3-title { font-size: 22px; font-weight: 500; }
-.k3-sub { font-size: 13px; color: var(--color-text-secondary); margin-top: 2px; }
-.k3-status { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
-.k3-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 12px; border-radius: 999px; font-weight: 500; }
-.k3-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
-.k3-newbattle-pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 12px; border-radius: 999px; font-weight: 500; background: var(--color-background-primary); color: var(--color-text-primary); border: 0.5px solid var(--color-border-secondary); cursor: pointer; font-family: inherit; }
-.k3-newbattle-pill:hover { background: var(--color-background-secondary); }
-.k3-mute-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: var(--color-background-primary); color: var(--color-text-primary); border: 0.5px solid var(--color-border-secondary); cursor: pointer; font-size: 15px; }
-.k3-mute-btn:hover { background: var(--color-background-secondary); }
-.k3-mute-btn.muted { color: var(--color-text-tertiary); }
-.k3-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; }
-.k3-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 14px 16px; }
-.k3-card h3 { margin: 0 0 10px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; justify-content: space-between; }
-.k3-card h3 .lbl { display: inline-flex; align-items: center; gap: 8px; color: var(--color-text-primary); }
-.k3-ocean { background: #E6F1FB; border-radius: var(--border-radius-md); padding: 4px; }
-.k3-legend { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; font-size: 12px; color: var(--color-text-secondary); margin-top: 8px; }
-.k3-key { display: inline-flex; align-items: center; gap: 5px; }
-.k3-swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
-.k3-launch-cta { background: #EAF3DE; border: 1px solid #97C459; border-radius: var(--border-radius-md); padding: 12px; text-align: center; }
-.k3-launch-cta .head { font-size: 13px; font-weight: 500; color: #27500A; margin-bottom: 8px; }
-.k3-big-btn { width: 100%; padding: 14px; font-size: 15px; font-weight: 500; border-radius: var(--border-radius-md); border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .1s, filter .15s; font-family: inherit; }
-.k3-big-btn:hover { filter: brightness(0.95); }
-.k3-big-btn:active { transform: scale(0.97); }
-.k3-big-btn:disabled { background: var(--color-background-tertiary) !important; color: var(--color-text-tertiary) !important; cursor: not-allowed; filter: none; }
-.k3-btn-launch { background: #1D9E75; color: white; }
-.k3-btn-shoot { background: #E24B4A; color: white; }
-.k3-btn-bomb { background: #444441; color: white; }
-.k3-btn-fire { background: #BA7517; color: white; }
-.k3-btn-lock { background: #EF9F27; color: white; }
-.k3-btn-home { background: #378ADD; color: white; }
-.k3-btn-again { background: #534AB7; color: white; }
-.k3-btn-atomic { background: #4B1528; color: #F4C0D1; }
-.k3-btn-cannon { background: #185FA5; color: white; }
-.k3-btn-ship-missile { background: #26215C; color: white; }
-.k3-btn-move { background: var(--color-background-primary); color: var(--color-text-primary); border: 0.5px solid var(--color-border-secondary); }
-.k3-btn-move:hover { background: var(--color-background-secondary); }
-.k3-btn-stop { background: #FCEBEB; color: #791F1F; border: 0.5px solid #E24B4A; }
-.k3-deck-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
-.k3-deck-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 9px 12px; background: var(--color-background-secondary); border-radius: var(--border-radius-md); cursor: pointer; border: 2px solid transparent; }
-.k3-deck-item.armed { background: #E6F1FB; border-color: #378ADD; }
-.k3-deck-item .nm { font-weight: 500; }
-.k3-deck-item .typ { color: var(--color-text-secondary); font-size: 12px; }
-.k3-stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
-.k3-stat { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 6px 8px; text-align: center; }
-.k3-stat .k { font-size: 11px; color: var(--color-text-secondary); }
-.k3-stat .v { font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; margin-top: 1px; }
-.k3-bar { height: 8px; background: var(--color-background-tertiary); border-radius: 999px; overflow: hidden; }
-.k3-bar > i { display: block; height: 100%; border-radius: 999px; transition: width .25s; }
-.k3-fuel-wrap { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 7px 12px; margin-bottom: 10px; }
-.k3-fuel-wrap .row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
-.k3-action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
-.k3-dpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-.k3-dpad button { padding: 12px 4px; font-size: 13px; font-weight: 500; border-radius: var(--border-radius-md); border: 0.5px solid var(--color-border-secondary); background: var(--color-background-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; font-family: inherit; }
-.k3-dpad button:hover { background: var(--color-background-secondary); }
-.k3-dpad button:active { transform: scale(0.94); }
-.k3-dpad .empty { visibility: hidden; }
-.k3-dpad .center { display: flex; align-items: center; justify-content: center; }
-.k3-dpad .center-info { background: var(--color-background-secondary); border: 0.5px solid var(--color-border-tertiary); display: flex; align-items: center; justify-content: center; color: var(--color-text-secondary); font-size: 11px; padding: 8px; border-radius: var(--border-radius-md); }
-.k3-speed { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 7px 12px; margin-bottom: 10px; }
-.k3-speed-row { display: flex; align-items: center; gap: 10px; }
-.k3-speed-row .lab { font-size: 12px; font-weight: 500; min-width: 50px; }
-.k3-speed-row input { flex: 1; }
-.k3-speed-row .v { font-size: 12px; font-weight: 500; min-width: 70px; text-align: right; }
-.k3-news { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; font-size: 12px; line-height: 1.6; max-height: 88px; overflow: hidden; }
-.k3-news .item.good { color: #1D9E75; font-weight: 500; }
-.k3-news .item.warn { color: #BA7517; }
-.k3-news .item.bad { color: #A32D2D; font-weight: 500; }
-.k3-victory { background: #EAF3DE; border: 2px solid #97C459; border-radius: var(--border-radius-md); padding: 14px; text-align: center; margin-bottom: 12px; }
-.k3-victory-icon { font-size: 28px; color: #639922; display: block; margin-bottom: 4px; }
-.k3-victory .head { font-size: 16px; font-weight: 500; color: #27500A; margin-bottom: 4px; }
-.k3-victory .sub { font-size: 13px; color: #3B6D11; margin-bottom: 10px; }
-.k3-defeat { background: #FCEBEB; border: 2px solid #E24B4A; border-radius: var(--border-radius-md); padding: 14px; text-align: center; margin-bottom: 12px; }
-.k3-defeat-icon { font-size: 28px; color: #A32D2D; display: block; margin-bottom: 4px; }
-.k3-defeat .head { font-size: 16px; font-weight: 500; color: #791F1F; margin-bottom: 4px; }
-.k3-defeat .sub { font-size: 13px; color: #A32D2D; margin-bottom: 10px; }
-.k3-cmd-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: start; }
-.k3-cmd-section-title { font-size: 11px; color: var(--color-text-secondary); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
-.k3-hp-wrap { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; margin-bottom: 10px; }
-.k3-hp-wrap .row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 4px; }
-.k3-weapon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.k3-armor-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 14px; }
-.k3-agent-wrap { margin-top: 14px; padding-top: 12px; border-top: 0.5px solid var(--color-border-tertiary); display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; align-items: center; }
-.k3-btn-agent { background: #2C2C2A; color: #F1EFE8; }
-.k3-general-status { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; font-size: 13px; }
-.k3-general-status .row { display: flex; justify-content: space-between; margin: 2px 0; }
-@media (max-width: 640px) { .k3-agent-wrap { grid-template-columns: 1fr; } }
-.k3-armor-btn { padding: 10px 6px; font-size: 12px; font-weight: 500; border-radius: var(--border-radius-md); border: 2px solid transparent; background: var(--color-background-secondary); cursor: pointer; text-align: center; font-family: inherit; }
-.k3-armor-btn .nm { display: block; font-size: 12px; font-weight: 500; }
-.k3-armor-btn .ds { display: block; font-size: 10px; color: var(--color-text-secondary); margin-top: 2px; line-height: 1.3; }
-.k3-armor-btn:hover { background: var(--color-background-tertiary); }
-.k3-armor-btn.selected { background: #E6F1FB; border-color: #378ADD; }
-@media (max-width: 640px) {
-  .k3-grid, .k3-cmd-grid { grid-template-columns: 1fr; }
-}
+input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--text-primary); cursor: pointer; border: none; }
+
+.top { display: flex; align-items: center; justify-content: space-between; padding: 0 4px 10px; gap: 10px; flex-wrap: wrap; }
+.title { font-size: 22px; font-weight: 500; }
+.sub { font-size: 13px; color: var(--text-secondary); margin-top: 2px; }
+.status { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 12px; border-radius: 999px; font-weight: 500; }
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 999px; background: var(--bg-primary); color: var(--text-primary); border: 0.5px solid var(--border-mid); cursor: pointer; font-size: 15px; }
+.icon-btn:hover { background: var(--bg-secondary); }
+.icon-btn.muted { color: var(--text-tertiary); }
+.pill-btn { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; padding: 4px 12px; border-radius: 999px; font-weight: 500; background: var(--bg-primary); color: var(--text-primary); border: 0.5px solid var(--border-mid); cursor: pointer; }
+.pill-btn:hover { background: var(--bg-secondary); }
+
+.card { background: var(--bg-primary); border: 0.5px solid var(--border-light); border-radius: var(--r-lg); padding: 14px 16px; }
+.card h3 { margin: 0 0 10px; font-size: 14px; font-weight: 500; display: flex; align-items: center; gap: 8px; justify-content: space-between; flex-wrap: wrap; }
+.card h3 .lbl { display: inline-flex; align-items: center; gap: 8px; color: var(--text-primary); }
+
+.setup-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+.setup-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+
+.viewport-wrap { background: #06131F; border-radius: var(--r-md); overflow: hidden; }
+.viewport-wrap svg { display: block; width: 100%; }
+.view-caption { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--text-secondary); margin: 8px 0 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+.cam-controls { display: flex; gap: 6px; }
+.cam-btn { padding: 4px 12px; font-size: 12px; font-weight: 500; border-radius: var(--r-md); border: 0.5px solid var(--border-mid); background: var(--bg-primary); cursor: pointer; }
+.cam-btn:hover { background: var(--bg-secondary); }
+.cam-btn.on { background: var(--bg-info); border-color: #378ADD; }
+
+.legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; font-size: 12px; color: var(--text-secondary); margin-top: 8px; }
+.key { display: inline-flex; align-items: center; gap: 5px; }
+.swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+
+.launch-cta { background: #EAF3DE; border: 1px solid #97C459; border-radius: var(--r-md); padding: 12px; text-align: center; }
+.launch-cta .head { font-size: 13px; font-weight: 500; color: #27500A; margin-bottom: 8px; }
+.big-btn { width: 100%; padding: 14px; font-size: 15px; font-weight: 500; border-radius: var(--r-md); border: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .1s, filter .15s; }
+.big-btn:hover { filter: brightness(0.95); }
+.big-btn:active { transform: scale(0.97); }
+.big-btn:disabled { background: var(--bg-tertiary) !important; color: var(--text-tertiary) !important; cursor: not-allowed; filter: none; }
+.b-launch { background: #1D9E75; color: white; }
+.b-shoot { background: #E24B4A; color: white; }
+.b-bomb { background: #444441; color: white; }
+.b-fire { background: #BA7517; color: white; }
+.b-lock { background: #EF9F27; color: white; }
+.b-home { background: #378ADD; color: white; }
+.b-again { background: #534AB7; color: white; }
+.b-atomic { background: #4B1528; color: #F4C0D1; }
+.b-cannon { background: #185FA5; color: white; }
+.b-shipmissile { background: #26215C; color: white; }
+.b-move { background: var(--bg-primary); color: var(--text-primary); border: 0.5px solid var(--border-mid); }
+.b-move:hover { background: var(--bg-secondary); }
+.b-stop { background: #FCEBEB; color: #791F1F; border: 0.5px solid #E24B4A; }
+
+.type-list { display: flex; flex-direction: column; gap: 6px; margin: 10px 0; }
+.type-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; padding: 9px 12px; background: var(--bg-secondary); border-radius: var(--r-md); cursor: pointer; border: 2px solid transparent; }
+.type-item.armed { background: var(--bg-info); border-color: #378ADD; }
+.type-item .nm { font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+.type-item .typ { color: var(--text-secondary); font-size: 12px; }
+
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.stat { background: var(--bg-secondary); border-radius: var(--r-md); padding: 6px 8px; text-align: center; }
+.stat .k { font-size: 11px; color: var(--text-secondary); }
+.stat .v { font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; margin-top: 1px; }
+.bar { height: 8px; background: var(--bg-tertiary); border-radius: 999px; overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 999px; transition: width .25s; }
+.fuel-wrap { background: var(--bg-secondary); border-radius: var(--r-md); padding: 7px 12px; margin-bottom: 10px; }
+.fuel-wrap .row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 8px; }
+.dpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.dpad button { padding: 12px 4px; font-size: 13px; font-weight: 500; border-radius: var(--r-md); border: 0.5px solid var(--border-mid); background: var(--bg-primary); cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; }
+.dpad button:hover { background: var(--bg-secondary); }
+.dpad button:active { transform: scale(0.94); }
+.dpad .empty { visibility: hidden; }
+.dpad .center-info { background: var(--bg-secondary); border: 0.5px solid var(--border-light); display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 11px; padding: 8px; border-radius: var(--r-md); }
+.speed { background: var(--bg-secondary); border-radius: var(--r-md); padding: 7px 12px; margin-bottom: 10px; }
+.speed-row { display: flex; align-items: center; gap: 10px; }
+.speed-row .lab { font-size: 12px; font-weight: 500; min-width: 50px; }
+.speed-row input { flex: 1; }
+.speed-row .v { font-size: 12px; font-weight: 500; min-width: 70px; text-align: right; }
+.news { background: var(--bg-secondary); border-radius: var(--r-md); padding: 8px 12px; font-size: 12px; line-height: 1.6; max-height: 92px; overflow: hidden; }
+.news .item.good { color: #1D9E75; font-weight: 500; }
+.news .item.warn { color: #BA7517; }
+.news .item.bad { color: #A32D2D; font-weight: 500; }
+.sec-title { font-size: 11px; color: var(--text-secondary); margin: 8px 0 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.victory { background: #EAF3DE; border: 2px solid #97C459; border-radius: var(--r-md); padding: 14px; text-align: center; margin-bottom: 12px; }
+.victory-icon { font-size: 28px; color: #639922; display: block; margin-bottom: 4px; }
+.victory .head { font-size: 16px; font-weight: 500; color: #27500A; margin-bottom: 4px; }
+.victory .subline { font-size: 13px; color: #3B6D11; margin-bottom: 10px; }
+.defeat { background: #FCEBEB; border: 2px solid #E24B4A; border-radius: var(--r-md); padding: 14px; text-align: center; margin-bottom: 12px; }
+.defeat-icon { font-size: 28px; color: #A32D2D; display: block; margin-bottom: 4px; }
+.defeat .head { font-size: 16px; font-weight: 500; color: #791F1F; margin-bottom: 4px; }
+.defeat .subline { font-size: 13px; color: #A32D2D; margin-bottom: 10px; }
+
+.hp-wrap { background: var(--bg-secondary); border-radius: var(--r-md); padding: 8px 12px; margin-bottom: 10px; }
+.hp-wrap .row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 4px; }
+.armor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 6px; margin-bottom: 12px; }
+.armor-btn { padding: 9px 6px; font-size: 12px; font-weight: 500; border-radius: var(--r-md); border: 2px solid transparent; background: var(--bg-secondary); cursor: pointer; text-align: center; }
+.armor-btn .nm { display: block; font-size: 12px; font-weight: 500; }
+.armor-btn .ds { display: block; font-size: 10px; color: var(--text-secondary); margin-top: 2px; line-height: 1.3; }
+.armor-btn:hover { background: var(--bg-tertiary); }
+.armor-btn.selected { background: var(--bg-info); border-color: #378ADD; }
+.weapon-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.hint { font-size: 11px; color: var(--text-tertiary); margin-top: 6px; line-height: 1.5; }
+@media (max-width: 680px) { .grid2 { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
 <div class="page">
-<h2 class="sr-only">Kid-friendly sea battle. Launch planes, move the carrier, choose armor, fire ship weapons, and defeat the Carthaginian fleet with sound effects.</h2>
+<h2 class="sr-only">Kid-friendly sea battle in side view. Choose your country, sea, and enemy. Launch jets and helicopters from the carrier, watch the AI fleet fight, and defend against the Carthaginians or the Dark Soldiers.</h2>
 
-<div class="k3-top">
+<div class="top">
   <div>
-    <div class="k3-title">Sea Battle · Command Bridge</div>
-    <div class="k3-sub"><span id="k3-captain">Captain Jamie</span>'s fleet vs the Carthaginian navy!</div>
+    <div class="title">Sea Battle · Command Bridge</div>
+    <div class="sub"><span id="captain">Captain Jamie</span> of the <span id="faction-name">Ethanist Empire</span> vs <span id="enemy-name">the Carthaginians</span>!</div>
   </div>
-  <div class="k3-status">
-    <span class="k3-pill" id="k3-fleet-pill" style="background: var(--color-background-success); color: var(--color-text-success);"><span class="k3-dot" style="background: var(--color-text-success);"></span>Fleet ready</span>
-    <span class="k3-pill" id="k3-active" style="background: var(--color-background-secondary); color: var(--color-text-secondary);">No planes flying</span>
-    <button class="k3-mute-btn" id="k3-mute-btn" aria-label="Toggle sound"><i class="ti ti-volume" id="k3-mute-icon" aria-hidden="true"></i></button>
-    <button class="k3-newbattle-pill" id="k3-newbattle"><i class="ti ti-refresh" aria-hidden="true"></i>New Battle</button>
+  <div class="status">
+    <span class="pill" id="active-pill" style="background: var(--bg-secondary); color: var(--text-secondary);">No planes flying</span>
+    <button class="icon-btn" id="mute-btn" aria-label="Toggle sound"><i class="ti ti-volume" id="mute-icon" aria-hidden="true"></i></button>
+    <button class="pill-btn" id="newbattle"><i class="ti ti-refresh" aria-hidden="true"></i>New Battle</button>
   </div>
 </div>
 
-<div class="k3-grid">
-  <div class="k3-card">
-    <h3><span class="lbl"><i class="ti ti-map-2" aria-hidden="true"></i>The Mediterranean</span><span id="k3-score" style="font-weight: 500; color: #1D9E75; font-size: 13px;">Score: 0</span></h3>
-    <div class="k3-ocean">
-      <svg id="k3-plot" viewBox="0 0 400 400" style="width: 100%; display: block;">
-        <circle cx="200" cy="200" r="180" fill="none" stroke="#85B7EB" stroke-width="0.6" stroke-dasharray="4 5"/>
-        <circle cx="200" cy="200" r="120" fill="none" stroke="#85B7EB" stroke-width="0.6" stroke-dasharray="4 5"/>
-        <circle cx="200" cy="200" r="60" fill="none" stroke="#85B7EB" stroke-width="0.6" stroke-dasharray="4 5"/>
-        <g id="k3-friendlies"></g>
-        <g id="k3-eships"></g>
-        <g id="k3-bombs"></g>
-        <g id="k3-threats"></g>
-        <g id="k3-fighters"></g>
-        <g id="k3-missiles"></g>
-        <g id="k3-effects"></g>
-        <circle id="k3-lock-ring" cx="0" cy="0" r="16" fill="none" stroke="#EF9F27" stroke-width="2" stroke-dasharray="4 3" opacity="0"/>
+<div class="card" style="margin-bottom: 12px;">
+  <div class="setup-row">
+    <span class="setup-item"><i class="ti ti-flag" aria-hidden="true"></i>Country
+      <select id="sel-faction">
+        <option value="ethanist">Ethanist Empire</option>
+        <option value="rome">Roman Republic</option>
+        <option value="atlantis">Atlantis Kingdom</option>
+        <option value="dragon">Dragon Islands</option>
+      </select>
+    </span>
+    <span class="setup-item"><i class="ti ti-swords" aria-hidden="true"></i>Enemy
+      <select id="sel-enemy">
+        <option value="carthage">Carthaginians</option>
+        <option value="dark">Dark Soldiers</option>
+      </select>
+    </span>
+    <span class="setup-item"><i class="ti ti-world" aria-hidden="true"></i>Sea
+      <select id="sel-sea">
+        <option value="med">Mediterranean Sea</option>
+        <option value="carib">Caribbean Sea</option>
+        <option value="north">North Sea</option>
+        <option value="red">Red Sea</option>
+      </select>
+    </span>
+    <span style="margin-left: auto; font-weight: 500; color: #1D9E75; font-size: 13px;" id="score">Score: 0</span>
+  </div>
+
+  <div class="view-caption">
+    <span><i class="ti ti-binoculars" aria-hidden="true"></i> Fleet camera</span>
+    <span class="cam-controls">
+      <button class="cam-btn" id="pan-left">◀ Pan</button>
+      <button class="cam-btn on" id="follow-btn">Follow carrier</button>
+      <button class="cam-btn" id="pan-right">Pan ▶</button>
+    </span>
+  </div>
+  <div class="viewport-wrap">
+    <svg id="view-fleet" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+      <defs><g id="worldG"></g></defs>
+      <use href="#worldG" id="use-fleet"/>
+    </svg>
+  </div>
+
+  <div id="plane-view-block" hidden>
+    <div class="view-caption"><span><i class="ti ti-plane" aria-hidden="true"></i> Plane camera · <span id="plane-cam-name">Eagle 1</span></span></div>
+    <div class="viewport-wrap">
+      <svg id="view-plane" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid slice">
+        <use href="#worldG" id="use-plane"/>
       </svg>
     </div>
-    <div class="k3-legend">
-      <span class="k3-key"><span class="k3-swatch" style="background:#534AB7;"></span>Carrier</span>
-      <span class="k3-key"><span class="k3-swatch" style="background:#378ADD;"></span>Friendly</span>
-      <span class="k3-key"><span class="k3-swatch" style="background:#1D9E75;"></span>Your plane</span>
-      <span class="k3-key"><span class="k3-swatch" style="background:#A32D2D;"></span>Trireme (<span id="k3-bandit-count">4</span>)</span>
-      <span class="k3-key"><span class="k3-swatch" style="background:#793030;"></span>Quinquereme (<span id="k3-pirate-count">2</span>)</span>
-    </div>
   </div>
 
-  <div class="k3-card">
-    <div id="k3-launch-view">
-      <h3><span class="lbl"><i class="ti ti-plane-departure" aria-hidden="true"></i>Ready to Fly</span></h3>
-      <div id="k3-victory-slot-launch"></div>
-      <div class="k3-launch-cta">
-        <div class="head">Pick a plane, then push the green button!</div>
-        <button class="k3-big-btn k3-btn-launch" id="k3-launch-btn"><i class="ti ti-bolt" aria-hidden="true"></i>LAUNCH PLANE</button>
-      </div>
-      <div style="font-size: 12px; color: var(--color-text-secondary); margin: 10px 0 6px; text-transform: uppercase; letter-spacing: 0.05em;">Choose your plane</div>
-      <div class="k3-deck-list" id="k3-deck-list"></div>
-      <div style="font-size: 12px; color: var(--color-text-secondary); margin: 8px 0 6px; text-transform: uppercase; letter-spacing: 0.05em;">What's happening</div>
-      <div class="k3-news" id="k3-log"></div>
-    </div>
-
-    <div id="k3-flight-view" hidden>
-      <h3><span class="lbl"><i class="ti ti-plane" aria-hidden="true"></i>Flying · <span id="k3-callsign">Eagle 1</span></span><span id="k3-state" style="color: #1D9E75; font-size: 13px;">On patrol</span></h3>
-      <div id="k3-victory-slot-flight"></div>
-      <div class="k3-stat-grid">
-        <div class="k3-stat"><div class="k">Missiles</div><div class="v" id="k3-missiles">10</div></div>
-        <div class="k3-stat"><div class="k">Bombs</div><div class="v" id="k3-bombs">5</div></div>
-        <div class="k3-stat"><div class="k">Fire</div><div class="v" id="k3-fire">4</div></div>
-      </div>
-      <div class="k3-fuel-wrap">
-        <div class="row"><span>Fuel</span><span><b id="k3-fuel-v">100%</b></span></div>
-        <div class="k3-bar"><i id="k3-fuel-b" style="width:100%;background:#1D9E75;"></i></div>
-      </div>
-      <div style="font-size: 11px; color: var(--color-text-secondary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em;">Fly with the arrows</div>
-      <div class="k3-dpad" style="margin-bottom: 10px;">
-        <div class="empty"></div>
-        <button id="k3-up"><i class="ti ti-arrow-big-up" aria-hidden="true"></i>Up</button>
-        <div class="empty"></div>
-        <button id="k3-left"><i class="ti ti-arrow-big-left" aria-hidden="true"></i>Left</button>
-        <div class="center-info"><i class="ti ti-plane" style="font-size:18px;" aria-hidden="true"></i></div>
-        <button id="k3-right">Right<i class="ti ti-arrow-big-right" aria-hidden="true"></i></button>
-        <div class="empty"></div>
-        <button id="k3-down"><i class="ti ti-arrow-big-down" aria-hidden="true"></i>Down</button>
-        <div class="empty"></div>
-      </div>
-      <button class="k3-big-btn k3-btn-shoot" id="k3-shoot-btn" style="margin-bottom: 6px;" disabled><i class="ti ti-rocket" aria-hidden="true"></i>SHOOT MISSILE</button>
-      <div class="k3-action-grid">
-        <button class="k3-big-btn k3-btn-bomb" id="k3-bomb-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-bomb" aria-hidden="true"></i>Drop Bomb</button>
-        <button class="k3-big-btn k3-btn-fire" id="k3-fire-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-flame" aria-hidden="true"></i>Set Fire</button>
-        <button class="k3-big-btn k3-btn-lock" id="k3-lock-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-crosshair" aria-hidden="true"></i>Lock Enemy</button>
-        <button class="k3-big-btn k3-btn-home" id="k3-rtb-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-home" aria-hidden="true"></i>Come Home</button>
-      </div>
-      <button class="k3-big-btn k3-btn-atomic" id="k3-atomic-btn" style="margin-bottom: 8px; font-size: 14px; padding: 12px;"><i class="ti ti-radioactive" aria-hidden="true"></i>ATOMIC BOMB (<span id="k3-atomic-c">1</span>)</button>
-      <div class="k3-speed">
-        <div class="k3-speed-row"><span class="lab">Speed</span><input type="range" min="20" max="100" step="5" value="70" id="k3-speed"/><span class="v" id="k3-speed-v">Fast</span></div>
-      </div>
-      <div style="font-size: 11px; color: var(--color-text-secondary); margin: 4px 0 4px; text-transform: uppercase; letter-spacing: 0.05em;">Mission updates</div>
-      <div class="k3-news" id="k3-log2"></div>
-    </div>
+  <div class="legend">
+    <span class="key"><span class="swatch" id="leg-us" style="background:#534AB7;"></span>Your fleet</span>
+    <span class="key"><span class="swatch" style="background:#1D9E75;"></span>Your aircraft</span>
+    <span class="key"><span class="swatch" id="leg-enemy" style="background:#8A4A2F;"></span><span id="leg-enemy-name">Carthaginians</span> (<span id="enemy-count">8</span>)</span>
+    <span class="key"><i class="ti ti-robot" style="font-size:14px;" aria-hidden="true"></i>Escorts are AI captains</span>
   </div>
 </div>
 
-<div class="k3-card" style="margin-top: 12px;">
-  <h3><span class="lbl"><i class="ti ti-anchor" aria-hidden="true"></i>Carrier Command · USS Liberty</span><span style="color: var(--color-text-secondary); font-size: 12px; font-weight: 400;" id="k3-carrier-state">All systems green</span></h3>
-  <div id="k3-defeat-slot"></div>
-  <div class="k3-cmd-grid">
-    <div>
-      <div class="k3-hp-wrap">
-        <div class="row"><span><i class="ti ti-shield" aria-hidden="true"></i> Carrier health</span><span><b id="k3-hp-v">5 / 5</b></span></div>
-        <div class="k3-bar"><i id="k3-hp-b" style="width:100%;background:#1D9E75;"></i></div>
+<div class="grid2">
+  <div class="card">
+    <div id="launch-view">
+      <h3><span class="lbl"><i class="ti ti-plane-departure" aria-hidden="true"></i>Hangar · <span id="hangar-count">40</span> aircraft</span></h3>
+      <div id="victory-slot-launch"></div>
+      <div class="launch-cta">
+        <div class="head">Pick an aircraft type, then push the green button!</div>
+        <button class="big-btn b-launch" id="launch-btn"><i class="ti ti-bolt" aria-hidden="true"></i>LAUNCH AIRCRAFT</button>
       </div>
-      <div class="k3-cmd-section-title">Choose your armor</div>
-      <div class="k3-armor-grid" id="k3-armor-grid"></div>
-      <div class="k3-cmd-section-title">Ship weapons</div>
-      <div class="k3-weapon-grid">
-        <button class="k3-big-btn k3-btn-cannon" id="k3-cannon-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-cannon" aria-hidden="true"></i>Fire Cannons (<span id="k3-cannon-c">20</span>)</button>
-        <button class="k3-big-btn k3-btn-ship-missile" id="k3-ship-missile-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-rocket" aria-hidden="true"></i>Ship Missile (<span id="k3-ship-missile-c">6</span>)</button>
-      </div>
-      <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 6px; line-height: 1.5;">Cannons hit the closest trireme up close. Ship missiles fly to any Carthaginian on the map.</div>
+      <div class="type-list" id="type-list"></div>
+      <div class="sec-title">What's happening</div>
+      <div class="news" id="log"></div>
     </div>
-    <div>
-      <div class="k3-cmd-section-title">Move the carrier</div>
-      <div class="k3-dpad">
+
+    <div id="flight-view" hidden>
+      <h3><span class="lbl"><i class="ti ti-plane" aria-hidden="true"></i>Flying · <span id="callsign">Eagle 1</span></span><span id="flight-state" style="color: #1D9E75; font-size: 13px;">On patrol</span></h3>
+      <div id="victory-slot-flight"></div>
+      <div class="stat-grid">
+        <div class="stat"><div class="k">Missiles</div><div class="v" id="st-missiles">10</div></div>
+        <div class="stat"><div class="k">Bombs</div><div class="v" id="st-bombs">5</div></div>
+        <div class="stat"><div class="k">Fire</div><div class="v" id="st-fire">4</div></div>
+      </div>
+      <div class="fuel-wrap">
+        <div class="row"><span>Fuel</span><span><b id="fuel-v">100%</b></span></div>
+        <div class="bar"><i id="fuel-b" style="width:100%;background:#1D9E75;"></i></div>
+      </div>
+      <div class="sec-title">Fly with the arrows (Up and Down change height)</div>
+      <div class="dpad" style="margin-bottom: 10px;">
         <div class="empty"></div>
-        <button class="k3-btn-move" id="k3-cup"><i class="ti ti-arrow-big-up" aria-hidden="true"></i></button>
+        <button id="fly-up"><i class="ti ti-arrow-big-up" aria-hidden="true"></i>Climb</button>
         <div class="empty"></div>
-        <button class="k3-btn-move" id="k3-cleft"><i class="ti ti-arrow-big-left" aria-hidden="true"></i></button>
-        <div class="center"><button class="k3-btn-stop" id="k3-cstop" style="width:100%; padding: 12px 4px; border-radius: var(--border-radius-md); font-family: inherit; font-weight: 500; cursor: pointer; font-size: 12px;"><i class="ti ti-player-stop" aria-hidden="true"></i></button></div>
-        <button class="k3-btn-move" id="k3-cright"><i class="ti ti-arrow-big-right" aria-hidden="true"></i></button>
+        <button id="fly-left"><i class="ti ti-arrow-big-left" aria-hidden="true"></i>Left</button>
+        <div class="center-info"><i class="ti ti-plane" style="font-size:18px;" aria-hidden="true"></i></div>
+        <button id="fly-right">Right<i class="ti ti-arrow-big-right" aria-hidden="true"></i></button>
         <div class="empty"></div>
-        <button class="k3-btn-move" id="k3-cdown"><i class="ti ti-arrow-big-down" aria-hidden="true"></i></button>
+        <button id="fly-down"><i class="ti ti-arrow-big-down" aria-hidden="true"></i>Down</button>
         <div class="empty"></div>
       </div>
-      <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 6px; line-height: 1.5;">Sail away from triremes! Your fleet moves on its own — AI destroyers hunt triremes and ram them. Press stop to hold your carrier's position.</div>
+      <button class="big-btn b-shoot" id="shoot-btn" style="margin-bottom: 6px;" disabled><i class="ti ti-rocket" aria-hidden="true"></i>SHOOT MISSILE</button>
+      <div class="action-grid">
+        <button class="big-btn b-bomb" id="bomb-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-bomb" aria-hidden="true"></i>Drop Bomb</button>
+        <button class="big-btn b-fire" id="fire-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-flame" aria-hidden="true"></i>Set Fire</button>
+        <button class="big-btn b-lock" id="lock-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-crosshair" aria-hidden="true"></i>Lock Enemy</button>
+        <button class="big-btn b-home" id="rtb-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-home" aria-hidden="true"></i>Come Home</button>
+      </div>
+      <button class="big-btn b-atomic" id="atomic-btn" style="margin-bottom: 8px; font-size: 14px; padding: 12px;"><i class="ti ti-radioactive" aria-hidden="true"></i>ATOMIC BOMB (<span id="st-atomic">1</span>)</button>
+      <div class="speed">
+        <div class="speed-row"><span class="lab">Speed</span><input type="range" min="30" max="100" step="5" value="70" id="speed-slider"/><span class="v" id="speed-v">Fast</span></div>
+      </div>
+      <div class="sec-title">Mission updates</div>
+      <div class="news" id="log2"></div>
     </div>
   </div>
-  <div class="k3-agent-wrap">
-    <div>
-      <div class="k3-cmd-section-title">Secret agent team</div>
-      <button class="k3-big-btn k3-btn-agent" id="k3-agent-btn" style="font-size: 13px; padding: 12px;"><i class="ti ti-spy" aria-hidden="true"></i>Send Murderer (<span id="k3-agent-c">5</span> agents)</button>
-      <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 6px; line-height: 1.5;">Sneak an agent onto General Hanno's flagship. Risky — if the mission fails, that agent is captured!</div>
+
+  <div class="card">
+    <h3><span class="lbl"><i class="ti ti-anchor" aria-hidden="true"></i>Carrier Command · <span id="carrier-name">EES Liberty</span></span><span style="color: var(--text-secondary); font-size: 12px; font-weight: 400;" id="carrier-state">All systems green</span></h3>
+    <div id="defeat-slot"></div>
+    <div class="hp-wrap">
+      <div class="row"><span><i class="ti ti-shield" aria-hidden="true"></i> Carrier health</span><span><b id="hp-v">1,000,000 / 1,000,000</b></span></div>
+      <div class="bar"><i id="hp-b" style="width:100%;background:#1D9E75;"></i></div>
     </div>
-    <div class="k3-general-status">
-      <div class="row"><span>Enemy general</span><b id="k3-general-v" style="color:#A32D2D;">Alive</b></div>
-      <div class="row"><span>Mission odds</span><b>40%</b></div>
-      <div style="font-size: 11px; color: var(--color-text-tertiary); margin-top: 4px; line-height: 1.4;">Win the battle by sinking every ship AND taking out the general — by agent or atomic bomb.</div>
+    <div class="sec-title">Choose your armor</div>
+    <div class="armor-grid" id="armor-grid"></div>
+    <div class="sec-title">Ship weapons</div>
+    <div class="weapon-grid">
+      <button class="big-btn b-cannon" id="cannon-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-cannon" aria-hidden="true"></i>Fire Cannons (<span id="cannon-c">20</span>)</button>
+      <button class="big-btn b-shipmissile" id="shipmissile-btn" style="font-size: 13px; padding: 11px;"><i class="ti ti-rocket" aria-hidden="true"></i>Ship Missile (<span id="shipmissile-c">6</span>)</button>
     </div>
+    <div class="sec-title">Steer the carrier</div>
+    <div class="weapon-grid" style="grid-template-columns: 1fr 1fr 1fr;">
+      <button class="big-btn b-move" id="car-left" style="font-size: 13px; padding: 11px;"><i class="ti ti-arrow-big-left" aria-hidden="true"></i>Sail Left</button>
+      <button class="big-btn b-stop" id="car-stop" style="font-size: 13px; padding: 11px;"><i class="ti ti-player-stop" aria-hidden="true"></i>Stop</button>
+      <button class="big-btn b-move" id="car-right" style="font-size: 13px; padding: 11px;">Sail Right<i class="ti ti-arrow-big-right" aria-hidden="true"></i></button>
+    </div>
+    <div class="hint">Your battleship, destroyers, and submarine are sailed by AI captains — they hunt the enemy on their own. The supply ship stays close to you. Heavy armor sails slower but blocks more ram hits.</div>
   </div>
 </div>
 </div>
 
 <script>
 (function () {
-  const NS = 'http://www.w3.org/2000/svg';
-  const friendliesG = document.getElementById('k3-friendlies');
-  const threatsG = document.getElementById('k3-threats');
-  const eShipsG = document.getElementById('k3-eships');
-  const fightersG = document.getElementById('k3-fighters');
-  const missilesG = document.getElementById('k3-missiles');
-  const bombsG = document.getElementById('k3-bombs');
-  const effectsG = document.getElementById('k3-effects');
-  const lockRing = document.getElementById('k3-lock-ring');
-
-  /* ---------- sound engine (synthesized, no audio files) ---------- */
+  /* ================= sound engine ================= */
   let audioCtx = null;
   let muted = false;
-
   function ensureAudio() {
     if (!audioCtx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -323,299 +323,317 @@ input[type="range"]::-moz-range-thumb {
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
-
   function tone(freq, dur, type, gainStart, delay, freqEnd) {
     if (muted) return;
-    const ctx = ensureAudio();
-    if (!ctx) return;
+    const ctx = ensureAudio(); if (!ctx) return;
     const t0 = ctx.currentTime + (delay || 0);
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
+    const osc = ctx.createOscillator(); const gain = ctx.createGain();
     osc.type = type || 'sine';
     osc.frequency.setValueAtTime(freq, t0);
     if (freqEnd) osc.frequency.exponentialRampToValueAtTime(Math.max(freqEnd, 1), t0 + dur);
     gain.gain.setValueAtTime(gainStart != null ? gainStart : 0.2, t0);
     gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start(t0);
-    osc.stop(t0 + dur + 0.02);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.02);
   }
-
-  function noise(dur, filterFreq, gainStart, delay) {
+  function noiseSnd(dur, filterFreq, gainStart, delay) {
     if (muted) return;
-    const ctx = ensureAudio();
-    if (!ctx) return;
+    const ctx = ensureAudio(); if (!ctx) return;
     const t0 = ctx.currentTime + (delay || 0);
-    const bufferSize = Math.max(1, Math.floor(ctx.sampleRate * dur));
-    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-    const src = ctx.createBufferSource();
-    src.buffer = buffer;
-    const filter = ctx.createBiquadFilter();
-    filter.type = 'lowpass';
-    filter.frequency.setValueAtTime(filterFreq || 1200, t0);
-    const gain = ctx.createGain();
-    gain.gain.setValueAtTime(gainStart != null ? gainStart : 0.3, t0);
-    gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-    src.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
+    const n = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = ctx.createBufferSource(); src.buffer = buf;
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass';
+    f.frequency.setValueAtTime(filterFreq || 1200, t0);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(gainStart != null ? gainStart : 0.3, t0);
+    g.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
+    src.connect(f); f.connect(g); g.connect(ctx.destination);
     src.start(t0);
   }
-
   const snd = {
-    launch: () => { tone(160, 0.5, 'sawtooth', 0.25, 0, 900); noise(0.3, 2000, 0.15, 0.05); },
+    launch: () => { tone(160, 0.5, 'sawtooth', 0.25, 0, 900); noiseSnd(0.3, 2000, 0.15, 0.05); },
+    heliLaunch: () => { tone(90, 0.7, 'sawtooth', 0.2, 0, 130); noiseSnd(0.5, 500, 0.15); },
     missile: () => { tone(900, 0.18, 'square', 0.2, 0, 200); },
-    cannon: () => { noise(0.25, 600, 0.35); tone(90, 0.2, 'sine', 0.3); },
+    cannon: () => { noiseSnd(0.25, 600, 0.35); tone(90, 0.2, 'sine', 0.3); },
+    pew: () => { tone(700, 0.12, 'square', 0.12, 0, 300); },
+    torpedo: () => { tone(1400, 0.1, 'sine', 0.15); tone(1400, 0.1, 'sine', 0.12, 0.15); },
     bombDrop: () => { tone(400, 0.3, 'sine', 0.2, 0, 120); },
-    explosionSmall: () => { noise(0.35, 900, 0.3); tone(120, 0.3, 'sine', 0.2); },
-    explosionBig: () => { noise(0.6, 500, 0.4); tone(70, 0.6, 'sine', 0.3); },
+    boomSmall: () => { noiseSnd(0.35, 900, 0.3); tone(120, 0.3, 'sine', 0.2); },
+    boomBig: () => { noiseSnd(0.6, 500, 0.4); tone(70, 0.6, 'sine', 0.3); },
     atomicDrop: () => { tone(300, 0.6, 'sine', 0.2, 0, 50); },
-    atomicBlast: () => { noise(1.4, 300, 0.5); tone(45, 1.4, 'sine', 0.35); tone(30, 1.6, 'sine', 0.25, 0.1); },
+    atomicBlast: () => { noiseSnd(1.4, 300, 0.5); tone(45, 1.4, 'sine', 0.35); tone(30, 1.6, 'sine', 0.25, 0.1); },
     fireLaunch: () => { tone(500, 0.2, 'triangle', 0.2, 0, 250); },
-    ignite: () => { noise(0.4, 3000, 0.2); },
+    ignite: () => { noiseSnd(0.4, 3000, 0.2); },
     lock: () => { tone(1200, 0.08, 'square', 0.15); tone(1500, 0.08, 'square', 0.15, 0.1); },
     ramHit: () => { tone(200, 0.3, 'square', 0.3); tone(150, 0.3, 'square', 0.3, 0.1); },
     block: () => { tone(700, 0.15, 'triangle', 0.2); },
     land: () => { tone(200, 0.2, 'sine', 0.15, 0, 100); },
+    crashFall: () => { tone(1100, 1.0, 'sawtooth', 0.2, 0, 150); },
+    splash: () => { noiseSnd(0.5, 800, 0.35); },
     victory: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.35, 'triangle', 0.25, i * 0.15)); },
     defeat: () => { [400, 340, 280, 220].forEach((f, i) => tone(f, 0.4, 'sawtooth', 0.2, i * 0.18)); },
     armor: () => { tone(600, 0.15, 'triangle', 0.2); tone(900, 0.15, 'triangle', 0.2, 0.1); },
   };
 
-  /* ---------- armor system ---------- */
+  /* ================= world constants ================= */
+  const W = 4000;          // world width
+  const H = 450;           // world height
+  const WATER = 300;       // waterline y
+  const VIEW_W = 800;      // viewport width
+
+  const SEAS = {
+    med:   { name: 'Mediterranean Sea', sky: '#AEDCF7', skyLow: '#D6EEFB', sea: '#2E7CC4', deep: '#1B5A94', sun: '#FFD84D', cloud: '#FFFFFF' },
+    carib: { name: 'Caribbean Sea',     sky: '#BFEBFF', skyLow: '#E2F7FF', sea: '#18B2A6', deep: '#0E7F78', sun: '#FFE066', cloud: '#FFFFFF' },
+    north: { name: 'North Sea',         sky: '#AEB6BF', skyLow: '#CDD3D9', sea: '#4A6B8A', deep: '#33506B', sun: '#DDE2E6', cloud: '#8E979F' },
+    red:   { name: 'Red Sea',           sky: '#FFB870', skyLow: '#FFDCB0', sea: '#B85C50', deep: '#8A3F38', sun: '#FF9538', cloud: '#FFD9B0' },
+  };
+
+  const FACTIONS = {
+    ethanist: { name: 'Ethanist Empire', prefix: 'EES', flag: '#534AB7' },
+    rome:     { name: 'Roman Republic',  prefix: 'RRS', flag: '#BA7517' },
+    atlantis: { name: 'Atlantis Kingdom',prefix: 'AKS', flag: '#0FA3B1' },
+    dragon:   { name: 'Dragon Islands',  prefix: 'DIS', flag: '#2E8B57' },
+  };
+
+  const ENEMIES = {
+    carthage: { name: 'the Carthaginians', short: 'Carthaginians', small: 'Trireme', big: 'Quinquereme', hull: '#8A4A2F', hullDark: '#5C2F1D', sail: '#E8D5B5', accent: '#A32D2D' },
+    dark:     { name: 'the Dark Soldiers', short: 'Dark Soldiers', small: 'Dark Raider', big: 'Dark Fortress', hull: '#2C2C34', hullDark: '#17171D', sail: '#5D4A8A', accent: '#7F77DD' },
+  };
+
   const BASE_MAX_HP = 1000000;
+  const RAM_DMG = 200000;
   const ARMOR_TYPES = [
-    { id: 'light',    name: 'Light',    desc: 'Fastest sailing',      speed: 0.80, block: 0.05, dmg: 200000, maxHpBonus: 0,      icon: 'ti-feather' },
-    { id: 'steel',    name: 'Steel',    desc: 'Balanced',             speed: 0.50, block: 0.25, dmg: 200000, maxHpBonus: 100000, icon: 'ti-shield' },
-    { id: 'heavy',    name: 'Heavy',    desc: 'Slow, big block',      speed: 0.32, block: 0.55, dmg: 200000, maxHpBonus: 300000, icon: 'ti-shield-lock' },
-    { id: 'titanium', name: 'Titanium', desc: 'Fast and tough',       speed: 0.62, block: 0.35, dmg: 200000, maxHpBonus: 150000, icon: 'ti-diamond' },
-    { id: 'reactive', name: 'Reactive', desc: 'Explodes rams away',   speed: 0.55, block: 0.45, dmg: 100000, maxHpBonus: 50000,  icon: 'ti-bolt' },
-    { id: 'stealth',  name: 'Stealth',  desc: 'Hard to ram',          speed: 0.70, block: 0.40, dmg: 200000, maxHpBonus: 0,      icon: 'ti-eye-off' },
-    { id: 'gold',     name: 'Gold',     desc: 'Shiny and strong',     speed: 0.45, block: 0.40, dmg: 200000, maxHpBonus: 200000, icon: 'ti-crown' },
-    { id: 'dragon',   name: 'Dragon',   desc: 'Best block, big HP',   speed: 0.50, block: 0.65, dmg: 200000, maxHpBonus: 500000, icon: 'ti-flame' },
+    { id: 'light',    name: 'Light',    desc: 'Fastest sailing',        speed: 0.8,  block: 0.05, hpBonus: 0,      color: '#7F77DD' },
+    { id: 'steel',    name: 'Steel',    desc: 'Balanced',               speed: 0.5,  block: 0.25, hpBonus: 100000, color: '#534AB7' },
+    { id: 'titanium', name: 'Titanium', desc: 'Quick and tough',        speed: 0.62, block: 0.4,  hpBonus: 200000, color: '#5F5E5A' },
+    { id: 'gold',     name: 'Gold',     desc: 'Shiny, extra health',    speed: 0.45, block: 0.3,  hpBonus: 500000, color: '#BA7517' },
+    { id: 'heavy',    name: 'Heavy',    desc: 'Slow, strong block',     speed: 0.32, block: 0.55, hpBonus: 300000, color: '#26215C' },
+    { id: 'diamond',  name: 'Diamond',  desc: 'Super block, slow',      speed: 0.3,  block: 0.7,  hpBonus: 400000, color: '#38B6C9' },
+    { id: 'energy',   name: 'Energy',   desc: 'Magic force shield',     speed: 0.5,  block: 0.6,  hpBonus: 150000, color: '#1D9E75' },
   ];
-  let currentArmorId = 'steel';
-  function getArmor() { return ARMOR_TYPES.find(a => a.id === currentArmorId); }
 
   const CAPTAINS = ['Jamie', 'Alex', 'Maya', 'Sam', 'Kai', 'Riley', 'Nova', 'Blake', 'Ravi', 'Zoe', 'Quinn', 'Luca', 'Iris', 'Theo'];
+
+  const JET_TOTAL = 30;
+  const HELI_TOTAL = 10;
+
+  /* ================= state ================= */
+  let seaId = 'med';
+  let factionId = 'ethanist';
+  let enemyId = 'carthage';
+  let armorId = 'steel';
   let captain = CAPTAINS[0];
-
-  const CARRIER = { x: 200, y: 200, vx: 0, vy: 0, hp: 5, maxHp: 5 };
-
-  const FRIENDLIES = [
-    { name: 'USS Hope',   kind: 'destroyer', sx: 200, sy: 130, x: 200, y: 130, tx: 200, ty: 130, wanderT: 0 },
-    { name: 'USS Brave',  kind: 'destroyer', sx: 140, sy: 160, x: 140, y: 160, tx: 140, ty: 160, wanderT: 20 },
-    { name: 'USS Star',   kind: 'destroyer', sx: 255, sy: 160, x: 255, y: 160, tx: 255, ty: 160, wanderT: 40 },
-    { name: 'USS Honor',  kind: 'destroyer', sx: 140, sy: 255, x: 140, y: 255, tx: 140, ty: 255, wanderT: 60 },
-    { name: 'USS Spirit', kind: 'destroyer', sx: 255, sy: 255, x: 255, y: 255, tx: 255, ty: 255, wanderT: 80 },
-    { name: 'USS Helper', kind: 'supply',    sx: 330, sy: 200, x: 330, y: 200, tx: 330, ty: 200, wanderT: 30 },
-    { name: 'USS Quiet',  kind: 'sub',       sx: 110, sy: 225, x: 110, y: 225, tx: 110, ty: 225, wanderT: 70 },
-  ];
-
-  const GENERAL = { alive: true, x: 200, y: 22 };
-  let agents = 5;
-
-  const INITIAL_QUEUE = [
-    { id: 'Eagle 1', type: 'Fast Jet' },
-    { id: 'Falcon 2', type: 'Stealth Jet' },
-    { id: 'Hawk 3', type: 'Fast Jet' },
-  ];
-  const INITIAL_THREATS = [
-    { id: 'Trireme 1', x: 120, y: 50,  vx: 0.16, vy: 0.20, hp: 1 },
-    { id: 'Trireme 2', x: 290, y: 55,  vx: -0.14,vy: 0.18, hp: 1 },
-    { id: 'Trireme 3', x: 205, y: 30,  vx: 0.04, vy: 0.18, hp: 1 },
-    { id: 'Trireme 4', x: 55,  y: 130, vx: 0.14, vy: 0.10, hp: 1 },
-  ];
-  const INITIAL_SHIPS = [
-    { id: 'Quinquereme 1', x: 60,  y: 50, hp: 3, burning: false, burnT: 0 },
-    { id: 'Quinquereme 2', x: 340, y: 50, hp: 3, burning: false, burnT: 0 },
-  ];
-
-  let queue, threats, enemyShips, log1, log2;
-  let fighter = null;
-  const missiles = [];
-  const bombs = [];
-  const fireRockets = [];
-  const effects = [];
-  let lockedId = null;
-  let score = 0;
   let battleNum = 1;
-  let selectedIdx = 0;
+  let score = 0;
   let tick = 0;
   let victoryShown = false;
   let defeatShown = false;
 
+  const carrier = { x: 2000, vx: 0, hp: BASE_MAX_HP, maxHp: BASE_MAX_HP };
   let carrierWeapons = { cannons: 20, shipMissiles: 6 };
-  let cannonCooldown = 0;
-  let shipMissileCooldown = 0;
+  let cannonCd = 0, shipMissileCd = 0;
+
+  let escorts = [];   // AI ships
+  let enemies = [];
+  let jetsLeft = JET_TOTAL, helisLeft = HELI_TOTAL;
+  let jetNum = 0, heliNum = 0;
+  let selectedType = 'jet';
+  let fighter = null;
+  const missiles = [], bombs = [], fireRockets = [], shots = [], torpedoes = [], effects = [];
+  let lockedId = null;
+  let log1 = [], log2 = [];
+  let camX = 2000 - VIEW_W / 2;
+  let followMode = true;
+
+  function sea() { return SEAS[seaId]; }
+  function faction() { return FACTIONS[factionId]; }
+  function enemyF() { return ENEMIES[enemyId]; }
+  function armor() { return ARMOR_TYPES.find(a => a.id === armorId); }
 
   function pickCaptain() {
     let c;
     do { c = CAPTAINS[Math.floor(Math.random() * CAPTAINS.length)]; } while (c === captain && CAPTAINS.length > 1);
     captain = c;
-    document.getElementById('k3-captain').textContent = 'Captain ' + captain;
+    document.getElementById('captain').textContent = 'Captain ' + captain;
   }
 
-  function deepCopy(arr) { return arr.map(o => ({ ...o })); }
+  function makeEscorts() {
+    return [
+      { name: 'Thunder', kind: 'battleship', x: carrier.x - 620, off: -620, fireCd: 60,  hunt: true },
+      { name: 'Brave',   kind: 'destroyer',  x: carrier.x - 330, off: -330, fireCd: 90,  hunt: true },
+      { name: 'Star',    kind: 'destroyer',  x: carrier.x + 340, off: 340,  fireCd: 120, hunt: true },
+      { name: 'Helper',  kind: 'supply',     x: carrier.x + 170, off: 170,  fireCd: 0,   hunt: false },
+      { name: 'Quiet',   kind: 'sub',        x: carrier.x - 160, off: -160, fireCd: 150, hunt: true },
+    ];
+  }
+
+  function makeEnemies() {
+    const ef = enemyF();
+    const list = [];
+    const smallX = [250, 600, 950, 3050, 3450, 3800];
+    smallX.forEach((x, i) => list.push({ id: ef.small + ' ' + (i + 1), type: 'small', x, hp: 1, burning: false, burnT: 0, speed: 0.34 + Math.random() * 0.1 }));
+    list.push({ id: ef.big + ' 1', type: 'big', x: 120,  hp: 3, burning: false, burnT: 0, speed: 0.2 });
+    list.push({ id: ef.big + ' 2', type: 'big', x: 3900, hp: 3, burning: false, burnT: 0, speed: 0.2 });
+    return list;
+  }
 
   function resetState() {
-    queue = deepCopy(INITIAL_QUEUE);
-    threats = deepCopy(INITIAL_THREATS);
-    enemyShips = deepCopy(INITIAL_SHIPS);
-    log1 = [
-      { text: '4 Carthaginian triremes are rowing toward our fleet!', cls: 'bad' },
-      { text: '2 mighty quinqueremes are waiting up north!', cls: 'bad' },
-      { text: 'Captain ' + captain + ' says: defend the Mediterranean!', cls: 'good' },
-    ];
-    log2 = [];
-    missiles.length = 0;
-    bombs.length = 0;
-    fireRockets.length = 0;
-    effects.length = 0;
-    fighter = null;
-    lockedId = null;
     score = 0;
-    selectedIdx = 0;
     victoryShown = false;
     defeatShown = false;
-    CARRIER.x = 200; CARRIER.y = 200; CARRIER.vx = 0; CARRIER.vy = 0;
-    CARRIER.maxHp = BASE_MAX_HP + getArmor().maxHpBonus;
-    CARRIER.hp = CARRIER.maxHp;
+    carrier.x = 2000; carrier.vx = 0;
+    carrier.maxHp = BASE_MAX_HP + armor().hpBonus;
+    carrier.hp = carrier.maxHp;
     carrierWeapons = { cannons: 20, shipMissiles: 6 };
-    cannonCooldown = 0;
-    shipMissileCooldown = 0;
-    FRIENDLIES.forEach(f => { f.x = f.sx; f.y = f.sy; f.tx = f.sx; f.ty = f.sy; });
-    GENERAL.alive = true;
-    GENERAL.x = 200; GENERAL.y = 22;
-    agents = 5;
-    updateAgentUI();
+    cannonCd = 0; shipMissileCd = 0;
+    escorts = makeEscorts();
+    enemies = makeEnemies();
+    jetsLeft = JET_TOTAL; helisLeft = HELI_TOTAL; jetNum = 0; heliNum = 0;
+    fighter = null; lockedId = null;
+    missiles.length = 0; bombs.length = 0; fireRockets.length = 0;
+    shots.length = 0; torpedoes.length = 0; effects.length = 0;
+    camX = carrier.x - VIEW_W / 2; followMode = true;
+    const ef = enemyF();
+    log1 = [
+      { text: '6 ' + ef.small + 's are sailing toward our fleet!', cls: 'bad' },
+      { text: '2 mighty ' + ef.big + 's are coming from far away!', cls: 'bad' },
+      { text: 'Captain ' + captain + ' says: defend the ' + sea().name + '!', cls: 'good' },
+    ];
+    log2 = [];
   }
 
-  function renderArmorButtons() {
-    const wrap = document.getElementById('k3-armor-grid');
-    wrap.innerHTML = '';
-    ARMOR_TYPES.forEach(a => {
-      const btn = document.createElement('button');
-      btn.className = 'k3-armor-btn' + (a.id === currentArmorId ? ' selected' : '');
-      btn.innerHTML = '<i class="ti ' + a.icon + '" aria-hidden="true"></i><span class="nm">' + a.name + '</span><span class="ds">' + a.desc + '</span>';
-      btn.addEventListener('click', () => selectArmor(a.id));
-      wrap.appendChild(btn);
-    });
-  }
-
-  function selectArmor(id) {
-    if (id === currentArmorId) return;
-    currentArmorId = id;
-    const armor = getArmor();
-    const oldMax = CARRIER.maxHp;
-    CARRIER.maxHp = 5 + armor.maxHpBonus;
-    CARRIER.hp = Math.max(0, Math.min(CARRIER.maxHp, CARRIER.hp + (CARRIER.maxHp - oldMax)));
-    snd.armor();
-    pushLog('Carrier armor changed to ' + armor.name + ' Armor!', 'good', 1);
-    renderArmorButtons();
-    updateCounts();
-  }
-
-  function renderDeck() {
-    const dl = document.getElementById('k3-deck-list');
-    dl.innerHTML = '';
-    queue.forEach((a, i) => {
-      const item = document.createElement('div');
-      item.className = 'k3-deck-item' + (i === selectedIdx ? ' armed' : '');
-      item.innerHTML = '<span class="nm">' + a.id + '</span><span class="typ">' + a.type + '</span>';
-      item.addEventListener('click', () => { selectedIdx = i; renderDeck(); });
-      dl.appendChild(item);
-    });
-    const btn = document.getElementById('k3-launch-btn');
-    if (queue.length === 0) {
-      dl.innerHTML = '<div style="font-size:13px;color:var(--color-text-tertiary);padding:12px;text-align:center;">No planes ready right now.</div>';
-      btn.disabled = true;
-    } else {
-      btn.disabled = defeatShown;
-    }
-  }
-
+  /* ================= UI helpers ================= */
   function renderLog(which) {
-    const el = document.getElementById(which === 2 ? 'k3-log2' : 'k3-log');
+    const el = document.getElementById(which === 2 ? 'log2' : 'log');
     const arr = which === 2 ? log2 : log1;
     if (which === 2 && arr.length === 0) { el.innerHTML = '<div class="item">Take off! You are in the air.</div>'; return; }
     el.innerHTML = arr.slice(0, 5).map(e => '<div class="item ' + (e.cls || '') + '">' + e.text + '</div>').join('');
   }
-
   function pushLog(text, cls, which) {
     const arr = which === 2 ? log2 : log1;
-    arr.unshift({ text: text, cls: cls });
+    arr.unshift({ text, cls });
     if (arr.length > 5) arr.pop();
     renderLog(which);
   }
 
-  function updateCounts() {
-    document.getElementById('k3-bandit-count').textContent = threats.filter(x => x.hp > 0).length;
-    document.getElementById('k3-pirate-count').textContent = enemyShips.filter(x => x.hp > 0).length;
-    document.getElementById('k3-score').textContent = 'Score: ' + score;
-    document.getElementById('k3-cannon-c').textContent = carrierWeapons.cannons;
-    document.getElementById('k3-ship-missile-c').textContent = carrierWeapons.shipMissiles;
-    document.getElementById('k3-hp-v').textContent = CARRIER.hp.toLocaleString() + ' / ' + CARRIER.maxHp.toLocaleString();
-    const hpPct = Math.max(0, CARRIER.hp / CARRIER.maxHp * 100);
-    document.getElementById('k3-hp-b').style.width = hpPct + '%';
-    document.getElementById('k3-hp-b').style.background = CARRIER.hp <= 1 ? '#E24B4A' : (CARRIER.hp <= 2 ? '#EF9F27' : '#1D9E75');
-    const state = defeatShown ? 'Carrier lost' : (CARRIER.hp <= 2 ? 'Taking damage!' : 'All systems green');
-    document.getElementById('k3-carrier-state').textContent = state;
-    document.getElementById('k3-carrier-state').style.color = CARRIER.hp <= 2 ? '#A32D2D' : 'var(--color-text-secondary)';
+  function setActivePill(text, ok) {
+    const ap = document.getElementById('active-pill');
+    ap.innerHTML = ok ? '<span class="dot" style="background:#1D9E75;"></span>' + text : text;
+    ap.style.background = ok ? 'var(--bg-success)' : 'var(--bg-secondary)';
+    ap.style.color = ok ? 'var(--text-success)' : 'var(--text-secondary)';
   }
 
-  function setActivePill(text, ok) {
-    const ap = document.getElementById('k3-active');
-    ap.innerHTML = ok ? '<span class="k3-dot" style="background:#1D9E75;"></span>' + text : text;
-    ap.style.background = ok ? 'var(--color-background-success)' : 'var(--color-background-secondary)';
-    ap.style.color = ok ? 'var(--color-text-success)' : 'var(--color-text-secondary)';
+  function renderTypeList() {
+    const dl = document.getElementById('type-list');
+    dl.innerHTML = '';
+    const rows = [
+      { key: 'jet',  icon: 'ti-plane',      name: 'Fighter Jet',  left: jetsLeft,  note: 'Fast attacker' },
+      { key: 'heli', icon: 'ti-helicopter', name: 'Helicopter',   left: helisLeft, note: 'Can hover' },
+    ];
+    rows.forEach(r => {
+      const item = document.createElement('div');
+      item.className = 'type-item' + (selectedType === r.key ? ' armed' : '');
+      item.innerHTML = '<span class="nm"><i class="ti ' + r.icon + '" aria-hidden="true"></i>' + r.name + '</span><span class="typ">' + r.note + ' · ' + r.left + ' ready</span>';
+      item.addEventListener('click', () => { selectedType = r.key; renderTypeList(); });
+      dl.appendChild(item);
+    });
+    document.getElementById('hangar-count').textContent = jetsLeft + helisLeft;
+    const btn = document.getElementById('launch-btn');
+    btn.disabled = defeatShown || (selectedType === 'jet' ? jetsLeft <= 0 : helisLeft <= 0);
+  }
+
+  function renderArmorButtons() {
+    const wrap = document.getElementById('armor-grid');
+    wrap.innerHTML = '';
+    ARMOR_TYPES.forEach(a => {
+      const btn = document.createElement('button');
+      btn.className = 'armor-btn' + (a.id === armorId ? ' selected' : '');
+      btn.innerHTML = '<span class="nm" style="color:' + (a.id === armorId ? 'inherit' : 'inherit') + '">' + a.name + '</span><span class="ds">' + a.desc + '</span>';
+      btn.addEventListener('click', () => {
+        if (a.id === armorId) return;
+        const oldMax = carrier.maxHp;
+        armorId = a.id;
+        carrier.maxHp = BASE_MAX_HP + a.hpBonus;
+        carrier.hp = Math.max(1, Math.min(carrier.maxHp, carrier.hp + (carrier.maxHp - oldMax)));
+        snd.armor();
+        pushLog('Carrier armor changed to ' + a.name + ' Armor!', 'good', 1);
+        renderArmorButtons();
+        updateHud();
+      });
+      wrap.appendChild(btn);
+    });
+  }
+
+  function updateNames() {
+    const f = faction(); const ef = enemyF();
+    document.getElementById('faction-name').textContent = f.name;
+    document.getElementById('enemy-name').textContent = ef.name;
+    document.getElementById('carrier-name').textContent = f.prefix + ' Liberty';
+    document.getElementById('leg-us').style.background = f.flag;
+    document.getElementById('leg-enemy').style.background = ef.hull;
+    document.getElementById('leg-enemy-name').textContent = ef.short;
+  }
+
+  function updateHud() {
+    document.getElementById('score').textContent = 'Score: ' + score;
+    document.getElementById('enemy-count').textContent = enemies.filter(e => e.hp > 0).length;
+    document.getElementById('cannon-c').textContent = carrierWeapons.cannons;
+    document.getElementById('shipmissile-c').textContent = carrierWeapons.shipMissiles;
+    document.getElementById('hp-v').textContent = carrier.hp.toLocaleString() + ' / ' + carrier.maxHp.toLocaleString();
+    const pct = Math.max(0, carrier.hp / carrier.maxHp * 100);
+    const hb = document.getElementById('hp-b');
+    hb.style.width = pct + '%';
+    hb.style.background = pct <= 25 ? '#E24B4A' : (pct <= 50 ? '#EF9F27' : '#1D9E75');
+    const cs = document.getElementById('carrier-state');
+    cs.textContent = defeatShown ? 'Carrier lost' : (pct <= 50 ? 'Taking damage!' : 'All systems green');
+    cs.style.color = pct <= 50 ? '#A32D2D' : 'var(--text-secondary)';
   }
 
   function clearOutcomeCards() {
-    document.getElementById('k3-victory-slot-launch').innerHTML = '';
-    document.getElementById('k3-victory-slot-flight').innerHTML = '';
-    document.getElementById('k3-defeat-slot').innerHTML = '';
+    document.getElementById('victory-slot-launch').innerHTML = '';
+    document.getElementById('victory-slot-flight').innerHTML = '';
+    document.getElementById('defeat-slot').innerHTML = '';
   }
 
   function showVictoryCard() {
-    const slot = document.getElementById('k3-flight-view').hidden
-      ? document.getElementById('k3-victory-slot-launch')
-      : document.getElementById('k3-victory-slot-flight');
+    const slot = document.getElementById('flight-view').hidden
+      ? document.getElementById('victory-slot-launch')
+      : document.getElementById('victory-slot-flight');
     slot.innerHTML = '';
     const card = document.createElement('div');
-    card.className = 'k3-victory';
+    card.className = 'victory';
     card.innerHTML =
-      '<span class="k3-victory-icon"><i class="ti ti-trophy" aria-hidden="true"></i></span>' +
-      '<div class="head">Victory! The Carthaginians are defeated!</div>' +
-      '<div class="sub">Battle ' + battleNum + ' &middot; Captain ' + captain + ' &middot; Score ' + score + '</div>' +
-      '<button class="k3-big-btn k3-btn-again" id="k3-again-big"><i class="ti ti-refresh" aria-hidden="true"></i>BATTLE AGAIN</button>';
+      '<span class="victory-icon"><i class="ti ti-trophy" aria-hidden="true"></i></span>' +
+      '<div class="head">Victory! ' + enemyF().short + ' defeated!</div>' +
+      '<div class="subline">Battle ' + battleNum + ' &middot; Captain ' + captain + ' &middot; Score ' + score + '</div>' +
+      '<button class="big-btn b-again" id="again-big"><i class="ti ti-refresh" aria-hidden="true"></i>BATTLE AGAIN</button>';
     slot.appendChild(card);
-    document.getElementById('k3-again-big').addEventListener('click', startNewBattle);
+    document.getElementById('again-big').addEventListener('click', startNewBattle);
   }
 
   function showDefeatCard() {
-    const slot = document.getElementById('k3-defeat-slot');
+    const slot = document.getElementById('defeat-slot');
     slot.innerHTML = '';
     const card = document.createElement('div');
-    card.className = 'k3-defeat';
+    card.className = 'defeat';
     card.innerHTML =
-      '<span class="k3-defeat-icon"><i class="ti ti-flame" aria-hidden="true"></i></span>' +
+      '<span class="defeat-icon"><i class="ti ti-flame" aria-hidden="true"></i></span>' +
       '<div class="head">The carrier is lost!</div>' +
-      '<div class="sub">Battle ' + battleNum + ' &middot; Captain ' + captain + ' fought bravely.</div>' +
-      '<button class="k3-big-btn k3-btn-again" id="k3-again-defeat"><i class="ti ti-refresh" aria-hidden="true"></i>BATTLE AGAIN</button>';
+      '<div class="subline">Battle ' + battleNum + ' &middot; Captain ' + captain + ' fought bravely.</div>' +
+      '<button class="big-btn b-again" id="again-defeat"><i class="ti ti-refresh" aria-hidden="true"></i>BATTLE AGAIN</button>';
     slot.appendChild(card);
-    document.getElementById('k3-again-defeat').addEventListener('click', startNewBattle);
+    document.getElementById('again-defeat').addEventListener('click', startNewBattle);
   }
 
   function checkVictory() {
     if (victoryShown || defeatShown) return;
-    if (threats.every(t => t.hp <= 0) && enemyShips.every(s => s.hp <= 0) && !GENERAL.alive) {
+    if (enemies.every(e => e.hp <= 0)) {
       victoryShown = true;
       snd.victory();
-      pushLog('All Carthaginians defeated! Amazing work!', 'good', 2);
+      pushLog('All enemies defeated! Amazing work!', 'good', 2);
       pushLog('Battle ' + battleNum + ' complete! Captain ' + captain + ' is a hero!', 'good', 1);
       showVictoryCard();
     }
@@ -623,222 +641,196 @@ input[type="range"]::-moz-range-thumb {
 
   function checkDefeat() {
     if (defeatShown || victoryShown) return;
-    if (CARRIER.hp <= 0) {
+    if (carrier.hp <= 0) {
       defeatShown = true;
-      CARRIER.vx = 0; CARRIER.vy = 0;
+      carrier.vx = 0;
       snd.defeat();
-      pushLog('The USS Liberty has sunk!', 'bad', 1);
-      pushLog('Battle ' + battleNum + ' lost. Try again, Captain!', 'bad', 1);
+      pushLog('The ' + faction().prefix + ' Liberty has sunk!', 'bad', 1);
       showDefeatCard();
-      const shootBtn = document.getElementById('k3-shoot-btn');
-      if (shootBtn) shootBtn.disabled = true;
-      renderDeck();
+      renderTypeList();
+      updateHud();
     }
   }
 
+  /* ================= player actions ================= */
   function launchFighter() {
-    if (!queue.length || defeatShown) return;
-    const ac = queue.splice(selectedIdx, 1)[0];
-    selectedIdx = Math.min(selectedIdx, Math.max(0, queue.length - 1));
+    if (defeatShown) return;
+    const isHeli = selectedType === 'heli';
+    if (isHeli ? helisLeft <= 0 : jetsLeft <= 0) return;
+    if (isHeli) { helisLeft--; heliNum++; } else { jetsLeft--; jetNum++; }
+    const callsign = isHeli ? 'Chopper ' + heliNum : 'Eagle ' + jetNum;
     fighter = {
-      id: ac.id, type: ac.type,
-      x: CARRIER.x, y: CARRIER.y - 14,
-      heading: 0, speed: 70,
-      fuel: 100,
-      missiles: 10, bombs: 5, fireRockets: 4, atomic: 1,
-      rtb: false,
+      id: callsign, kind: isHeli ? 'heli' : 'jet',
+      x: carrier.x, y: WATER - 46, targetY: 160, dirX: 1,
+      speed: isHeli ? 45 : 70, fuel: 100,
+      missiles: isHeli ? 6 : 10, bombs: isHeli ? 2 : 5,
+      fireRockets: isHeli ? 6 : 4, atomic: isHeli ? 0 : 1,
+      rtb: false, falling: false, fallVy: 0, lowFuelWarned: false,
     };
-    snd.launch();
-    document.getElementById('k3-launch-view').hidden = true;
-    document.getElementById('k3-flight-view').hidden = false;
-    document.getElementById('k3-callsign').textContent = ac.id;
-    setActivePill(ac.id + ' flying', true);
+    const slider = document.getElementById('speed-slider');
+    slider.min = isHeli ? 0 : 30;
+    slider.max = isHeli ? 60 : 100;
+    slider.value = fighter.speed;
+    if (isHeli) snd.heliLaunch(); else snd.launch();
+    document.getElementById('launch-view').hidden = true;
+    document.getElementById('flight-view').hidden = false;
+    document.getElementById('callsign').textContent = callsign;
+    document.getElementById('plane-cam-name').textContent = callsign;
+    document.getElementById('plane-view-block').hidden = false;
+    document.getElementById('atomic-btn').style.display = isHeli ? 'none' : '';
+    setActivePill(callsign + ' flying', true);
     log2 = [];
-    pushLog('Take off! ' + ac.id + ' is in the air.', 'good', 2);
-    pushLog('Use the arrows to fly toward enemies.', '', 2);
-    if (victoryShown) {
-      const slot = document.getElementById('k3-victory-slot-flight');
-      if (!slot.firstChild) showVictoryCard();
-    }
+    pushLog('Take off! ' + callsign + ' is in the air.', 'good', 2);
+    pushLog(isHeli ? 'Helicopters can hover — speed can go to 0!' : 'Watch your fuel — land before it runs out!', '', 2);
+    if (victoryShown) showVictoryCard();
+  }
+
+  function exitFlightView() {
+    document.getElementById('flight-view').hidden = true;
+    document.getElementById('launch-view').hidden = false;
+    document.getElementById('plane-view-block').hidden = true;
+    document.getElementById('shoot-btn').disabled = true;
+    setActivePill('No planes flying', false);
+    lockedId = null;
+    renderTypeList();
+    if (victoryShown) showVictoryCard();
   }
 
   function recoverFighter() {
     if (!fighter) return;
-    const ac = fighter;
     snd.land();
-    pushLog(ac.id + ' landed safely on the carrier!', 'good', 2);
-    queue.push({ id: ac.id, type: ac.type });
+    pushLog(fighter.id + ' landed safely on the carrier!', 'good', 2);
+    if (fighter.kind === 'heli') helisLeft++; else jetsLeft++;
     fighter = null;
-    lockedId = null;
-    document.getElementById('k3-shoot-btn').disabled = true;
-    document.getElementById('k3-flight-view').hidden = true;
-    document.getElementById('k3-launch-view').hidden = false;
-    setActivePill('No planes flying', false);
-    if (victoryShown) {
-      const slot = document.getElementById('k3-victory-slot-launch');
-      if (!slot.firstChild) showVictoryCard();
-    }
-    renderDeck();
+    exitFlightView();
+  }
+
+  function crashFighter() {
+    if (!fighter) return;
+    snd.splash();
+    effects.push({ kind: 'splash', x: fighter.x, y: WATER, age: 0 });
+    pushLog(fighter.id + ' crashed into the sea! Aircraft lost.', 'bad', 2);
+    pushLog(fighter.id + ' ran out of fuel and went down.', 'bad', 1);
+    fighter = null;
+    exitFlightView();
   }
 
   function lockNearest() {
-    if (!fighter) return;
+    if (!fighter || fighter.falling) return;
     let best = null, bd = Infinity;
-    threats.forEach(t => {
-      if (t.hp <= 0) return;
-      const d = Math.hypot(t.x - fighter.x, t.y - fighter.y);
-      if (d < bd) { bd = d; best = t; }
+    enemies.forEach(e => {
+      if (e.hp <= 0) return;
+      const d = Math.hypot(e.x - fighter.x, WATER - fighter.y);
+      if (d < bd) { bd = d; best = e; }
     });
     if (best) {
       lockedId = best.id;
       snd.lock();
-      document.getElementById('k3-shoot-btn').disabled = fighter.missiles <= 0;
+      document.getElementById('shoot-btn').disabled = fighter.missiles <= 0;
       pushLog('Locked on ' + best.id + '! Now tap "Shoot Missile".', '', 2);
     } else {
-      pushLog('No Carthaginian triremes left to lock!', 'good', 2);
+      pushLog('No enemies left to lock!', 'good', 2);
     }
-  }
-
-  function findEnemyById(id) {
-    const t = threats.find(x => x.id === id);
-    if (t) return { obj: t, kind: 'threat' };
-    const s = enemyShips.find(x => x.id === id);
-    if (s) return { obj: s, kind: 'ship' };
-    return null;
   }
 
   function shootMissile() {
-    if (!fighter || !lockedId) return;
+    if (!fighter || !lockedId || fighter.falling) return;
     if (fighter.missiles <= 0) { pushLog('Out of missiles!', 'warn', 2); return; }
-    const tgt = threats.find(t => t.id === lockedId && t.hp > 0);
-    if (!tgt) { lockedId = null; document.getElementById('k3-shoot-btn').disabled = true; return; }
+    const tgt = enemies.find(e => e.id === lockedId && e.hp > 0);
+    if (!tgt) { lockedId = null; document.getElementById('shoot-btn').disabled = true; return; }
     fighter.missiles--;
-    missiles.push({ x: fighter.x, y: fighter.y, tgt: tgt.id, life: 220, from: 'plane' });
+    missiles.push({ x: fighter.x, y: fighter.y, tgt: tgt.id, life: 260, from: 'plane' });
     snd.missile();
     pushLog('Missile away! Heading for ' + tgt.id + '.', 'warn', 2);
-    if (fighter.missiles <= 0) document.getElementById('k3-shoot-btn').disabled = true;
+    if (fighter.missiles <= 0) document.getElementById('shoot-btn').disabled = true;
   }
 
   function dropBomb() {
-    if (!fighter || fighter.bombs <= 0) {
-      if (fighter) pushLog('No bombs left!', 'warn', 2);
-      return;
-    }
+    if (!fighter || fighter.falling) return;
+    if (fighter.bombs <= 0) { pushLog('No bombs left!', 'warn', 2); return; }
     fighter.bombs--;
-    bombs.push({ x: fighter.x, y: fighter.y, age: 0, exploded: false, kind: 'normal' });
+    bombs.push({ x: fighter.x, y: fighter.y + 10, vx: fighter.dirX * fighter.speed * 0.012, vy: 0.5, kind: 'normal', exploded: false, age: 0 });
     snd.bombDrop();
     pushLog('Bomb away! Watch out below!', 'warn', 2);
   }
 
-  function setFire() {
-    if (!fighter) return;
+  function dropAtomic() {
+    if (!fighter || fighter.falling) return;
+    if (fighter.atomic <= 0) { pushLog('Atomic bomb already used this flight!', 'warn', 2); return; }
+    fighter.atomic--;
+    bombs.push({ x: fighter.x, y: fighter.y + 10, vx: fighter.dirX * fighter.speed * 0.012, vy: 0.4, kind: 'atomic', exploded: false, age: 0 });
+    snd.atomicDrop();
+    pushLog('ATOMIC BOMB AWAY! Get clear!', 'bad', 2);
+  }
+
+  function setFireAction() {
+    if (!fighter || fighter.falling) return;
     if (fighter.fireRockets <= 0) { pushLog('No fire rockets left!', 'warn', 2); return; }
     let best = null, bd = Infinity;
-    enemyShips.forEach(s => {
-      if (s.hp <= 0) return;
-      const d = Math.hypot(s.x - fighter.x, s.y - fighter.y);
-      if (d < bd) { bd = d; best = s; }
+    enemies.forEach(e => {
+      if (e.hp <= 0 || e.burning) return;
+      const d = Math.abs(e.x - fighter.x);
+      if (d < bd) { bd = d; best = e; }
     });
-    if (!best) { pushLog('No quinqueremes left!', 'good', 2); return; }
+    if (!best) { pushLog('No enemy ships to set on fire!', 'good', 2); return; }
     fighter.fireRockets--;
     fireRockets.push({ x: fighter.x, y: fighter.y, tgtId: best.id });
     snd.fireLaunch();
     pushLog('Fire rocket flying toward ' + best.id + '!', 'warn', 2);
   }
 
-  function dropAtomic() {
-    if (!fighter) return;
-    if (fighter.atomic <= 0) { pushLog('Atomic bomb already used this flight!', 'warn', 2); return; }
-    fighter.atomic--;
-    document.getElementById('k3-atomic-c').textContent = fighter.atomic;
-    bombs.push({ x: fighter.x, y: fighter.y, age: 0, exploded: false, kind: 'atomic' });
-    snd.atomicDrop();
-    pushLog('ATOMIC BOMB AWAY! Get clear!', 'bad', 2);
-  }
-
   function carrierCannons() {
     if (defeatShown) return;
     if (carrierWeapons.cannons <= 0) { pushLog('Cannons empty!', 'warn', 1); return; }
-    if (cannonCooldown > 0) return;
-    let best = null, bd = 110;
-    threats.forEach(t => {
-      if (t.hp <= 0) return;
-      const d = Math.hypot(t.x - CARRIER.x, t.y - CARRIER.y);
-      if (d < bd) { bd = d; best = t; }
+    if (cannonCd > 0) return;
+    let best = null, bd = 460;
+    enemies.forEach(e => {
+      if (e.hp <= 0) return;
+      const d = Math.abs(e.x - carrier.x);
+      if (d < bd) { bd = d; best = e; }
     });
-    if (!best) { pushLog('No trireme in cannon range.', 'warn', 1); return; }
+    if (!best) { pushLog('No enemy in cannon range — let them come closer.', 'warn', 1); return; }
     carrierWeapons.cannons--;
-    cannonCooldown = 8;
+    cannonCd = 8;
     snd.cannon();
-    effects.push({ kind: 'muzzle', x: CARRIER.x, y: CARRIER.y, tx: best.x, ty: best.y, age: 0 });
-    best.hp = 0;
-    score++;
-    pushLog('Boom! Cannons sank ' + best.id + '!', 'good', 1);
-    if (lockedId === best.id) { lockedId = null; const sb = document.getElementById('k3-shoot-btn'); if (sb) sb.disabled = true; }
-    updateCounts();
-    checkVictory();
+    effects.push({ kind: 'muzzle', x: carrier.x, y: WATER - 30, tx: best.x, ty: WATER - 8, age: 0 });
+    damageEnemy(best, best.type === 'big' ? 1 : 99, 'Cannons', 1);
+    updateHud();
   }
 
   function carrierShipMissile() {
     if (defeatShown) return;
     if (carrierWeapons.shipMissiles <= 0) { pushLog('Ship missiles empty!', 'warn', 1); return; }
-    if (shipMissileCooldown > 0) return;
+    if (shipMissileCd > 0) return;
     let best = null, bd = Infinity;
-    const all = threats.concat(enemyShips);
-    all.forEach(t => {
-      if (t.hp <= 0) return;
-      const d = Math.hypot(t.x - CARRIER.x, t.y - CARRIER.y);
-      if (d < bd) { bd = d; best = t; }
+    enemies.forEach(e => {
+      if (e.hp <= 0) return;
+      const d = Math.abs(e.x - carrier.x);
+      if (d < bd) { bd = d; best = e; }
     });
     if (!best) { pushLog('No enemies left!', 'good', 1); return; }
     carrierWeapons.shipMissiles--;
-    shipMissileCooldown = 12;
-    missiles.push({ x: CARRIER.x, y: CARRIER.y, tgt: best.id, life: 300, from: 'ship' });
+    shipMissileCd = 12;
+    missiles.push({ x: carrier.x, y: WATER - 40, tgt: best.id, life: 320, from: 'ship' });
     snd.missile();
     pushLog('Ship missile fired at ' + best.id + '!', 'warn', 1);
-    updateCounts();
+    updateHud();
   }
 
-  function updateAgentUI() {
-    const c = document.getElementById('k3-agent-c');
-    if (c) c.textContent = agents;
-    const g = document.getElementById('k3-general-v');
-    if (g) {
-      g.textContent = GENERAL.alive ? 'Alive' : 'Eliminated';
-      g.style.color = GENERAL.alive ? '#A32D2D' : '#1D9E75';
-    }
-    const btn = document.getElementById('k3-agent-btn');
-    if (btn) btn.disabled = defeatShown || !GENERAL.alive || agents <= 0;
-  }
-
-  function sendAgent() {
-    if (defeatShown || !GENERAL.alive || agents <= 0) return;
-    if (Math.random() < 0.4) {
-      GENERAL.alive = false;
-      score += 5;
-      snd.explosionBig();
-      effects.push({ kind: 'ram', x: GENERAL.x, y: GENERAL.y + 8, age: 0 });
-      pushLog('Enemy General Killed by a Murderer', 'good', 1);
-      updateCounts();
-      updateAgentUI();
+  function damageEnemy(e, dmg, source, logTo) {
+    if (e.hp <= 0) return;
+    e.hp = Math.max(0, e.hp - dmg);
+    if (e.hp <= 0) {
+      score += e.type === 'big' ? 2 : 1;
+      snd.boomSmall();
+      effects.push({ kind: 'boom', x: e.x, y: WATER - 10, age: 0 });
+      pushLog('Boom! ' + source + ' sank ' + e.id + '!', 'good', logTo);
+      if (lockedId === e.id) { lockedId = null; const sb = document.getElementById('shoot-btn'); if (sb) sb.disabled = true; }
       checkVictory();
     } else {
-      agents--;
-      snd.defeat();
-      pushLog('Failed Mission: Captured Agents', 'bad', 1);
-      pushLog('Agents left: ' + agents, 'warn', 1);
-      updateAgentUI();
+      pushLog(e.id + ' hit! HP ' + e.hp, 'warn', logTo);
     }
-  }
-
-  function setCarrierMove(dir) {
-    if (defeatShown) return;
-    const S = getArmor().speed;
-    if (dir === 'up')    { CARRIER.vx = 0;  CARRIER.vy = -S; }
-    if (dir === 'down')  { CARRIER.vx = 0;  CARRIER.vy = S; }
-    if (dir === 'left')  { CARRIER.vx = -S; CARRIER.vy = 0; }
-    if (dir === 'right') { CARRIER.vx = S;  CARRIER.vy = 0; }
-    if (dir === 'stop')  { CARRIER.vx = 0;  CARRIER.vy = 0; }
+    updateHud();
   }
 
   function startNewBattle() {
@@ -846,592 +838,565 @@ input[type="range"]::-moz-range-thumb {
     pickCaptain();
     resetState();
     clearOutcomeCards();
-    document.getElementById('k3-flight-view').hidden = true;
-    document.getElementById('k3-launch-view').hidden = false;
-    document.getElementById('k3-shoot-btn').disabled = true;
+    document.getElementById('flight-view').hidden = true;
+    document.getElementById('launch-view').hidden = false;
+    document.getElementById('plane-view-block').hidden = true;
+    document.getElementById('shoot-btn').disabled = true;
     setActivePill('No planes flying', false);
-    renderDeck();
-    renderLog(1);
-    renderLog(2);
+    renderTypeList();
+    renderLog(1); renderLog(2);
     renderArmorButtons();
-    updateCounts();
+    updateNames();
+    updateHud();
     pushLog('Battle ' + battleNum + ' begins! Good luck, Captain ' + captain + '.', 'good', 1);
   }
 
+  /* ================= simulation ================= */
   function step() {
     tick++;
+    if (cannonCd > 0) cannonCd--;
+    if (shipMissileCd > 0) shipMissileCd--;
 
-    if (cannonCooldown > 0) cannonCooldown--;
-    if (shipMissileCooldown > 0) shipMissileCooldown--;
-
+    // carrier
     if (!defeatShown) {
-      CARRIER.x += CARRIER.vx;
-      CARRIER.y += CARRIER.vy;
-      CARRIER.x = Math.max(30, Math.min(370, CARRIER.x));
-      CARRIER.y = Math.max(30, Math.min(370, CARRIER.y));
+      carrier.x += carrier.vx;
+      carrier.x = Math.max(220, Math.min(W - 220, carrier.x));
     }
 
-    FRIENDLIES.forEach(f => {
-      f.wanderT++;
-      const spd = f.kind === 'destroyer' ? 0.55 : 0.3;
-      if (f.kind === 'destroyer') {
-        let best = null, bd = Infinity;
-        threats.forEach(t => {
-          if (t.hp <= 0) return;
-          const d = Math.hypot(t.x - f.x, t.y - f.y);
-          if (d < bd) { bd = d; best = t; }
-        });
-        if (best) { f.tx = best.x; f.ty = best.y; }
-        else if (f.wanderT % 120 === 0) {
-          f.tx = 60 + Math.random() * 280;
-          f.ty = 60 + Math.random() * 280;
-        }
-      } else if (f.wanderT % 150 === 0) {
-        f.tx = 60 + Math.random() * 280;
-        f.ty = 60 + Math.random() * 280;
-      }
-      const dx = f.tx - f.x, dy = f.ty - f.y;
-      const d = Math.hypot(dx, dy);
-      if (d > 4) {
-        f.x += (dx / d) * spd;
-        f.y += (dy / d) * spd;
-      }
-      f.x = Math.max(25, Math.min(375, f.x));
-      f.y = Math.max(25, Math.min(375, f.y));
-
-      if (f.kind === 'destroyer') {
-        threats.forEach(t => {
-          if (t.hp <= 0) return;
-          if (Math.hypot(t.x - f.x, t.y - f.y) < 13) {
-            t.hp = 0;
-            score++;
-            snd.explosionSmall();
-            effects.push({ kind: 'ram', x: t.x, y: t.y, age: 0 });
-            pushLog(f.name + ' rammed and sank ' + t.id + '!', 'good', 1);
-            if (lockedId === t.id) { lockedId = null; const sb = document.getElementById('k3-shoot-btn'); if (sb) sb.disabled = true; }
-            updateCounts();
-            checkVictory();
-          }
-        });
-      }
-    });
-
-    threats.forEach(t => {
-      if (t.hp <= 0) return;
-      const dx = CARRIER.x - t.x, dy = CARRIER.y - t.y;
-      const d = Math.hypot(dx, dy) || 1;
-      t.vx = t.vx * 0.95 + (dx / d) * 0.03;
-      t.vy = t.vy * 0.95 + (dy / d) * 0.03;
-      t.x += t.vx; t.y += t.vy;
-
-      if (!defeatShown && d < 22) {
-        t.hp = 0;
-        const armor = getArmor();
-        effects.push({ kind: 'ram', x: CARRIER.x, y: CARRIER.y, age: 0 });
-        if (Math.random() < armor.block) {
+    // enemies advance toward carrier and ram
+    enemies.forEach(e => {
+      if (e.hp <= 0) return;
+      const dir = carrier.x > e.x ? 1 : -1;
+      e.dir = dir;
+      e.x += dir * e.speed;
+      if (!defeatShown && Math.abs(e.x - carrier.x) < 205) {
+        e.hp = 0;
+        const a = armor();
+        effects.push({ kind: 'boom', x: e.x, y: WATER - 10, age: 0 });
+        if (Math.random() < a.block) {
           snd.block();
-          pushLog(t.id + ' rammed but the ' + armor.name + ' armor held! No damage.', 'good', 1);
+          pushLog(e.id + ' rammed us but the ' + a.name + ' armor held! No damage.', 'good', 1);
         } else {
-          CARRIER.hp = Math.max(0, CARRIER.hp - armor.dmg);
+          carrier.hp = Math.max(0, carrier.hp - RAM_DMG);
           snd.ramHit();
-          pushLog(t.id + ' rammed the carrier! HP -' + armor.dmg.toLocaleString(), 'bad', 1);
+          pushLog(e.id + ' rammed the carrier! HP -' + RAM_DMG.toLocaleString(), 'bad', 1);
         }
-        updateCounts();
+        updateHud();
         checkDefeat();
+        checkVictory();
       }
     });
 
-    if (fighter && !defeatShown) {
-      const spd = (fighter.speed / 100) * 1.8;
-      const rad = (fighter.heading - 90) * Math.PI / 180;
-      fighter.x += Math.cos(rad) * spd;
-      fighter.y += Math.sin(rad) * spd;
-      fighter.fuel = Math.max(0, fighter.fuel - 0.04 - fighter.speed * 0.001);
-      fighter.x = Math.max(10, Math.min(390, fighter.x));
-      fighter.y = Math.max(10, Math.min(390, fighter.y));
-
-      if (fighter.rtb) {
-        const dx = CARRIER.x - fighter.x, dy = CARRIER.y - fighter.y;
-        const tgtHdg = (Math.atan2(dy, dx) * 180 / Math.PI + 90 + 360) % 360;
-        let diff = ((tgtHdg - fighter.heading + 540) % 360) - 180;
-        fighter.heading = (fighter.heading + Math.sign(diff) * Math.min(2.5, Math.abs(diff)) + 360) % 360;
-        if (Math.hypot(dx, dy) < 10) recoverFighter();
+    // escort AI
+    escorts.forEach(s => {
+      let desired;
+      let target = null, bd = Infinity;
+      if (s.hunt) {
+        enemies.forEach(e => {
+          if (e.hp <= 0) return;
+          const d = Math.abs(e.x - s.x);
+          if (d < bd) { bd = d; target = e; }
+        });
       }
-      if (fighter && fighter.fuel < 20 && !fighter.rtb) {
-        fighter.rtb = true;
-        pushLog('Low fuel! Heading back to the carrier.', 'warn', 2);
+      if (target) {
+        const standoff = s.kind === 'sub' ? 260 : 200;
+        if (bd > standoff) desired = target.x; else desired = s.x;
+      } else {
+        desired = carrier.x + s.off;
+      }
+      const dx = desired - s.x;
+      s.x += Math.max(-0.55, Math.min(0.55, dx * 0.02));
+      s.x = Math.max(60, Math.min(W - 60, s.x));
+
+      // fire at target
+      if (target && bd < 560 && s.fireCd <= 0) {
+        if (s.kind === 'sub') {
+          torpedoes.push({ x: s.x, dir: target.x > s.x ? 1 : -1, tgt: target.id, life: 400 });
+          snd.torpedo();
+          s.fireCd = 140 + Math.floor(Math.random() * 60);
+        } else if (s.kind !== 'supply') {
+          shots.push({ x: s.x, y: WATER - 28, tgt: target.id, life: 200 });
+          snd.pew();
+          s.fireCd = (s.kind === 'battleship' ? 55 : 80) + Math.floor(Math.random() * 40);
+        }
+      } else if (s.fireCd > 0) {
+        s.fireCd--;
+      }
+    });
+
+    // player aircraft
+    if (fighter) {
+      if (fighter.falling) {
+        fighter.fallVy += 0.22;
+        fighter.y += fighter.fallVy;
+        fighter.x += fighter.dirX * 1.2;
+        if (fighter.y >= WATER - 6) { crashFighter(); }
+      } else {
+        const spd = (fighter.speed / 100) * 2.2;
+        fighter.x += fighter.dirX * spd;
+        fighter.x = Math.max(30, Math.min(W - 30, fighter.x));
+        fighter.y += (fighter.targetY - fighter.y) * 0.06;
+        const burn = fighter.kind === 'heli' ? 0.045 + fighter.speed * 0.0008 : 0.06 + fighter.speed * 0.0012;
+        fighter.fuel = Math.max(0, fighter.fuel - burn);
+
+        if (fighter.fuel <= 25 && !fighter.lowFuelWarned) {
+          fighter.lowFuelWarned = true;
+          pushLog('LOW FUEL! Press "Come Home" now or you will crash!', 'bad', 2);
+        }
+        if (fighter.fuel <= 0) {
+          fighter.falling = true;
+          fighter.fallVy = 0;
+          snd.crashFall();
+          pushLog(fighter.id + ' is out of fuel and falling!', 'bad', 2);
+        }
+
+        if (fighter.rtb && !fighter.falling) {
+          const dx = carrier.x - fighter.x;
+          fighter.dirX = dx > 0 ? 1 : -1;
+          fighter.targetY = 200;
+          if (Math.abs(dx) < 26) recoverFighter();
+        }
       }
 
       if (fighter) {
-        document.getElementById('k3-missiles').textContent = fighter.missiles;
-        document.getElementById('k3-bombs').textContent = fighter.bombs;
-        document.getElementById('k3-fire').textContent = fighter.fireRockets;
-        document.getElementById('k3-atomic-c').textContent = fighter.atomic;
-        document.getElementById('k3-fuel-v').textContent = Math.round(fighter.fuel) + '%';
-        document.getElementById('k3-fuel-b').style.width = fighter.fuel + '%';
-        document.getElementById('k3-fuel-b').style.background = fighter.fuel < 30 ? '#E24B4A' : (fighter.fuel < 50 ? '#EF9F27' : '#1D9E75');
-        document.getElementById('k3-state').textContent = fighter.rtb ? 'Coming home' : (lockedId ? 'Locked on!' : 'On patrol');
+        document.getElementById('st-missiles').textContent = fighter.missiles;
+        document.getElementById('st-bombs').textContent = fighter.bombs;
+        document.getElementById('st-fire').textContent = fighter.fireRockets;
+        document.getElementById('st-atomic').textContent = fighter.atomic;
+        document.getElementById('fuel-v').textContent = Math.round(fighter.fuel) + '%';
+        const fb = document.getElementById('fuel-b');
+        fb.style.width = fighter.fuel + '%';
+        fb.style.background = fighter.fuel < 25 ? '#E24B4A' : (fighter.fuel < 50 ? '#EF9F27' : '#1D9E75');
+        document.getElementById('flight-state').textContent =
+          fighter.falling ? 'FALLING!' : (fighter.rtb ? 'Coming home' : (lockedId ? 'Locked on!' : 'On patrol'));
       }
     }
 
+    // missiles
     for (let i = missiles.length - 1; i >= 0; i--) {
       const m = missiles[i];
-      const found = findEnemyById(m.tgt);
-      if (!found || found.obj.hp <= 0) { missiles.splice(i, 1); continue; }
-      const t = found.obj;
-      const dx = t.x - m.x, dy = t.y - m.y;
+      const t = enemies.find(e => e.id === m.tgt);
+      if (!t || t.hp <= 0) { missiles.splice(i, 1); continue; }
+      const dx = t.x - m.x, dy = (WATER - 12) - m.y;
       const d = Math.hypot(dx, dy) || 1;
-      const sp = m.from === 'ship' ? 3.6 : 4.2;
-      m.x += (dx / d) * sp;
-      m.y += (dy / d) * sp;
+      const sp = m.from === 'ship' ? 4 : 4.6;
+      m.x += (dx / d) * sp; m.y += (dy / d) * sp;
       m.life--;
-      if (d < 7) {
-        snd.explosionSmall();
-        if (found.kind === 'threat') {
-          t.hp = 0;
-          score++;
-          pushLog('Boom! ' + t.id + ' sank!', 'good', m.from === 'ship' ? 1 : 2);
-          if (lockedId === t.id) { lockedId = null; const sb = document.getElementById('k3-shoot-btn'); if (sb) sb.disabled = true; }
-        } else {
-          t.hp = Math.max(0, t.hp - 1);
-          if (t.hp <= 0) { score += 2; pushLog(t.id + ' sank!', 'good', m.from === 'ship' ? 1 : 2); }
-          else pushLog(t.id + ' hit! HP ' + t.hp, 'warn', m.from === 'ship' ? 1 : 2);
-        }
+      if (d < 12) {
         missiles.splice(i, 1);
-        updateCounts();
-        checkVictory();
+        damageEnemy(t, t.type === 'big' ? 1 : 99, 'Missile', m.from === 'ship' ? 1 : 2);
       } else if (m.life <= 0) {
         missiles.splice(i, 1);
       }
     }
 
-    for (let i = bombs.length - 1; i >= 0; i--) {
-      const b = bombs[i];
-      b.age++;
-      const isAtomic = b.kind === 'atomic';
-      const detonateAt = isAtomic ? 18 : 14;
-      const R = isAtomic ? 85 : 32;
-      if (b.age === detonateAt && !b.exploded) {
-        b.exploded = true;
-        if (isAtomic) snd.atomicBlast(); else snd.explosionSmall();
-        threats.forEach(t => {
-          if (t.hp > 0 && Math.hypot(t.x - b.x, t.y - b.y) < R) {
-            t.hp = 0;
-            score++;
-            pushLog((isAtomic ? 'ATOMIC blast: ' : 'Bomb hit ') + t.id + '!', 'good', 2);
-            if (lockedId === t.id) { lockedId = null; const sb = document.getElementById('k3-shoot-btn'); if (sb) sb.disabled = true; }
-          }
-        });
-        enemyShips.forEach(s => {
-          if (s.hp > 0 && Math.hypot(s.x - b.x, s.y - b.y) < R) {
-            const dmg = isAtomic ? s.hp : 2;
-            s.hp = Math.max(0, s.hp - dmg);
-            if (s.hp <= 0) { score += 2; pushLog((isAtomic ? 'ATOMIC blast: ' : 'Bomb sank ') + s.id + '!', 'good', 2); }
-            else pushLog(s.id + ' hit! HP ' + s.hp, 'warn', 2);
-          }
-        });
-        if (isAtomic && GENERAL.alive && Math.hypot(GENERAL.x - b.x, GENERAL.y - b.y) < R) {
-          GENERAL.alive = false;
-          score += 5;
-          pushLog('ATOMIC blast got General Hanno!', 'good', 2);
-          updateAgentUI();
-        }
-        updateCounts();
-        checkVictory();
-      }
-      const maxAge = isAtomic ? 60 : 30;
-      if (b.age > maxAge) bombs.splice(i, 1);
+    // escort shots
+    for (let i = shots.length - 1; i >= 0; i--) {
+      const sh = shots[i];
+      const t = enemies.find(e => e.id === sh.tgt);
+      if (!t || t.hp <= 0) { shots.splice(i, 1); continue; }
+      const dx = t.x - sh.x, dy = (WATER - 10) - sh.y;
+      const d = Math.hypot(dx, dy) || 1;
+      sh.x += (dx / d) * 5; sh.y += (dy / d) * 5;
+      sh.life--;
+      if (d < 12) {
+        shots.splice(i, 1);
+        damageEnemy(t, t.type === 'big' ? 1 : 99, 'Our AI fleet', 1);
+      } else if (sh.life <= 0) shots.splice(i, 1);
     }
 
+    // torpedoes
+    for (let i = torpedoes.length - 1; i >= 0; i--) {
+      const tp = torpedoes[i];
+      const t = enemies.find(e => e.id === tp.tgt);
+      if (!t || t.hp <= 0) { torpedoes.splice(i, 1); continue; }
+      tp.x += tp.dir * 3.4;
+      tp.life--;
+      if (Math.abs(tp.x - t.x) < 14) {
+        torpedoes.splice(i, 1);
+        snd.boomBig();
+        effects.push({ kind: 'boom', x: t.x, y: WATER + 6, age: 0 });
+        damageEnemy(t, t.type === 'big' ? 2 : 99, 'Submarine torpedo', 1);
+      } else if (tp.life <= 0) torpedoes.splice(i, 1);
+    }
+
+    // bombs
+    for (let i = bombs.length - 1; i >= 0; i--) {
+      const b = bombs[i];
+      if (!b.exploded) {
+        b.vy += 0.18;
+        b.x += b.vx;
+        b.y += b.vy;
+        if (b.y >= WATER - 8) {
+          b.exploded = true;
+          b.age = 0;
+          const isAtomic = b.kind === 'atomic';
+          const R = isAtomic ? 320 : 70;
+          if (isAtomic) snd.atomicBlast(); else snd.boomSmall();
+          enemies.forEach(e => {
+            if (e.hp > 0 && Math.abs(e.x - b.x) < R) {
+              damageEnemy(e, isAtomic ? 99 : (e.type === 'big' ? 2 : 99), isAtomic ? 'ATOMIC blast' : 'Bomb', 2);
+            }
+          });
+        }
+      } else {
+        b.age++;
+        const maxAge = b.kind === 'atomic' ? 55 : 22;
+        if (b.age > maxAge) bombs.splice(i, 1);
+      }
+    }
+
+    // fire rockets
     for (let i = fireRockets.length - 1; i >= 0; i--) {
       const r = fireRockets[i];
-      const tgt = enemyShips.find(s => s.id === r.tgtId);
-      if (!tgt || tgt.hp <= 0) { fireRockets.splice(i, 1); continue; }
-      const dx = tgt.x - r.x, dy = tgt.y - r.y;
+      const t = enemies.find(e => e.id === r.tgtId);
+      if (!t || t.hp <= 0) { fireRockets.splice(i, 1); continue; }
+      const dx = t.x - r.x, dy = (WATER - 14) - r.y;
       const d = Math.hypot(dx, dy) || 1;
-      r.x += (dx / d) * 4;
-      r.y += (dy / d) * 4;
-      if (d < 8) {
-        tgt.burning = true;
+      r.x += (dx / d) * 4.4; r.y += (dy / d) * 4.4;
+      if (d < 12) {
+        t.burning = true;
         snd.ignite();
-        pushLog(tgt.id + ' is on fire!', 'warn', 2);
+        pushLog(t.id + ' is on fire!', 'warn', 2);
         fireRockets.splice(i, 1);
       }
     }
 
-    enemyShips.forEach(s => {
-      if (s.burning && s.hp > 0) {
-        s.burnT = (s.burnT || 0) + 1;
-        if (s.burnT % 40 === 0) {
-          s.hp--;
-          if (s.hp <= 0) {
-            score += 2;
-            snd.explosionSmall();
-            pushLog(s.id + ' burned up and sank!', 'good', 2);
-            updateCounts();
-            checkVictory();
-          } else {
-            pushLog(s.id + ' is burning... ' + s.hp + ' HP left.', 'warn', 2);
-          }
+    // burning
+    enemies.forEach(e => {
+      if (e.burning && e.hp > 0) {
+        e.burnT++;
+        if (e.burnT % 40 === 0) {
+          damageEnemy(e, 1, 'The fire', 2);
         }
       }
     });
 
+    // effects age
     for (let i = effects.length - 1; i >= 0; i--) {
       effects[i].age++;
-      if (effects[i].age > 12) effects.splice(i, 1);
+      if (effects[i].age > 16) effects.splice(i, 1);
     }
 
-    renderAll();
-  }
-
-  function renderFriendlyShip(g, sh) {
-    const px = sh.x, py = sh.y;
-    if (sh.kind === 'destroyer') {
-      const path = document.createElementNS(NS, 'path');
-      path.setAttribute('d', 'M ' + (px-4) + ' ' + (py-14) + ' L ' + (px-8) + ' ' + (py) + ' L ' + (px-4) + ' ' + (py-2) + ' L ' + px + ' ' + (py+1) + ' L ' + (px+4) + ' ' + (py-2) + ' L ' + (px+8) + ' ' + (py) + ' L ' + (px+4) + ' ' + (py-14) + ' Z');
-      path.setAttribute('fill', '#378ADD');
-      path.setAttribute('stroke', '#0C447C');
-      path.setAttribute('stroke-width', 0.6);
-      g.appendChild(path);
-    } else if (sh.kind === 'supply') {
-      const r = document.createElementNS(NS, 'rect');
-      r.setAttribute('x', px - 11); r.setAttribute('y', py - 7);
-      r.setAttribute('width', 22); r.setAttribute('height', 14);
-      r.setAttribute('rx', 2);
-      r.setAttribute('fill', '#1D9E75');
-      r.setAttribute('stroke', '#04342C');
-      r.setAttribute('stroke-width', 0.6);
-      g.appendChild(r);
-    } else if (sh.kind === 'sub') {
-      const el = document.createElementNS(NS, 'ellipse');
-      el.setAttribute('cx', px); el.setAttribute('cy', py);
-      el.setAttribute('rx', 10); el.setAttribute('ry', 4);
-      el.setAttribute('fill', '#5DCAA5');
-      el.setAttribute('stroke', '#04342C');
-      el.setAttribute('stroke-width', 0.6);
-      g.appendChild(el);
-    }
-    const lab = document.createElementNS(NS, 'text');
-    lab.setAttribute('x', px);
-    lab.setAttribute('y', py + 20);
-    lab.setAttribute('font-size', 8);
-    lab.setAttribute('fill', sh.kind === 'destroyer' ? '#0C447C' : '#04342C');
-    lab.setAttribute('text-anchor', 'middle');
-    lab.setAttribute('font-weight', '500');
-    lab.textContent = sh.name;
-    g.appendChild(lab);
-  }
-
-  function renderGeneral(g) {
-    if (!GENERAL.alive) return;
-    const px = GENERAL.x, py = GENERAL.y;
-    const hull = document.createElementNS(NS, 'ellipse');
-    hull.setAttribute('cx', px); hull.setAttribute('cy', py);
-    hull.setAttribute('rx', 9); hull.setAttribute('ry', 16);
-    hull.setAttribute('fill', '#4B1528'); hull.setAttribute('stroke', '#2C0812');
-    hull.setAttribute('stroke-width', 0.8);
-    g.appendChild(hull);
-    const sail = document.createElementNS(NS, 'path');
-    sail.setAttribute('d', 'M ' + px + ' ' + (py-10) + ' L ' + (px+9) + ' ' + (py-4) + ' L ' + (px+9) + ' ' + (py+2) + ' L ' + px + ' ' + (py-2) + ' Z');
-    sail.setAttribute('fill', '#D4537E');
-    g.appendChild(sail);
-    const crown = document.createElementNS(NS, 'circle');
-    crown.setAttribute('cx', px); crown.setAttribute('cy', py + 4);
-    crown.setAttribute('r', 2.5);
-    crown.setAttribute('fill', '#EF9F27');
-    g.appendChild(crown);
-    const lab = document.createElementNS(NS, 'text');
-    lab.setAttribute('x', px); lab.setAttribute('y', py + 28);
-    lab.setAttribute('font-size', 8);
-    lab.setAttribute('fill', '#4B1528');
-    lab.setAttribute('text-anchor', 'middle');
-    lab.setAttribute('font-weight', '500');
-    lab.textContent = 'General Hanno';
-    g.appendChild(lab);
-  }
-
-  function renderCarrier(g, cx, cy) {
-    const armor = getArmor();
-    const hullColor = armor.id === 'heavy' ? '#26215C' : (armor.id === 'light' ? '#7F77DD' : '#534AB7');
-    const hull = document.createElementNS(NS, 'rect');
-    hull.setAttribute('x', cx - 14); hull.setAttribute('y', cy - 16);
-    hull.setAttribute('width', 28); hull.setAttribute('height', 38);
-    hull.setAttribute('rx', 4);
-    hull.setAttribute('fill', hullColor);
-    hull.setAttribute('stroke', '#26215C');
-    hull.setAttribute('stroke-width', 0.8);
-    g.appendChild(hull);
-    const deck = document.createElementNS(NS, 'rect');
-    deck.setAttribute('x', cx - 10); deck.setAttribute('y', cy - 12);
-    deck.setAttribute('width', 20); deck.setAttribute('height', 6);
-    deck.setAttribute('fill', '#9FE1CB');
-    g.appendChild(deck);
-    const island = document.createElementNS(NS, 'rect');
-    island.setAttribute('x', cx - 5); island.setAttribute('y', cy - 5);
-    island.setAttribute('width', 10); island.setAttribute('height', 22);
-    island.setAttribute('fill', '#7F77DD');
-    g.appendChild(island);
-    const lab = document.createElementNS(NS, 'text');
-    lab.setAttribute('x', cx); lab.setAttribute('y', cy + 38);
-    lab.setAttribute('font-size', 10);
-    lab.setAttribute('fill', '#26215C');
-    lab.setAttribute('text-anchor', 'middle');
-    lab.setAttribute('font-weight', '500');
-    lab.textContent = 'USS Liberty';
-    g.appendChild(lab);
-    if (CARRIER.hp <= 2) {
-      const flicker = 0.6 + 0.4 * Math.abs(Math.sin(tick * 0.4));
-      const smoke = document.createElementNS(NS, 'circle');
-      smoke.setAttribute('cx', cx); smoke.setAttribute('cy', cy - 5);
-      smoke.setAttribute('r', 6); smoke.setAttribute('fill', '#EF9F27');
-      smoke.setAttribute('opacity', flicker * 0.7);
-      g.appendChild(smoke);
-    }
-  }
-
-  function renderAll() {
-    friendliesG.innerHTML = '';
-    renderCarrier(friendliesG, CARRIER.x, CARRIER.y);
-    FRIENDLIES.forEach(sh => renderFriendlyShip(friendliesG, sh));
-    renderGeneral(friendliesG);
-
-    eShipsG.innerHTML = '';
-    enemyShips.forEach(s => {
-      if (s.hp <= 0) return;
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('transform', 'translate(' + s.x + ',' + s.y + ')');
-      const hull = document.createElementNS(NS, 'ellipse');
-      hull.setAttribute('cx', 0); hull.setAttribute('cy', 0);
-      hull.setAttribute('rx', 6); hull.setAttribute('ry', 14);
-      hull.setAttribute('fill', '#793030'); hull.setAttribute('stroke', '#501313');
-      hull.setAttribute('stroke-width', 0.7);
-      g.appendChild(hull);
-      const ram = document.createElementNS(NS, 'polygon');
-      ram.setAttribute('points', '0,15 -3,11 3,11');
-      ram.setAttribute('fill', '#501313');
-      g.appendChild(ram);
-      const mast = document.createElementNS(NS, 'rect');
-      mast.setAttribute('x', -0.7); mast.setAttribute('y', -8);
-      mast.setAttribute('width', 1.5); mast.setAttribute('height', 9);
-      mast.setAttribute('fill', '#2C2C2A');
-      g.appendChild(mast);
-      const sail = document.createElementNS(NS, 'path');
-      sail.setAttribute('d', 'M 0.8 -8 L 6 -4 L 6 0 L 0.8 -3 Z');
-      sail.setAttribute('fill', '#F09595'); sail.setAttribute('stroke', '#A32D2D');
-      sail.setAttribute('stroke-width', 0.5);
-      g.appendChild(sail);
-      if (s.burning) {
-        const flicker = 0.7 + 0.3 * Math.abs(Math.sin(tick * 0.4));
-        const fire = document.createElementNS(NS, 'circle');
-        fire.setAttribute('cx', 0); fire.setAttribute('cy', -1);
-        fire.setAttribute('r', 9);
-        fire.setAttribute('fill', '#EF9F27'); fire.setAttribute('opacity', flicker);
-        g.appendChild(fire);
-        const inner = document.createElementNS(NS, 'circle');
-        inner.setAttribute('cx', 0); inner.setAttribute('cy', -1);
-        inner.setAttribute('r', 4);
-        inner.setAttribute('fill', '#E24B4A'); inner.setAttribute('opacity', flicker);
-        g.appendChild(inner);
-      }
-      eShipsG.appendChild(g);
-      const lab = document.createElementNS(NS, 'text');
-      lab.setAttribute('x', s.x); lab.setAttribute('y', s.y + 25);
-      lab.setAttribute('font-size', 9); lab.setAttribute('fill', '#501313');
-      lab.setAttribute('text-anchor', 'middle'); lab.setAttribute('font-weight', '500');
-      lab.textContent = s.id + ' (HP ' + s.hp + ')';
-      eShipsG.appendChild(lab);
-    });
-
-    threatsG.innerHTML = '';
-    threats.forEach(t => {
-      if (t.hp <= 0) return;
-      const angle = Math.atan2(t.vy, t.vx) * 180 / Math.PI - 90;
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('transform', 'translate(' + t.x + ',' + t.y + ') rotate(' + angle + ')');
-      const hull = document.createElementNS(NS, 'ellipse');
-      hull.setAttribute('cx', 0); hull.setAttribute('cy', 0);
-      hull.setAttribute('rx', 4); hull.setAttribute('ry', 10);
-      hull.setAttribute('fill', '#A32D2D'); hull.setAttribute('stroke', '#501313');
-      hull.setAttribute('stroke-width', 0.6);
-      g.appendChild(hull);
-      const ram = document.createElementNS(NS, 'polygon');
-      ram.setAttribute('points', '0,11 -2,8 2,8');
-      ram.setAttribute('fill', '#501313');
-      g.appendChild(ram);
-      const mast = document.createElementNS(NS, 'circle');
-      mast.setAttribute('cx', 0); mast.setAttribute('cy', 0);
-      mast.setAttribute('r', 1.4); mast.setAttribute('fill', '#2C2C2A');
-      g.appendChild(mast);
-      threatsG.appendChild(g);
-      const lab = document.createElementNS(NS, 'text');
-      lab.setAttribute('x', t.x + 11); lab.setAttribute('y', t.y + 3);
-      lab.setAttribute('font-size', 9); lab.setAttribute('fill', '#A32D2D');
-      lab.setAttribute('font-weight', '500');
-      lab.textContent = t.id;
-      threatsG.appendChild(lab);
-    });
-
-    fightersG.innerHTML = '';
+    // cameras
+    if (followMode) camX = carrier.x - VIEW_W / 2;
+    camX = Math.max(0, Math.min(W - VIEW_W, camX));
+    document.getElementById('use-fleet').setAttribute('transform', 'translate(' + (-camX) + ',0)');
     if (fighter) {
-      const g = document.createElementNS(NS, 'g');
-      g.setAttribute('transform', 'translate(' + fighter.x + ',' + fighter.y + ') rotate(' + fighter.heading + ')');
-      const wings = document.createElementNS(NS, 'path');
-      wings.setAttribute('d', 'M 0 -11 L -8 8 L 0 5 L 8 8 Z');
-      wings.setAttribute('fill', '#1D9E75');
-      wings.setAttribute('stroke', '#04342C'); wings.setAttribute('stroke-width', '0.8');
-      g.appendChild(wings);
-      fightersG.appendChild(g);
-      const lab = document.createElementNS(NS, 'text');
-      lab.setAttribute('x', fighter.x + 12); lab.setAttribute('y', fighter.y + 3);
-      lab.setAttribute('font-size', 9); lab.setAttribute('fill', '#04342C');
-      lab.setAttribute('font-weight', '500');
-      lab.textContent = fighter.id;
-      fightersG.appendChild(lab);
+      let pcx = Math.max(0, Math.min(W - VIEW_W, fighter.x - VIEW_W / 2));
+      let pcy = Math.max(0, Math.min(H - 300, fighter.y - 150));
+      document.getElementById('use-plane').setAttribute('transform', 'translate(' + (-pcx) + ',' + (-pcy) + ')');
+    }
 
-      if (lockedId) {
-        const tgt = threats.find(x => x.id === lockedId && x.hp > 0);
-        if (tgt) {
-          lockRing.setAttribute('cx', tgt.x); lockRing.setAttribute('cy', tgt.y);
-          lockRing.setAttribute('opacity', String(0.5 + 0.4 * Math.abs(Math.sin(tick * 0.2))));
-        } else {
-          lockRing.setAttribute('opacity', '0'); lockedId = null;
-          const sb = document.getElementById('k3-shoot-btn'); if (sb) sb.disabled = true;
-        }
-      } else {
-        lockRing.setAttribute('opacity', '0');
+    renderWorld();
+  }
+
+  /* ================= renderer (side view) ================= */
+  function shipFlag(x, y, color) {
+    return '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y - 16) + '" stroke="#3A3A36" stroke-width="1.5"/>' +
+      '<rect x="' + x + '" y="' + (y - 16) + '" width="12" height="8" fill="' + color + '"/>';
+  }
+
+  function drawCarrier(f) {
+    const x = carrier.x;
+    const a = armor();
+    let s = '';
+    s += '<path d="M ' + (x - 190) + ' ' + (WATER - 38) + ' L ' + (x + 190) + ' ' + (WATER - 38) + ' L ' + (x + 165) + ' ' + (WATER + 18) + ' L ' + (x - 165) + ' ' + (WATER + 18) + ' Z" fill="#6B7280" stroke="#3F4650" stroke-width="1.5"/>';
+    s += '<rect x="' + (x - 190) + '" y="' + (WATER - 44) + '" width="380" height="8" fill="#4B5563"/>';
+    s += '<rect x="' + (x - 186) + '" y="' + (WATER - 42) + '" width="372" height="3" fill="' + a.color + '"/>';
+    s += '<rect x="' + (x + 60) + '" y="' + (WATER - 82) + '" width="52" height="38" fill="#525A66" stroke="#3F4650"/>';
+    s += '<rect x="' + (x + 66) + '" y="' + (WATER - 76) + '" width="18" height="8" fill="#9FE1CB"/>';
+    s += '<line x1="' + (x + 100) + '" y1="' + (WATER - 82) + '" x2="' + (x + 100) + '" y2="' + (WATER - 100) + '" stroke="#3F4650" stroke-width="2"/>';
+    s += shipFlag(x + 100, WATER - 100, f.flag);
+    for (let i = 0; i < 3; i++) {
+      const px = x - 150 + i * 46;
+      s += '<path d="M ' + px + ' ' + (WATER - 46) + ' l 20 0 l -6 -7 l -10 0 Z" fill="#1D9E75"/>';
+    }
+    const pct = carrier.hp / carrier.maxHp;
+    if (pct <= 0.5 && !defeatShown) {
+      const fl = 0.5 + 0.5 * Math.abs(Math.sin(tick * 0.4));
+      s += '<circle cx="' + (x - 60) + '" cy="' + (WATER - 50) + '" r="8" fill="#EF9F27" opacity="' + fl + '"/>';
+      s += '<circle cx="' + (x - 60) + '" cy="' + (WATER - 62) + '" r="6" fill="#5F5E5A" opacity="0.7"/>';
+    }
+    s += '<text x="' + x + '" y="' + (WATER + 36) + '" font-size="13" fill="#FFFFFF" opacity="0.95" text-anchor="middle" font-weight="600">' + f.prefix + ' Liberty · Aircraft Carrier</text>';
+    return s;
+  }
+
+  function drawEscort(s0, f) {
+    const x = s0.x;
+    let s = '';
+    if (s0.kind === 'battleship') {
+      s += '<path d="M ' + (x - 150) + ' ' + (WATER - 22) + ' L ' + (x + 150) + ' ' + (WATER - 22) + ' L ' + (x + 128) + ' ' + (WATER + 14) + ' L ' + (x - 128) + ' ' + (WATER + 14) + ' Z" fill="#5B6470" stroke="#3F4650" stroke-width="1.5"/>';
+      s += '<rect x="' + (x - 30) + '" y="' + (WATER - 48) + '" width="60" height="26" fill="#4B5563"/>';
+      s += '<rect x="' + (x - 95) + '" y="' + (WATER - 34) + '" width="34" height="12" fill="#3F4650"/><line x1="' + (x - 95) + '" y1="' + (WATER - 28) + '" x2="' + (x - 125) + '" y2="' + (WATER - 34) + '" stroke="#3F4650" stroke-width="4"/>';
+      s += '<rect x="' + (x + 55) + '" y="' + (WATER - 34) + '" width="34" height="12" fill="#3F4650"/><line x1="' + (x + 89) + '" y1="' + (WATER - 28) + '" x2="' + (x + 120) + '" y2="' + (WATER - 34) + '" stroke="#3F4650" stroke-width="4"/>';
+      s += '<line x1="' + x + '" y1="' + (WATER - 48) + '" x2="' + x + '" y2="' + (WATER - 66) + '" stroke="#3F4650" stroke-width="2"/>';
+      s += shipFlag(x, WATER - 66, f.flag);
+      s += '<text x="' + x + '" y="' + (WATER + 30) + '" font-size="11" fill="#FFFFFF" opacity="0.9" text-anchor="middle">' + f.prefix + ' ' + s0.name + ' · Battleship</text>';
+    } else if (s0.kind === 'destroyer') {
+      s += '<path d="M ' + (x - 115) + ' ' + (WATER - 18) + ' L ' + (x + 118) + ' ' + (WATER - 18) + ' L ' + (x + 95) + ' ' + (WATER + 12) + ' L ' + (x - 95) + ' ' + (WATER + 12) + ' Z" fill="#66707C" stroke="#3F4650" stroke-width="1.2"/>';
+      s += '<rect x="' + (x - 22) + '" y="' + (WATER - 38) + '" width="44" height="20" fill="#4B5563"/>';
+      s += '<rect x="' + (x - 70) + '" y="' + (WATER - 27) + '" width="24" height="9" fill="#3F4650"/><line x1="' + (x - 70) + '" y1="' + (WATER - 23) + '" x2="' + (x - 92) + '" y2="' + (WATER - 27) + '" stroke="#3F4650" stroke-width="3"/>';
+      s += '<line x1="' + (x + 8) + '" y1="' + (WATER - 38) + '" x2="' + (x + 14) + '" y2="' + (WATER - 56) + '" stroke="#3F4650" stroke-width="2"/>';
+      s += shipFlag(x + 14, WATER - 56, f.flag);
+      s += '<text x="' + x + '" y="' + (WATER + 28) + '" font-size="11" fill="#FFFFFF" opacity="0.9" text-anchor="middle">' + f.prefix + ' ' + s0.name + ' · Destroyer</text>';
+    } else if (s0.kind === 'supply') {
+      s += '<path d="M ' + (x - 105) + ' ' + (WATER - 24) + ' L ' + (x + 105) + ' ' + (WATER - 24) + ' L ' + (x + 88) + ' ' + (WATER + 12) + ' L ' + (x - 88) + ' ' + (WATER + 12) + ' Z" fill="#707A68" stroke="#4A5244" stroke-width="1.2"/>';
+      s += '<rect x="' + (x - 75) + '" y="' + (WATER - 40) + '" width="28" height="16" fill="#BA7517"/>';
+      s += '<rect x="' + (x - 42) + '" y="' + (WATER - 40) + '" width="28" height="16" fill="#185FA5"/>';
+      s += '<rect x="' + (x - 9) + '" y="' + (WATER - 40) + '" width="28" height="16" fill="#1D9E75"/>';
+      s += '<rect x="' + (x + 55) + '" y="' + (WATER - 52) + '" width="8" height="28" fill="#4A5244"/><line x1="' + (x + 59) + '" y1="' + (WATER - 52) + '" x2="' + (x + 30) + '" y2="' + (WATER - 44) + '" stroke="#4A5244" stroke-width="2"/>';
+      s += shipFlag(x + 80, WATER - 30, f.flag);
+      s += '<text x="' + x + '" y="' + (WATER + 28) + '" font-size="11" fill="#FFFFFF" opacity="0.9" text-anchor="middle">' + f.prefix + ' ' + s0.name + ' · Supply Ship</text>';
+    } else if (s0.kind === 'sub') {
+      const y = WATER + 82;
+      s += '<ellipse cx="' + x + '" cy="' + y + '" rx="98" ry="20" fill="#31404F" stroke="#1E2A36" stroke-width="1.5"/>';
+      s += '<rect x="' + (x - 14) + '" y="' + (y - 36) + '" width="30" height="18" rx="3" fill="#31404F" stroke="#1E2A36"/>';
+      s += '<line x1="' + (x + 1) + '" y1="' + (y - 36) + '" x2="' + (x + 1) + '" y2="' + (y - 48) + '" stroke="#1E2A36" stroke-width="2"/>';
+      s += '<circle cx="' + (x - 60) + '" cy="' + y + '" r="4" fill="#9FE1CB" opacity="0.8"/>';
+      s += '<text x="' + x + '" y="' + (y + 38) + '" font-size="11" fill="#CFE8F7" opacity="0.85" text-anchor="middle">' + f.prefix + ' ' + s0.name + ' · Submarine</text>';
+    }
+    return s;
+  }
+
+  function drawEnemy(e, ef) {
+    const dir = e.dir || 1;
+    const x = e.x;
+    let s = '<g transform="translate(' + x + ',' + WATER + ') scale(' + dir + ',1)">';
+    if (e.type === 'small') {
+      s += '<path d="M -55 -12 Q 0 -20 58 -10 L 46 8 Q 0 16 -44 8 Z" fill="' + ef.hull + '" stroke="' + ef.hullDark + '" stroke-width="1.5"/>';
+      s += '<path d="M 58 -10 L 74 -4 L 58 2 Z" fill="' + ef.hullDark + '"/>';
+      for (let i = -3; i <= 3; i++) {
+        s += '<line x1="' + (i * 13) + '" y1="6" x2="' + (i * 13 + 7) + '" y2="20" stroke="' + ef.hullDark + '" stroke-width="2"/>';
+      }
+      s += '<line x1="0" y1="-14" x2="0" y2="-52" stroke="' + ef.hullDark + '" stroke-width="2.5"/>';
+      s += '<path d="M -22 -50 L 22 -50 L 18 -24 L -18 -24 Z" fill="' + ef.sail + '" stroke="' + ef.hullDark + '" stroke-width="1"/>';
+    } else {
+      s += '<path d="M -85 -18 Q 0 -30 88 -14 L 72 12 Q 0 24 -68 12 Z" fill="' + ef.hull + '" stroke="' + ef.hullDark + '" stroke-width="2"/>';
+      s += '<path d="M 88 -14 L 110 -5 L 88 5 Z" fill="' + ef.hullDark + '"/>';
+      for (let i = -4; i <= 4; i++) {
+        s += '<line x1="' + (i * 16) + '" y1="10" x2="' + (i * 16 + 8) + '" y2="26" stroke="' + ef.hullDark + '" stroke-width="2.5"/>';
+      }
+      s += '<line x1="-28" y1="-20" x2="-28" y2="-70" stroke="' + ef.hullDark + '" stroke-width="3"/>';
+      s += '<path d="M -54 -68 L -2 -68 L -6 -34 L -50 -34 Z" fill="' + ef.sail + '" stroke="' + ef.hullDark + '" stroke-width="1"/>';
+      s += '<line x1="30" y1="-20" x2="30" y2="-58" stroke="' + ef.hullDark + '" stroke-width="3"/>';
+      s += '<path d="M 8 -56 L 54 -56 L 50 -30 L 12 -30 Z" fill="' + ef.sail + '" stroke="' + ef.hullDark + '" stroke-width="1"/>';
+      s += '<rect x="-60" y="-26" width="14" height="8" fill="' + ef.accent + '"/>';
+    }
+    s += '</g>';
+    if (e.burning) {
+      const fl = 0.6 + 0.4 * Math.abs(Math.sin(tick * 0.4));
+      s += '<circle cx="' + x + '" cy="' + (WATER - 30) + '" r="14" fill="#EF9F27" opacity="' + fl + '"/>';
+      s += '<circle cx="' + x + '" cy="' + (WATER - 42) + '" r="8" fill="#E24B4A" opacity="' + fl + '"/>';
+      s += '<circle cx="' + (x + 6) + '" cy="' + (WATER - 56) + '" r="7" fill="#5F5E5A" opacity="0.6"/>';
+    }
+    const label = e.type === 'big' ? e.id + ' (HP ' + e.hp + ')' : e.id;
+    s += '<text x="' + x + '" y="' + (WATER + 42) + '" font-size="11" fill="#FFD3C2" text-anchor="middle" font-weight="600">' + label + '</text>';
+    return s;
+  }
+
+  function drawFighter() {
+    if (!fighter) return '';
+    const x = fighter.x, y = fighter.y, dir = fighter.dirX;
+    let s = '<g transform="translate(' + x + ',' + y + ') scale(' + dir + ',1)">';
+    if (fighter.kind === 'jet') {
+      s += '<path d="M 26 0 L 4 -6 L -20 -4 L -26 -10 L -24 0 L -26 10 L -20 4 L 4 6 Z" fill="#1D9E75" stroke="#04342C" stroke-width="1.2"/>';
+      s += '<circle cx="10" cy="-2" r="2.5" fill="#9FE1CB"/>';
+      if (fighter.speed > 60 && !fighter.falling) {
+        s += '<path d="M -26 -3 L -40 0 L -26 3 Z" fill="#EF9F27" opacity="' + (0.5 + 0.4 * Math.abs(Math.sin(tick))) + '"/>';
       }
     } else {
-      lockRing.setAttribute('opacity', '0');
+      s += '<ellipse cx="0" cy="0" rx="20" ry="9" fill="#1D9E75" stroke="#04342C" stroke-width="1.2"/>';
+      s += '<path d="M -18 -2 L -38 -5 L -38 1 L -18 3 Z" fill="#0F6E56"/>';
+      s += '<line x1="-38" y1="-8" x2="-38" y2="2" stroke="#04342C" stroke-width="2"/>';
+      s += '<circle cx="6" cy="-1" r="2.5" fill="#9FE1CB"/>';
+      const r = 24 * Math.abs(Math.sin(tick * 0.9)) + 4;
+      s += '<line x1="' + (-r) + '" y1="-12" x2="' + r + '" y2="-12" stroke="#04342C" stroke-width="2"/>';
+      s += '<line x1="0" y1="-9" x2="0" y2="-12" stroke="#04342C" stroke-width="2"/>';
+    }
+    s += '</g>';
+    s += '<text x="' + x + '" y="' + (y - 20) + '" font-size="11" fill="#FFFFFF" opacity="0.95" text-anchor="middle" font-weight="600">' + fighter.id + '</text>';
+    return s;
+  }
+
+  function renderWorld() {
+    const sd = sea();
+    const f = faction();
+    const ef = enemyF();
+    let s = '';
+
+    // sky
+    s += '<rect x="0" y="0" width="' + W + '" height="' + WATER + '" fill="' + sd.sky + '"/>';
+    s += '<rect x="0" y="' + (WATER - 90) + '" width="' + W + '" height="90" fill="' + sd.skyLow + '" opacity="0.6"/>';
+    s += '<circle cx="620" cy="70" r="42" fill="' + sd.sun + '"/>';
+    for (let i = 0; i < 7; i++) {
+      const cx = (i * 620 + tick * 0.2) % (W + 300) - 150;
+      const cy = 55 + (i % 3) * 26;
+      s += '<g fill="' + sd.cloud + '" opacity="0.85"><ellipse cx="' + cx + '" cy="' + cy + '" rx="52" ry="15"/><ellipse cx="' + (cx + 34) + '" cy="' + (cy - 9) + '" rx="34" ry="12"/></g>';
     }
 
-    missilesG.innerHTML = '';
+    // sea
+    s += '<rect x="0" y="' + WATER + '" width="' + W + '" height="' + (H - WATER) + '" fill="' + sd.sea + '"/>';
+    s += '<rect x="0" y="' + (WATER + 90) + '" width="' + W + '" height="' + (H - WATER - 90) + '" fill="' + sd.deep + '"/>';
+    for (let x = 0; x < W; x += 90) {
+      const xo = (x + tick * 0.8) % W;
+      s += '<path d="M ' + xo + ' ' + WATER + ' q 22 -7 45 0" stroke="#FFFFFF" stroke-width="2" fill="none" opacity="0.35"/>';
+    }
+    s += '<line x1="0" y1="' + WATER + '" x2="' + W + '" y2="' + WATER + '" stroke="#FFFFFF" stroke-width="1" opacity="0.5"/>';
+
+    // torpedoes (underwater)
+    torpedoes.forEach(tp => {
+      s += '<rect x="' + (tp.x - 9) + '" y="' + (WATER + 24) + '" width="18" height="6" rx="3" fill="#17222C"/>';
+      s += '<circle cx="' + (tp.x - tp.dir * 12) + '" cy="' + (WATER + 27) + '" r="3" fill="#9FE1CB" opacity="0.6"/>';
+    });
+
+    // ships
+    escorts.forEach(e0 => { s += drawEscort(e0, f); });
+    s += drawCarrier(f);
+    enemies.forEach(e => { if (e.hp > 0) s += drawEnemy(e, ef); });
+
+    // lock ring
+    if (lockedId) {
+      const t = enemies.find(e => e.id === lockedId && e.hp > 0);
+      if (t) {
+        const op = 0.5 + 0.4 * Math.abs(Math.sin(tick * 0.2));
+        s += '<circle cx="' + t.x + '" cy="' + (WATER - 15) + '" r="46" fill="none" stroke="#EF9F27" stroke-width="3" stroke-dasharray="8 6" opacity="' + op + '"/>';
+      }
+    }
+
+    // projectiles
     missiles.forEach(m => {
-      const d = document.createElementNS(NS, 'circle');
-      d.setAttribute('cx', m.x); d.setAttribute('cy', m.y);
-      d.setAttribute('r', m.from === 'ship' ? 3 : 2.5);
-      d.setAttribute('fill', m.from === 'ship' ? '#26215C' : '#EF9F27');
-      d.setAttribute('stroke', m.from === 'ship' ? '#0a0530' : '#854F0B');
-      d.setAttribute('stroke-width', '0.5');
-      missilesG.appendChild(d);
+      s += '<circle cx="' + m.x + '" cy="' + m.y + '" r="' + (m.from === 'ship' ? 5 : 4) + '" fill="' + (m.from === 'ship' ? '#26215C' : '#EF9F27') + '" stroke="#3A2A00" stroke-width="0.8"/>';
+      s += '<circle cx="' + m.x + '" cy="' + (m.y + 3) + '" r="2" fill="#FFFFFF" opacity="0.6"/>';
+    });
+    shots.forEach(sh => {
+      s += '<circle cx="' + sh.x + '" cy="' + sh.y + '" r="3.5" fill="#185FA5" stroke="#0C2E4E" stroke-width="0.8"/>';
     });
     fireRockets.forEach(r => {
-      const d = document.createElementNS(NS, 'circle');
-      d.setAttribute('cx', r.x); d.setAttribute('cy', r.y); d.setAttribute('r', 3);
-      d.setAttribute('fill', '#E24B4A'); d.setAttribute('stroke', '#501313');
-      d.setAttribute('stroke-width', '0.5');
-      missilesG.appendChild(d);
+      s += '<circle cx="' + r.x + '" cy="' + r.y + '" r="4.5" fill="#E24B4A" stroke="#501313" stroke-width="0.8"/>';
     });
-
-    bombsG.innerHTML = '';
     bombs.forEach(b => {
-      const isAtomic = b.kind === 'atomic';
-      const det = isAtomic ? 18 : 14;
-      if (b.age < det) {
-        const grow = (isAtomic ? 3 : 2) + b.age * 0.18;
-        const c = document.createElementNS(NS, 'circle');
-        c.setAttribute('cx', b.x); c.setAttribute('cy', b.y); c.setAttribute('r', grow);
-        c.setAttribute('fill', isAtomic ? '#4B1528' : '#2C2C2A');
-        bombsG.appendChild(c);
+      if (!b.exploded) {
+        const isA = b.kind === 'atomic';
+        s += '<ellipse cx="' + b.x + '" cy="' + b.y + '" rx="' + (isA ? 8 : 5) + '" ry="' + (isA ? 11 : 7) + '" fill="' + (isA ? '#4B1528' : '#2C2C2A') + '"/>';
       } else {
-        const dur = isAtomic ? 42 : 16;
-        const t = (b.age - det) / dur;
-        const maxR = isAtomic ? 90 : 32;
-        const r = 8 + t * maxR;
-        const c = document.createElementNS(NS, 'circle');
-        c.setAttribute('cx', b.x); c.setAttribute('cy', b.y); c.setAttribute('r', r);
-        c.setAttribute('fill', '#EF9F27'); c.setAttribute('opacity', 1 - t);
-        bombsG.appendChild(c);
-        const inner = document.createElementNS(NS, 'circle');
-        inner.setAttribute('cx', b.x); inner.setAttribute('cy', b.y);
-        inner.setAttribute('r', r * 0.45);
-        inner.setAttribute('fill', '#E24B4A'); inner.setAttribute('opacity', 1 - t);
-        bombsG.appendChild(inner);
-        if (isAtomic) {
-          const core = document.createElementNS(NS, 'circle');
-          core.setAttribute('cx', b.x); core.setAttribute('cy', b.y);
-          core.setAttribute('r', r * 0.2);
-          core.setAttribute('fill', '#F4C0D1'); core.setAttribute('opacity', 1 - t);
-          bombsG.appendChild(core);
+        const isA = b.kind === 'atomic';
+        const dur = isA ? 55 : 22;
+        const t01 = b.age / dur;
+        const maxR = isA ? 320 : 70;
+        const r = 12 + t01 * maxR;
+        s += '<circle cx="' + b.x + '" cy="' + (WATER - 6) + '" r="' + r + '" fill="#EF9F27" opacity="' + (1 - t01) + '"/>';
+        s += '<circle cx="' + b.x + '" cy="' + (WATER - 6) + '" r="' + (r * 0.5) + '" fill="#E24B4A" opacity="' + (1 - t01) + '"/>';
+        if (isA) {
+          s += '<circle cx="' + b.x + '" cy="' + (WATER - 6) + '" r="' + (r * 0.22) + '" fill="#F4C0D1" opacity="' + (1 - t01) + '"/>';
+          const stemH = 90 * t01;
+          s += '<rect x="' + (b.x - 14) + '" y="' + (WATER - 6 - stemH) + '" width="28" height="' + stemH + '" fill="#EF9F27" opacity="' + (0.7 * (1 - t01)) + '"/>';
+          s += '<ellipse cx="' + b.x + '" cy="' + (WATER - 10 - stemH) + '" rx="' + (40 + 40 * t01) + '" ry="' + (16 + 10 * t01) + '" fill="#EF9F27" opacity="' + (0.8 * (1 - t01)) + '"/>';
         }
       }
     });
 
-    effectsG.innerHTML = '';
+    // player aircraft
+    s += drawFighter();
+
+    // effects
     effects.forEach(e => {
-      if (e.kind === 'muzzle') {
-        const line = document.createElementNS(NS, 'line');
-        line.setAttribute('x1', e.x); line.setAttribute('y1', e.y);
-        line.setAttribute('x2', e.tx); line.setAttribute('y2', e.ty);
-        line.setAttribute('stroke', '#EF9F27');
-        line.setAttribute('stroke-width', 1.5);
-        line.setAttribute('opacity', Math.max(0, 1 - e.age / 12));
-        effectsG.appendChild(line);
-      } else if (e.kind === 'ram') {
-        const flash = document.createElementNS(NS, 'circle');
-        flash.setAttribute('cx', e.x); flash.setAttribute('cy', e.y);
-        flash.setAttribute('r', 20 + e.age * 1.5);
-        flash.setAttribute('fill', 'none');
-        flash.setAttribute('stroke', '#E24B4A');
-        flash.setAttribute('stroke-width', 2);
-        flash.setAttribute('opacity', Math.max(0, 1 - e.age / 12));
-        effectsG.appendChild(flash);
+      const t01 = e.age / 16;
+      if (e.kind === 'boom') {
+        s += '<circle cx="' + e.x + '" cy="' + e.y + '" r="' + (10 + e.age * 3) + '" fill="#EF9F27" opacity="' + (1 - t01) + '"/>';
+      } else if (e.kind === 'muzzle') {
+        s += '<line x1="' + e.x + '" y1="' + e.y + '" x2="' + e.tx + '" y2="' + e.ty + '" stroke="#EF9F27" stroke-width="3" opacity="' + (1 - t01) + '"/>';
+      } else if (e.kind === 'splash') {
+        s += '<path d="M ' + (e.x - 26) + ' ' + WATER + ' q 13 ' + (-24 * (1 - t01)) + ' 26 0 q 13 ' + (-24 * (1 - t01)) + ' 26 0" stroke="#FFFFFF" stroke-width="3" fill="none" opacity="' + (1 - t01) + '"/>';
       }
     });
+
+    document.getElementById('worldG').innerHTML = s;
   }
 
-  document.getElementById('k3-launch-btn').addEventListener('click', launchFighter);
-  document.getElementById('k3-shoot-btn').addEventListener('click', shootMissile);
-  document.getElementById('k3-bomb-btn').addEventListener('click', dropBomb);
-  document.getElementById('k3-fire-btn').addEventListener('click', setFire);
-  document.getElementById('k3-lock-btn').addEventListener('click', lockNearest);
-  document.getElementById('k3-atomic-btn').addEventListener('click', dropAtomic);
-  document.getElementById('k3-rtb-btn').addEventListener('click', () => {
-    if (fighter) { fighter.rtb = true; pushLog('Heading back to the carrier.', '', 2); }
+  /* ================= events ================= */
+  document.getElementById('launch-btn').addEventListener('click', launchFighter);
+  document.getElementById('shoot-btn').addEventListener('click', shootMissile);
+  document.getElementById('bomb-btn').addEventListener('click', dropBomb);
+  document.getElementById('fire-btn').addEventListener('click', setFireAction);
+  document.getElementById('lock-btn').addEventListener('click', lockNearest);
+  document.getElementById('atomic-btn').addEventListener('click', dropAtomic);
+  document.getElementById('rtb-btn').addEventListener('click', () => {
+    if (fighter && !fighter.falling) { fighter.rtb = true; pushLog('Heading back to the carrier.', '', 2); }
   });
-  document.getElementById('k3-newbattle').addEventListener('click', startNewBattle);
+  document.getElementById('newbattle').addEventListener('click', startNewBattle);
 
-  document.getElementById('k3-up').addEventListener('click', () => { if (fighter && !fighter.rtb) fighter.heading = 0; });
-  document.getElementById('k3-down').addEventListener('click', () => { if (fighter && !fighter.rtb) fighter.heading = 180; });
-  document.getElementById('k3-left').addEventListener('click', () => { if (fighter && !fighter.rtb) fighter.heading = 270; });
-  document.getElementById('k3-right').addEventListener('click', () => { if (fighter && !fighter.rtb) fighter.heading = 90; });
-
-  document.getElementById('k3-agent-btn').addEventListener('click', sendAgent);
-  document.getElementById('k3-cannon-btn').addEventListener('click', carrierCannons);
-  document.getElementById('k3-ship-missile-btn').addEventListener('click', carrierShipMissile);
-  document.getElementById('k3-cup').addEventListener('click', () => setCarrierMove('up'));
-  document.getElementById('k3-cdown').addEventListener('click', () => setCarrierMove('down'));
-  document.getElementById('k3-cleft').addEventListener('click', () => setCarrierMove('left'));
-  document.getElementById('k3-cright').addEventListener('click', () => setCarrierMove('right'));
-  document.getElementById('k3-cstop').addEventListener('click', () => setCarrierMove('stop'));
-
-  document.getElementById('k3-mute-btn').addEventListener('click', () => {
-    muted = !muted;
-    const icon = document.getElementById('k3-mute-icon');
-    const btn = document.getElementById('k3-mute-btn');
-    if (muted) {
-      icon.className = 'ti ti-volume-off';
-      btn.classList.add('muted');
-    } else {
-      icon.className = 'ti ti-volume';
-      btn.classList.remove('muted');
-      ensureAudio();
-    }
+  document.getElementById('fly-up').addEventListener('click', () => {
+    if (fighter && !fighter.falling) fighter.targetY = Math.max(50, fighter.targetY - 45);
   });
-
-  document.getElementById('k3-speed').addEventListener('input', e => {
+  document.getElementById('fly-down').addEventListener('click', () => {
+    if (fighter && !fighter.falling) fighter.targetY = Math.min(WATER - 40, fighter.targetY + 45);
+  });
+  document.getElementById('fly-left').addEventListener('click', () => {
+    if (fighter && !fighter.falling && !fighter.rtb) fighter.dirX = -1;
+  });
+  document.getElementById('fly-right').addEventListener('click', () => {
+    if (fighter && !fighter.falling && !fighter.rtb) fighter.dirX = 1;
+  });
+  document.getElementById('speed-slider').addEventListener('input', e => {
     if (!fighter) return;
     fighter.speed = +e.target.value;
     const v = fighter.speed;
-    document.getElementById('k3-speed-v').textContent = v < 40 ? 'Slow' : v < 70 ? 'Medium' : v < 90 ? 'Fast' : 'Super fast';
+    document.getElementById('speed-v').textContent = v === 0 ? 'Hover' : (v < 40 ? 'Slow' : v < 70 ? 'Medium' : v < 90 ? 'Fast' : 'Super fast');
   });
 
+  document.getElementById('cannon-btn').addEventListener('click', carrierCannons);
+  document.getElementById('shipmissile-btn').addEventListener('click', carrierShipMissile);
+  document.getElementById('car-left').addEventListener('click', () => { if (!defeatShown) carrier.vx = -armor().speed; });
+  document.getElementById('car-right').addEventListener('click', () => { if (!defeatShown) carrier.vx = armor().speed; });
+  document.getElementById('car-stop').addEventListener('click', () => { carrier.vx = 0; });
+
+  const followBtn = document.getElementById('follow-btn');
+  followBtn.addEventListener('click', () => {
+    followMode = !followMode;
+    followBtn.classList.toggle('on', followMode);
+  });
+  document.getElementById('pan-left').addEventListener('click', () => {
+    followMode = false; followBtn.classList.remove('on');
+    camX = Math.max(0, camX - 200);
+  });
+  document.getElementById('pan-right').addEventListener('click', () => {
+    followMode = false; followBtn.classList.remove('on');
+    camX = Math.min(W - VIEW_W, camX + 200);
+  });
+
+  document.getElementById('sel-sea').addEventListener('change', e => {
+    seaId = e.target.value;
+    pushLog('We sailed to the ' + sea().name + '!', 'good', 1);
+  });
+  document.getElementById('sel-faction').addEventListener('change', e => {
+    factionId = e.target.value;
+    updateNames();
+    pushLog('We now sail for the ' + faction().name + '!', 'good', 1);
+  });
+  document.getElementById('sel-enemy').addEventListener('change', e => {
+    enemyId = e.target.value;
+    updateNames();
+    startNewBattle();
+  });
+
+  document.getElementById('mute-btn').addEventListener('click', () => {
+    muted = !muted;
+    const icon = document.getElementById('mute-icon');
+    const btn = document.getElementById('mute-btn');
+    icon.className = muted ? 'ti ti-volume-off' : 'ti ti-volume';
+    btn.classList.toggle('muted', muted);
+    if (!muted) ensureAudio();
+  });
+
+  /* ================= boot ================= */
   pickCaptain();
   resetState();
-  renderDeck();
+  renderTypeList();
   renderLog(1);
   renderArmorButtons();
-  updateCounts();
+  updateNames();
+  updateHud();
   setInterval(step, 80);
 })();
 </script>
