@@ -446,7 +446,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
     { id: 'heavy',    name: 'Heavy',    desc: 'Slow, strong block',     speed: 0.32, block: 0.55, hpBonus: 300000, color: '#26215C' },
     { id: 'diamond',  name: 'Diamond',  desc: 'Super block, slow',      speed: 0.3,  block: 0.7,  hpBonus: 400000, color: '#38B6C9' },
     { id: 'energy',   name: 'Energy',   desc: 'Magic force shield',     speed: 0.5,  block: 0.6,  hpBonus: 150000, color: '#1D9E75' },
-    { id: 'parpillan', name: 'Parpillan Quantitian', desc: 'Infinite HP! Super slow (1 km/h), guns locked', speed: 0.08, block: 1, hpBonus: 0, infinite: true, gunsLocked: true, color: '#C13BE0' },
+    { id: 'parpillan', name: 'Parpillan Quantitian', desc: 'Infinite HP! Super fast (88 km/h), guns locked', speed: 7.04, block: 1, hpBonus: 0, infinite: true, gunsLocked: true, color: '#C13BE0' },
   ];
 
   const CAPTAINS = ['Jamie', 'Alex', 'Maya', 'Sam', 'Kai', 'Riley', 'Nova', 'Blake', 'Ravi', 'Zoe', 'Quinn', 'Luca', 'Iris', 'Theo'];
@@ -548,7 +548,7 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
       { text: 'Captain ' + captain + ' says: defend the ' + sea().name + '!', cls: 'good' },
     ];
     if (armor().infinite) {
-      log1.push({ text: 'Parpillan Quantitian armor is on: the carrier is UNBREAKABLE, the Parpillan Quantitian glass keeps every crew member safe — but we crawl at 1 km/h and the guns are locked. The jets and helicopters must win this one!', cls: 'good' });
+      log1.push({ text: 'Parpillan Quantitian armor is on: the carrier is UNBREAKABLE, the Parpillan Quantitian glass keeps every crew member safe — and we zoom around at 88 km/h — but the guns are locked. The jets and helicopters must win this one!', cls: 'good' });
     }
     log2 = [];
   }
