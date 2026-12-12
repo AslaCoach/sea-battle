@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ships of the Line · 1805</title>
+<meta name="claude:search" content="An age-of-sail naval battle game set in 1805. You command a wooden ship of the line from a top-down sea map: set sails and course against the wind, pick round, chain or grape shot, fire broadsides and board enemy ships. Parchment-and-brass look with a spyglass side view of the ships. A tactical sailing warship game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/3.34.0/iconfont/tabler-icons.min.css">
@@ -43,6 +44,8 @@ select { font-size: 14.5px; padding: 4px 8px; border-radius: 6px; border: 1px so
 
 .sea-wrap { position: relative; border-radius: 10px; overflow: hidden; border: 3px solid #6B4F2A; background: #2F5266; box-shadow: 0 4px 14px rgba(40,25,5,0.25); }
 #sea { display: block; width: 100%; aspect-ratio: 16 / 10; touch-action: none; cursor: crosshair; }
+.zoom-hint { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 8px 14px; border-radius: 8px; background: rgba(20,14,6,0.78); color: #FBEFE0; font-size: 14px; pointer-events: none; opacity: 0; transition: opacity 0.25s; }
+.zoom-hint.show { opacity: 1; }
 .sea-tools { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; max-width: 70%; }
 .sea-tools button { font-size: 13px; padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(60,40,20,0.4); background: rgba(244,236,216,0.9); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
 .sea-tools button.on { background: #F6DFA0; border-color: #8C6B37; }
@@ -60,7 +63,24 @@ select { font-size: 14.5px; padding: 4px 8px; border-radius: 6px; border: 1px so
 .big.alt { background: var(--paper2); color: var(--ink); border-color: var(--line); }
 
 .glass-wrap { margin-top: 10px; border-radius: 10px; overflow: hidden; border: 3px solid #8C6B37; background: #000; position: relative; }
-#glass { display: block; width: 100%; height: clamp(180px, 23vw, 270px); }
+#glass { display: block; width: 100%; height: clamp(220px, 28vw, 340px); cursor: default; }
+.camtabs { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 10px; }
+.camtabs button { font-size: 13.5px; padding: 5px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.camtabs button:hover { background: var(--paper2); }
+.camtabs button.on { background: #F6DFA0; border-color: #8C6B37; }
+.camtabs .sleep { margin-left: auto; background: #26305A; color: #EDE9FF; border-color: #1A2145; }
+.camtabs .sleep:disabled { opacity: 0.45; cursor: not-allowed; }
+.look { display: inline-flex; gap: 3px; }
+.look[hidden] { display: none; }
+.look button { font-size: 12px; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--line); background: #FBF6EA; cursor: pointer; }
+.clock { display: inline-flex; align-items: center; gap: 5px; }
+.overlay.sleep { background: rgba(4,6,22,0.86); transition: background 1s; }
+.overlay.sleep .ov-card { background: #1C2240; color: #E8E6F6; border-color: #3A4478; }
+.overlay.sleep .ov-card p { color: #C6C4DE; }
+.overlay.sleep .ov-card .kicker { color: #A9B4F0; }
+.sleep-clock { font-family: "IM Fell English SC", Georgia, serif; font-size: 24px; margin: 6px 0; }
+.sleep-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.15); overflow: hidden; margin: 6px 0 10px; }
+.sleep-bar i { display: block; height: 100%; width: 0; background: #F6C35A; }
 .glass-cap { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--ink2); margin: 8px 2px 2px; text-transform: uppercase; letter-spacing: 0.08em; }
 
 .advice { margin-top: 10px; background: #FFF8E4; border: 2px solid #3D6B33; border-radius: 10px; padding: 12px 14px; }
@@ -134,6 +154,25 @@ kbd { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 0 4
 .keys { font-size: 13px; color: var(--ink2); margin-top: 6px; line-height: 1.6; }
 .col-right { display: flex; flex-direction: column; gap: 12px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+/* ---- guided demo ---- */
+.btn.demo-start { background: var(--navy); color: #F4ECD8; border-color: var(--navy); }
+.btn.demo-start:hover { background: #2A4870; }
+.demo-hl { outline: 3px solid #D6A443 !important; outline-offset: 3px; border-radius: 10px; animation: demoPulse 1.4s ease-in-out infinite; position: relative; z-index: 5; }
+@keyframes demoPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(214,164,67,0.55); } 50% { box-shadow: 0 0 0 10px rgba(214,164,67,0); } }
+body.demo-on { padding-bottom: 220px; }
+.demo-bar { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(720px, calc(100vw - 24px)); z-index: 1000;
+  background: rgba(20,32,52,0.96); color: #F4ECD8; border: 1px solid #A8823F; border-radius: 14px; padding: 10px 16px 9px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+.demo-bar[hidden] { display: none; }
+.demo-bar .dk { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: #D6A443; display: flex; justify-content: space-between; gap: 10px; }
+.demo-bar h4 { margin: 0 0 2px; font-family: "IM Fell English SC", Georgia, serif; font-weight: 400; font-size: 22px; }
+.demo-bar p { margin: 0; font-size: 16px; line-height: 1.4; color: #E9DFC6; }
+.demo-bar .dprog { height: 3px; background: rgba(244,236,216,0.15); border-radius: 2px; margin: 8px 0 6px; overflow: hidden; }
+.demo-bar .dprog i { display: block; height: 100%; width: 0; background: #D6A443; }
+.demo-bar .dbtns { display: flex; gap: 8px; justify-content: flex-end; align-items: center; }
+.demo-bar .dbtns span { margin-right: auto; font-size: 13px; color: #B9AE95; }
+.demo-bar button { font: inherit; font-size: 14px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(244,236,216,0.35); background: transparent; color: #F4ECD8; cursor: pointer; }
+.demo-bar button:hover { background: rgba(244,236,216,0.12); }
+.demo-bar button.primary { background: #D6A443; border-color: #D6A443; color: #1E1A16; }
 </style>
 </head>
 <body>
@@ -146,6 +185,7 @@ kbd { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 0 4
     <div class="tools">
       <button class="btn" id="pause-btn"><i class="ti ti-player-pause" id="pause-ic" aria-hidden="true"></i><span id="pause-tx">Pause</span></button>
       <button class="btn" id="mute-btn" aria-label="Toggle sound"><i class="ti ti-volume" id="mute-ic" aria-hidden="true"></i></button>
+      <button class="btn demo-start" id="demo-btn"><i class="ti ti-presentation" aria-hidden="true"></i>Demo</button>
       <button class="btn" id="new-btn"><i class="ti ti-refresh" aria-hidden="true"></i>New campaign</button>
       <a class="btn" href="modern.html"><i class="ti ti-plane" aria-hidden="true"></i>Modern fleet</a>
     </div>
@@ -202,13 +242,20 @@ kbd { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 0 4
         <option value="caribbean">Caribbean</option>
       </select>
     </label>
-    <div class="right"><span id="battle-label">Battle 1 of 3</span><span>Score <b id="score">0</b></span></div>
+    <label><i class="ti ti-map-2" aria-hidden="true"></i>Game
+      <select id="sel-mode">
+        <option value="battle">Battles</option>
+        <option value="voyage">Peaceful voyage</option>
+      </select>
+    </label>
+    <div class="right"><span class="clock"><i class="ti ti-sun" id="clock-ic" aria-hidden="true"></i><span id="clock">Day 1 · 09:00</span></span><span id="battle-label">Battle 1 of 3</span><span>Score <b id="score">0</b></span></div>
   </div>
 
   <div class="main">
     <div>
       <div class="sea-wrap">
         <canvas id="sea" aria-label="Battle map seen from above. Click the sea to set a course, click an enemy ship to choose your target."></canvas>
+        <div class="zoom-hint" id="zoom-hint" aria-hidden="true">Hold Ctrl or ⌘ while scrolling (or pinch) to zoom the map</div>
         <div class="sea-tools">
           <button id="zoom-out" aria-label="Zoom out"><i class="ti ti-zoom-out" aria-hidden="true"></i></button>
           <button id="zoom-in" aria-label="Zoom in"><i class="ti ti-zoom-in" aria-hidden="true"></i></button>
@@ -221,8 +268,18 @@ kbd { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 0 4
 
       <div class="advice" id="advice" hidden></div>
 
-      <div class="glass-cap"><span><i class="ti ti-telescope" aria-hidden="true"></i> Through the spyglass</span><span id="glass-note"></span></div>
-      <div class="glass-wrap"><canvas id="glass" aria-label="Side view of your ship and the enemy ship you are fighting"></canvas></div>
+      <div class="camtabs" id="camtabs">
+        <button data-cam="glass" class="on"><i class="ti ti-telescope" aria-hidden="true"></i>Spyglass</button>
+        <button data-cam="deck"><i class="ti ti-steering-wheel" aria-hidden="true"></i>Quarterdeck</button>
+        <button data-cam="nest"><i class="ti ti-binoculars" aria-hidden="true"></i>Crow's nest</button>
+        <button data-cam="guns"><i class="ti ti-bomb" aria-hidden="true"></i>Gun deck</button>
+        <button data-cam="cabin"><i class="ti ti-bed" aria-hidden="true"></i>Cabin</button>
+        <button class="sleep" id="sleep-btn"><i class="ti ti-moon" aria-hidden="true"></i>Go to sleep <kbd>Z</kbd></button>
+      </div>
+      <div class="glass-cap"><span id="cam-title">Through the spyglass</span>
+        <span class="look" id="look-ctl" hidden><button data-look="-1" aria-label="Look left">◀</button><button data-look="0">Ahead</button><button data-look="1" aria-label="Look right">▶</button></span>
+        <span id="glass-note"></span></div>
+      <div class="glass-wrap"><canvas id="glass" aria-label="Camera view from your ship"></canvas></div>
     </div>
 
     <div class="col-right">
@@ -293,14 +350,23 @@ kbd { font-family: ui-monospace, Menlo, monospace; font-size: 11px; padding: 0 4
           <li><b>Rake her!</b> Cross her bow or stern and your shot runs the whole length of her deck — ×2 through the bow, ×3 through the stern — while she cannot fire back.</li>
           <li><b>Round shot</b> smashes hulls (long range). <b>Chain shot</b> cuts masts and sails (under 330 yds). <b>Grapeshot</b> sweeps the crew (under 190 yds) — then board!</li>
           <li><b>Crew matters.</b> Every man lost slows the reloading. Beaten ships <i>strike their colours</i> (surrender) — sail alongside to take them as prizes.</li>
+          <li><b>Smoke of battle.</b> Every broadside leaves a thick cloud that drifts slowly downwind. Firing through it means fewer hits — wait for it to clear, or sail out of it.</li>
           <li><b>Gale:</b> the lowest gun ports must stay shut, and full sail can tear the masts out.</li>
         </ul>
-        <div class="keys"><kbd>Q</kbd>/<kbd>E</kbd> fire · <kbd>A</kbd>/<kbd>D</kbd> helm · <kbd>X</kbd> steady · <kbd>W</kbd>/<kbd>S</kbd> sails · <kbd>1</kbd>-<kbd>3</kbd> shot · <kbd>B</kbd> board · <kbd>H</kbd> advice · <kbd>P</kbd> pause · <kbd>+</kbd>/<kbd>−</kbd> zoom · <kbd>T</kbd> time speed</div>
+        <div class="keys"><kbd>Q</kbd>/<kbd>E</kbd> fire · <kbd>A</kbd>/<kbd>D</kbd> helm · <kbd>X</kbd> steady · <kbd>W</kbd>/<kbd>S</kbd> sails · <kbd>1</kbd>-<kbd>3</kbd> shot · <kbd>B</kbd> board · <kbd>H</kbd> advice · <kbd>P</kbd> pause · <kbd>+</kbd>/<kbd>−</kbd> or Ctrl/⌘ + scroll zoom · <kbd>T</kbd> time speed · <kbd>C</kbd> camera · <kbd>Z</kbd> sleep</div>
       </div>
     </div>
   </div>
 </div>
 
+<div class="demo-bar" id="demo-bar" hidden role="status" aria-live="polite">
+  <div class="dk"><span id="demo-step">Demo</span><span id="demo-clock"></span></div>
+  <h4 id="demo-title"></h4>
+  <p id="demo-text"></p>
+  <div class="dprog"><i id="demo-prog"></i></div>
+  <div class="dbtns"><span><kbd>→</kbd> next · <kbd>Space</kbd> hold · <kbd>Esc</kbd> end</span>
+    <button id="demo-hold">Hold</button><button id="demo-end">End demo</button><button class="primary" id="demo-next">Next ▶</button></div>
+</div>
 <script>
 (function () {
 'use strict';
@@ -437,6 +503,8 @@ const BATTLES = [
     intro: 'The enemy fleet is formed in line of battle. Lead your column through a gap in their line and rake the ships on both sides as you pass!' },
 ];
 
+const VOYAGE = { name: 'Peaceful voyage', allies: [], enemies: [] };
+
 const SHOT = {
   round: { name: 'Round shot', range: 560, acc: 1, desc: 'Solid iron balls. Smashes the hull and dismounts guns. Range up to 560 yds.' },
   chain: { name: 'Chain shot', range: 330, acc: 0.72, desc: 'Two half-balls chained together. Shreds sails and brings down masts so she cannot get away. Under 330 yds.' },
@@ -454,6 +522,7 @@ let ships = [], player = null, salvos = [], parts = [], smoke = [];
 let time = 0, paused = false, mode = 'intro', outcome = null, outcomeAt = 0, timeScale = 1;
 let advice = null, hintsUsed = 0, logs = [], logDirty = true;
 let warnT = {};
+let voyage = false, clockH = 16.5, day = 1, sleeping = null, camKey = 'glass', lookOff = 0, scenery = [];
 const pq = { sails: false, guns: false, armor: false };   // Parpillan Quantitian upgrades (player only)
 const PQ = '#C13BE0';
 const PQ_SPEED = 88 / 1.852 / 0.6;                         // 88 km/h in world units per second
@@ -670,7 +739,8 @@ function setupBattle() {
   ships = []; salvos = []; parts = []; smoke = []; time = 0; advice = null; outcome = null; hintsUsed = 0; battleScore = 0;
   warnT = {}; logs = []; logDirty = true; uid = 0;
   const diff = D();
-  const b = BATTLES[battleIdx];
+  const b = voyage ? VOYAGE : BATTLES[battleIdx];
+  if (sleeping) wakeUp(false);
   wind.from = rnd(0, TAU); wind.base = wind.from; wind.seed = rnd(0, 100); wind.w = WX().w;
   const cx = WORLD.w / 2, cy = WORLD.h / 2;
   const gauge = diff.gauge === 'random' ? Math.random() < 0.5 : diff.gauge;
@@ -692,10 +762,10 @@ function setupBattle() {
   });
 
   let list = b.enemies.map(k => k === 'same' ? shipKey : k);
-  if (diff.extra > 0) list.push(battleIdx === 0 ? 'frigate' : 'seventyfour');
+  if (diff.extra > 0 && !voyage) list.push(battleIdx === 0 ? 'frigate' : 'seventyfour');
   if (diff.extra < 0 && list.length > 2) list.pop();
   const enNames = pickNames(enemyKey, list.length, NATIONS[enemyKey].flagship[shipKey]);
-  if (battleIdx > 0 || list.length > 1) enNames[0] = NATIONS[enemyKey].flagship[list[0]] || enNames[0];
+  if (!voyage && (battleIdx > 0 || list.length > 1)) enNames[0] = NATIONS[enemyKey].flagship[list[0]] || enNames[0];
   list.forEach((k, i) => {
     const off = (i - (list.length - 1) / 2) * 210;
     ships.push(makeShip(k, enemyKey, 'them', { name: enNames[i], x: ex + Math.cos(lineDir) * off, y: ey + Math.sin(lineDir) * off, h: enemyDir + rnd(-0.1, 0.1), reload: diff.reload, q: diff.q, morale: diff.morale }));
@@ -706,14 +776,20 @@ function setupBattle() {
   $('follow-btn').classList.add('on');
   $('fire-will').checked = false;
 
-  log('Battle ' + (battleIdx + 1) + ': ' + b.name + ' ' + SEAS[seaKey].name + '.', 'good');
-  log('Wind from the ' + compass(wind.from) + ' · ' + WX().name + '. ' + (gauge ? 'We hold the weather gauge.' : 'The enemy holds the weather gauge.'), gauge ? 'good' : 'warn');
+  spawnScenery();
+  if (voyage) {
+    log('A peaceful voyage ' + SEAS[seaKey].name + '. No enemy in sight — Day ' + day + ', ' + clockStr() + '.', 'good');
+    log('Wind from the ' + compass(wind.from) + ' · ' + WX().name + '.', 'good');
+  } else {
+    log('Battle ' + (battleIdx + 1) + ': ' + b.name + ' ' + SEAS[seaKey].name + '.', 'good');
+    log('Wind from the ' + compass(wind.from) + ' · ' + WX().name + '. ' + (gauge ? 'We hold the weather gauge.' : 'The enemy holds the weather gauge.'), gauge ? 'good' : 'warn');
+  }
   updateTexts();
 }
 
 function startCampaign() {
   captain = CAPTAINS[Math.floor(Math.random() * CAPTAINS.length)];
-  battleIdx = 0; score = 0;
+  battleIdx = 0; score = 0; clockH = voyage ? 17.5 : 16.5; day = 1;
   setupBattle();
   showIntro();
 }
@@ -737,6 +813,19 @@ function addScore(n) { n = Math.round(n); score += n; battleScore += n; }
 /* ======================= firing ======================= */
 function volAt(s) { return player ? clamp(1 - dist(s, player) / 1600, 0.12, 1) : 1; }
 
+// How much gun smoke lies on the line between two ships (0 = clear).
+function smokeBetween(a, b) {
+  let sum = 0;
+  for (let i = 1; i <= 6; i++) {
+    const f = i / 7, x = a.x + (b.x - a.x) * f, y = a.y + (b.y - a.y) * f;
+    for (const p of smoke) {
+      if (p.delay > 0 || p.pq) continue;
+      const dx = p.x - x, dy = p.y - y, rr = p.r * p.r, d2 = dx * dx + dy * dy;
+      if (d2 < rr) sum += p.a * (1 - p.t / p.life) * (1 - d2 / rr);
+    }
+  }
+  return sum;
+}
 function fireBroadside(s, side) {
   const L = s.load[side];
   if (!alive(s) || s.struck || s.board) return { ok: false, why: 'cannot' };
@@ -754,7 +843,9 @@ function fireBroadside(s, side) {
   const d = dist(s, best), off = arcOff(s, side, best);
   const n = Math.max(0, Math.round(effGuns(s, side) * (1 - 0.5 * Math.pow(off / ARC, 2))));
   if (n <= 0) return { ok: false, why: 'noguns' };
-  const p = hitProb(s, d, type, Math.abs(s.rudder) > 0.6);
+  const fog = clamp(smokeBetween(s, best) * 0.045, 0, 0.35);   // firing blind through a bank of gun smoke
+  const p = hitProb(s, d, type, Math.abs(s.rudder) > 0.6) * (1 - fog);
+  if (s.isPlayer && fog > 0.12) warnOnce('smoke', 'Firing through thick gun smoke — the gunners can barely see her. Fewer hits until it clears.', '', 30);
   const hits = clamp(Math.round(n * p + gauss() * Math.sqrt(n * p * (1 - p))), 0, n);
   const rk = rakeInfo(s, best);
   const flight = d / 520;
@@ -772,7 +863,7 @@ function fireBroadside(s, side) {
     else { const a = rnd(0, TAU), r = rnd(best.cls.beam * 1.2, 16 + d * 0.13); ball.mx = Math.cos(a) * r * 1.5; ball.my = Math.sin(a) * r; }
     sv.balls.push(ball);
     for (let k = 0; k < 2; k++) {
-      smoke.push({ x: sx + Math.cos(beamA) * 4, y: sy + Math.sin(beamA) * 4, vx: Math.cos(beamA) * rnd(14, 26), vy: Math.sin(beamA) * rnd(14, 26), r: rnd(5, 8), t: 0, life: rnd(6, 9), a: 0.55, delay: ball.delay });
+      smoke.push({ x: sx + Math.cos(beamA) * 4, y: sy + Math.sin(beamA) * 4, vx: Math.cos(beamA) * rnd(14, 26), vy: Math.sin(beamA) * rnd(14, 26), r: rnd(7, 11), t: 0, life: rnd(14, 22), a: 0.5, delay: ball.delay });
     }
     parts.push({ k: 'flash', x: sx + Math.cos(beamA) * 3, y: sy + Math.sin(beamA) * 3, t: -ball.delay, life: 0.18, r: 6 });
   }
@@ -838,7 +929,7 @@ function salvoStep(dt) {
           for (let k = 0; k < 4; k++) parts.push({ k: 'splinter', x: p.x, y: p.y, vx: rnd(-30, 30), vy: rnd(-30, 30), t: 0, life: rnd(0.4, 0.8), r: 1.2 });
           if (Math.random() < 0.3) snd.crack(volAt(sv.to) * 0.6);
         } else {
-          parts.push({ k: 'splash', x: p.x, y: p.y, t: 0, life: 1.1, r: 3 });
+          parts.push({ k: 'splash', x: p.x, y: p.y, t: 0, life: 1.6, r: 3 });
         }
       }
     }
@@ -1146,6 +1237,8 @@ function aiUpdate(s, dt) {
 /* ======================= main simulation step ======================= */
 function step(dt) {
   time += dt;
+  tickClock(dt);
+  sceneryStep(dt);
   const W = WX();
   wind.from = wind.base + Math.sin(time * 0.017 + wind.seed) * 12 * DEG + Math.sin(time * 0.043 + wind.seed * 2) * 4 * DEG;
   wind.w = W.w * (1 + (weatherKey === 'gale' || weatherKey === 'strong' ? 0.1 : 0.04) * Math.sin(time * 0.31 + wind.seed));
@@ -1159,6 +1252,7 @@ function step(dt) {
       continue;
     }
     if (s.isPlayer) {
+      if (sleeping) watchOfficer(s);
       if (s.helmTarget != null) {
         s.rudder = rudderFor(s.helmTarget, s.h);
         if (Math.abs(ad(s.helmTarget, s.h)) < 1.5 * DEG) { s.helmTarget = null; s.rudder = 0; }
@@ -1181,11 +1275,11 @@ function step(dt) {
     if (s.hitFlash > 0) s.hitFlash -= dt;
     moraleCheck(s, dt);
     s.wakeT -= dt;
-    if (s.wakeT <= 0) { s.wakeT = 0.25; if (s.v > 1.5) s.wake.push({ x: s.x - Math.cos(s.h) * s.cls.len * 0.45, y: s.y - Math.sin(s.h) * s.cls.len * 0.45, t: time }); }
+    if (s.wakeT <= 0) { s.wakeT = 0.25; if (s.v > 1.5) s.wake.push({ x: s.x - Math.cos(s.h) * s.cls.len * 0.45, y: s.y - Math.sin(s.h) * s.cls.len * 0.45, t: time, v: s.v, h: s.h }); }
     while (s.wake.length && time - s.wake[0].t > 7) s.wake.shift();
   }
 
-  if (alive(player) && $('fire-will').checked && !player.board) {
+  if (alive(player) && $('fire-will').checked && !player.board && foesOf(player).length) {
     if (pq.guns) { for (const side of SIDES) if (player.load[side].t <= 0 && foesOf(player).length) fireBroadside(player, side); }
     else aiFire(player, 380);
   }
@@ -1193,7 +1287,7 @@ function step(dt) {
   if (!player.target) player.target = nearestFoe(player);
 
   if (alive(player)) {
-    if (player.x < 120 || player.y < 120 || player.x > WORLD.w - 120 || player.y > WORLD.h - 120) warnOnce('edge', 'We are leaving the battle area — turn back!', 'warn', 10);
+    if (!sleeping && (player.x < 120 || player.y < 120 || player.x > WORLD.w - 120 || player.y > WORLD.h - 120)) warnOnce('edge', voyage ? 'We are at the edge of the chart — turn back!' : 'We are leaving the battle area — turn back!', 'warn', 10);
     if (!pq.sails && Math.abs(ad(player.h, wind.from)) < 60 * DEG && player.sail > 0) warnOnce('irons', 'We are IN IRONS — the wind is on our bow and we have lost way. Put the helm over and fall off the wind!', 'bad', 10);
   }
 
@@ -1213,10 +1307,10 @@ function partStep(dt) {
     if (p.delay > 0) { p.delay -= dt; continue; }
     p.t += dt;
     p.vx += (wx - p.vx) * 0.6 * dt; p.vy += (wy - p.vy) * 0.6 * dt;
-    p.x += p.vx * dt; p.y += p.vy * dt; p.r += 3.2 * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt; p.r += (p.r < 40 ? 3.6 : 1.2) * dt;
     if (p.t > p.life) smoke.splice(i, 1);
   }
-  if (smoke.length > 900) smoke.splice(0, smoke.length - 900);
+  if (smoke.length > 1600) smoke.splice(0, smoke.length - 1600);
   for (let i = parts.length - 1; i >= 0; i--) {
     const p = parts[i];
     p.t += dt;
@@ -1236,6 +1330,7 @@ function checkEnd() {
     log(player.captured ? 'Our ship has been taken.' : (alive(player) ? 'Too few men left to fight the ship…' : 'Our ship is lost beneath the waves…'), 'bad');
     return;
   }
+  if (voyage) return;
   const foes = ships.filter(s => s.origSide === 'them');
   if (foes.every(s => !alive(s) || s.struck)) {
     outcome = 'victory'; outcomeAt = time;
@@ -1310,7 +1405,7 @@ function buildTips(r) {
   return tips.slice(0, 6);
 }
 function askAdvice() {
-  if (mode !== 'battle' || outcome || !alive(player)) return;
+  if (voyage || sleeping || mode !== 'battle' || outcome || !alive(player)) return;
   if (advice) { closeAdvice(); return; }
   const lim = D().hints;
   if (hintsUsed >= lim) { log('The First Lieutenant salutes: "You are the Admiral, sir — the decision is yours." (No advice left this battle.)', 'warn'); return; }
@@ -1376,6 +1471,17 @@ function renderAdvice() {
 /* ======================= overlays ======================= */
 function showIntro() {
   mode = 'intro';
+  if (voyage) {
+    $('ov-card').innerHTML =
+      '<div class="kicker">Peaceful voyage · Day ' + day + ', ' + clockStr() + '</div><h2>Open sea</h2>' +
+      '<p>No enemy today, Captain ' + captain + '. Sail where you like and watch the ship from the cameras under the map: the quarterdeck, the crow\'s nest, the gun deck and your cabin.</p>' +
+      '<p>One day at sea lasts 20 minutes. When night falls, go to sleep (<kbd>Z</kbd>) — the ship sails on while you rest.</p>' +
+      '<div class="facts"><div>Your ship<b>' + fullName(player) + '</b>' + player.cls.guns + ' guns · ' + player.cls.crew + ' men</div><div>Wind<b>from the ' + compass(wind.from) + '</b>' + WX().name + '</div></div>' +
+      '<button class="big" id="go-btn">Make sail!</button>';
+    $('overlay').hidden = false;
+    $('go-btn').onclick = () => { audio(); snd.pipe(); $('overlay').hidden = true; mode = 'battle'; paused = false; updatePauseBtn(); };
+    return;
+  }
   const b = BATTLES[battleIdx];
   const nat = NATIONS[nationKey], en = NATIONS[enemyKey];
   const foes = ships.filter(s => s.side === 'them');
@@ -1480,21 +1586,86 @@ function hullPath(ctx, L, B) {
   ctx.quadraticCurveTo(-hl - L * 0.025, 0, -hl, -hb * 0.78);
   ctx.closePath();
 }
+// How far the masts lean over to leeward (k, 0..~1.4) and to which side (+1 = starboard).
+function heelOf(s) {
+  if (!alive(s) || pqOn(s, 'sails')) return { k: 0, side: 1 };
+  const rel = ad(wind.from + Math.PI, s.h), sl = s.struck ? 0 : s.sail;
+  return { k: Math.abs(Math.sin(rel)) * clamp(wind.w, 0.4, 1.5) * SAIL_F[sl] * (0.4 + 0.6 * s.rig / 100), side: Math.sin(rel) >= 0 ? 1 : -1 };
+}
 function drawShipTop(ctx, s) {
   const L = s.cls.len, B = s.cls.beam, nat = NATIONS[s.nation];
+  const sl = s.struck ? 0 : s.sail;
+  const hl = heelOf(s), lean = hl.side * hl.k * B * 0.32;      // mastheads lean over to leeward
+  const rel = ad(wind.from + Math.PI, s.h);
+  const brace = Math.sign(rel) * Math.min(Math.abs(rel) * 0.42, 58 * DEG);
+  const yardA = Math.PI / 2 + brace;
+  const bulge = Math.sin(ad(wind.from + Math.PI, s.h + yardA)) >= 0 ? 1 : -1;
+  const masts = [{ x: L * 0.22, k: 0.95, lostAt: 2 }, { x: -L * 0.02, k: 1, lostAt: 3 }, { x: -L * 0.26, k: 0.74, lostAt: 1, mizzen: true }];
+  // Battle sails = topsails only, as captains really fought; full sail adds the courses and topgallants.
+  const tiers = [{ lv: 0.35, span: 1, set: sl === 2 }, { lv: 0.7, span: 0.84, set: sl >= 1 }, { lv: 1, span: 0.64, set: sl === 2 }];
+  const sailCol = pqOn(s, 'sails') ? '#E6B8F5' : (s.rig < 50 ? '#DCCFAF' : '#F3EBD6');
+  const sails = (shadow) => {
+    for (const tr of tiers) for (const mt of masts) {
+      if (s.mastsLost >= mt.lostAt) continue;
+      const set = tr.set && !(mt.mizzen && tr.lv < 0.5);          // the mizzen course is never set
+      const span = B * 1.85 * mt.k * tr.span * (s.struck ? 0.9 : 1);
+      const depth = set ? B * 0.42 * mt.k * tr.span : B * 0.06;
+      ctx.save(); ctx.translate(mt.x, lean * tr.lv); ctx.rotate(yardA);
+      ctx.beginPath(); ctx.moveTo(-span / 2, 0); ctx.quadraticCurveTo(0, bulge * depth * 1.9, span / 2, 0); ctx.closePath();
+      if (shadow) { ctx.fill(); ctx.restore(); continue; }
+      if (set) {
+        const g = ctx.createLinearGradient(0, 0, 0, bulge * depth * 1.3);
+        g.addColorStop(0, mixc(sailCol, '#7D6D4F', 0.28)); g.addColorStop(1, sailCol); ctx.fillStyle = g;
+      } else ctx.fillStyle = mixc(sailCol, '#9A8A6A', 0.35);
+      ctx.fill(); ctx.strokeStyle = 'rgba(80,60,30,0.55)'; ctx.lineWidth = 0.45; ctx.stroke();
+      ctx.strokeStyle = '#3A2A18'; ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(-span / 2, 0); ctx.lineTo(span / 2, 0); ctx.stroke();
+      if (set && s.rig < 75) {
+        ctx.fillStyle = 'rgba(40,30,20,0.7)';
+        const nh = Math.floor((100 - s.rig) / 25);
+        for (let i = 0; i < nh; i++) { ctx.beginPath(); ctx.arc((srand(s.id * 9 + i + mt.x + tr.lv) - 0.5) * span * 0.8, bulge * depth * srand(s.id + i * 3 + tr.lv) * 0.8, 0.8, 0, TAU); ctx.fill(); }
+      }
+      ctx.restore();
+    }
+    if (sl > 0 && s.mastsLost < 2) {          // jib
+      ctx.beginPath(); ctx.moveTo(L * 0.22, lean * 0.6); ctx.lineTo(L * 0.68, 0); ctx.lineTo(L * 0.42, bulge * B * 0.25 + lean * 0.3); ctx.closePath();
+      if (!shadow) ctx.fillStyle = mixc(sailCol, '#FFFFFF', 0.2); ctx.fill();
+    }
+    if (sl > 0 && s.mastsLost < 1) {          // spanker, its boom swung out to leeward
+      ctx.beginPath(); ctx.moveTo(-L * 0.26, lean * 0.5); ctx.lineTo(-L * 0.52, hl.side * B * 0.34); ctx.lineTo(-L * 0.47, hl.side * B * 0.06); ctx.closePath();
+      if (!shadow) ctx.fillStyle = mixc(sailCol, '#8A7A5A', 0.15); ctx.fill();
+    }
+  };
   ctx.save();
   ctx.translate(s.x, s.y); ctx.rotate(s.h);
   if (s.sinking) { const k = clamp(1 - s.sinking / 7, 0, 1); ctx.globalAlpha = k; ctx.scale(0.75 + 0.25 * k, 0.75 + 0.25 * k); }
-  // foam around the hull
-  ctx.fillStyle = 'rgba(255,255,255,0.16)'; hullPath(ctx, L * 1.08, B * 1.3); ctx.fill();
+  // shadows on the water (light from the upper left); faint at night
+  const ch = Math.cos(s.h), sh = Math.sin(s.h), lit = 1 - 0.85 * darkness(clockH);
+  const shadowAt = (dx, dy) => ctx.translate(dx * ch + dy * sh, -dx * sh + dy * ch);
+  ctx.save(); shadowAt(B * 0.28, B * 0.38); ctx.fillStyle = 'rgba(0,14,30,' + (0.3 * lit) + ')'; hullPath(ctx, L, B); ctx.fill(); ctx.restore();
+  ctx.save(); shadowAt(B * 1.0, B * 1.35); ctx.fillStyle = 'rgba(0,14,30,' + (0.15 * lit) + ')'; sails(true); ctx.restore();
+  // bow wave, bigger the faster she goes
+  if (alive(s) && s.v > 1) {
+    const f = clamp(s.v / s.cls.maxSpd, 0, 1.3);
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.25 + 0.45 * f) + ')'; ctx.lineWidth = 1.1 + 1.2 * f; ctx.lineCap = 'round';
+    ctx.beginPath();
+    for (const o of [-1, 1]) { ctx.moveTo(L * 0.5 + 1, 0); ctx.quadraticCurveTo(L * 0.3, o * B * (0.6 + 0.25 * f), L * 0.02, o * B * (0.72 + 0.5 * f)); }
+    ctx.stroke(); ctx.lineCap = 'butt';
+  }
+  ctx.fillStyle = 'rgba(255,255,255,0.16)'; hullPath(ctx, L * 1.06, B * 1.22); ctx.fill();
   hullPath(ctx, L, B); ctx.fillStyle = nat.hull; ctx.fill();
   if (pqOn(s, 'armor')) { ctx.save(); ctx.globalAlpha = 0.55 + 0.35 * Math.sin(time * 4); ctx.strokeStyle = PQ; ctx.lineWidth = 2.5; ctx.shadowColor = PQ; ctx.shadowBlur = 8; hullPath(ctx, L * 1.04, B * 1.12); ctx.stroke(); ctx.restore(); }
   ctx.lineWidth = B * 0.12; ctx.strokeStyle = nat.band; hullPath(ctx, L * 0.93, B * 0.82); ctx.stroke();
-  hullPath(ctx, L * 0.82, B * 0.62); ctx.fillStyle = '#B98F55'; ctx.fill();
-  ctx.strokeStyle = 'rgba(90,60,25,0.35)'; ctx.lineWidth = 0.4;
-  for (let k = -1; k <= 1; k++) { ctx.beginPath(); ctx.moveTo(-L * 0.38, k * B * 0.14); ctx.lineTo(L * 0.3, k * B * 0.14); ctx.stroke(); }
+  // deck planking, lit from one side
+  hullPath(ctx, L * 0.82, B * 0.62);
+  const dg = ctx.createLinearGradient(0, -B * 0.3, 0, B * 0.3); dg.addColorStop(0, '#C9A066'); dg.addColorStop(1, '#A57D47');
+  ctx.fillStyle = dg; ctx.fill();
+  ctx.strokeStyle = 'rgba(90,60,25,0.3)'; ctx.lineWidth = 0.35;
+  for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(-L * 0.38, k * B * 0.075); ctx.lineTo(L * 0.32, k * B * 0.075); ctx.stroke(); }
   ctx.fillStyle = '#5A3E22';
   ctx.fillRect(L * 0.05, -B * 0.1, L * 0.07, B * 0.2); ctx.fillRect(-L * 0.18, -B * 0.1, L * 0.06, B * 0.2);
+  // ship's boats stowed amidships
+  ctx.fillStyle = '#6E4C2A'; ctx.strokeStyle = 'rgba(30,20,10,0.6)'; ctx.lineWidth = 0.4;
+  for (const by of [-B * 0.13, B * 0.13]) { ctx.beginPath(); ctx.ellipse(-L * 0.08, by, L * 0.06, B * 0.07, 0, 0, TAU); ctx.fill(); ctx.stroke(); }
   const m = Math.min(14, Math.ceil(s.gunsMax / s.cls.decks));
   ctx.fillStyle = '#0E0906';
   for (let i = 0; i < m; i++) {
@@ -1504,42 +1675,15 @@ function drawShipTop(ctx, s) {
   }
   ctx.strokeStyle = '#4A3320'; ctx.lineWidth = 1.3;
   ctx.beginPath(); ctx.moveTo(L / 2, 0); ctx.lineTo(L / 2 + L * 0.2, 0); ctx.stroke();
-  // masts and sails, braced round to the wind
-  const rel = ad(wind.from + Math.PI, s.h);
-  const brace = Math.sign(rel) * Math.min(Math.abs(rel) * 0.42, 58 * DEG);
-  const yardA = Math.PI / 2 + brace;
-  const lw = ad(wind.from + Math.PI, s.h + yardA);
-  const bulge = Math.sin(lw) >= 0 ? 1 : -1;
-  const masts = [{ x: L * 0.22, k: 0.95, lostAt: 2 }, { x: -L * 0.02, k: 1, lostAt: 3 }, { x: -L * 0.26, k: 0.74, lostAt: 1 }];
-  const sl = s.struck ? 0 : s.sail;
-  const thick = [B * 0.12, B * 0.4, B * 0.6][sl];
+  // masts lean to leeward, then the sails, lowest first
+  ctx.strokeStyle = '#2A1D10'; ctx.lineWidth = 1.6;
   for (const mt of masts) {
-    const lost = s.mastsLost >= mt.lostAt;
-    ctx.save(); ctx.translate(mt.x, 0);
-    if (!lost) {
-      ctx.rotate(yardA);
-      const span = B * 1.55 * mt.k * (s.struck ? 0.9 : 1);
-      ctx.beginPath();
-      ctx.moveTo(-span / 2, 0);
-      ctx.quadraticCurveTo(0, bulge * thick * 1.9, span / 2, 0);
-      ctx.closePath();
-      ctx.fillStyle = pqOn(s, 'sails') ? '#E6B8F5' : (s.rig < 50 ? '#DCCFAF' : '#F3EBD6'); ctx.fill();
-      ctx.strokeStyle = 'rgba(80,60,30,0.6)'; ctx.lineWidth = 0.5; ctx.stroke();
-      ctx.strokeStyle = '#3A2A18'; ctx.lineWidth = 0.9;
-      ctx.beginPath(); ctx.moveTo(-span / 2, 0); ctx.lineTo(span / 2, 0); ctx.stroke();
-      if (s.rig < 75 && sl > 0) {
-        ctx.fillStyle = 'rgba(40,30,20,0.7)';
-        const nh = Math.floor((100 - s.rig) / 20);
-        for (let i = 0; i < nh; i++) { ctx.beginPath(); ctx.arc((srand(s.id * 9 + i + mt.x) - 0.5) * span * 0.8, bulge * thick * srand(s.id + i * 3) * 0.8, 0.9, 0, TAU); ctx.fill(); }
-      }
-    }
-    ctx.fillStyle = '#2A1D10'; ctx.beginPath(); ctx.arc(0, 0, lost ? 1.4 : 1.1, 0, TAU); ctx.fill();
-    ctx.restore();
+    if (s.mastsLost >= mt.lostAt) { ctx.fillStyle = '#2A1D10'; ctx.beginPath(); ctx.arc(mt.x, 0, 1.4, 0, TAU); ctx.fill(); continue; }
+    ctx.beginPath(); ctx.moveTo(mt.x, 0); ctx.lineTo(mt.x, lean); ctx.stroke();
   }
-  if (sl > 0 && s.mastsLost < 2) {
-    ctx.fillStyle = '#EFE6CF';
-    ctx.beginPath(); ctx.moveTo(L * 0.22, 0); ctx.lineTo(L * 0.68, 0); ctx.lineTo(L * 0.4, bulge * B * 0.25); ctx.closePath(); ctx.fill();
-  }
+  sails(false);
+  ctx.fillStyle = '#2A1D10';
+  for (const mt of masts) if (s.mastsLost < mt.lostAt) { ctx.beginPath(); ctx.arc(mt.x, lean, 1, 0, TAU); ctx.fill(); }
   if (s.fire) {
     for (let i = 0; i < 4; i++) {
       const fx = (srand(s.id + i) - 0.5) * L * 0.5, fl = 0.6 + 0.4 * Math.sin(time * 9 + i * 2);
@@ -1558,21 +1702,57 @@ function drawShipTop(ctx, s) {
   }
 }
 function drawWaves(ctx, x0, y0, x1, y1, z) {
-  const G = z < 0.5 ? 150 : 85;
-  const wt = wind.from + Math.PI, drift = time * (5 + 6 * wind.w);
-  const dx = Math.cos(wt) * drift, dy = Math.sin(wt) * drift;
-  const px = -Math.sin(wt), py = Math.cos(wt);
-  ctx.beginPath();
-  const gx0 = Math.floor((x0 - dx) / G) - 1, gx1 = Math.ceil((x1 - dx) / G) + 1;
-  const gy0 = Math.floor((y0 - dy) / G) - 1, gy1 = Math.ceil((y1 - dy) / G) + 1;
-  for (let gx = gx0; gx <= gx1; gx++) for (let gy = gy0; gy <= gy1; gy++) {
-    const h1 = srand(gx * 73.1 + gy * 151.7), h2 = srand(gx * 11.3 + gy * 7.9);
-    const cx = gx * G + h1 * G + dx, cy = gy * G + h2 * G + dy;
-    const len = (6 + h1 * 9) * (0.7 + 0.3 * wind.w);
-    ctx.moveTo(cx - px * len, cy - py * len);
-    ctx.quadraticCurveTo(cx + Math.cos(wt) * 4, cy + Math.sin(wt) * 4, cx + px * len, cy + py * len);
+  const wt = wind.from + Math.PI, c = Math.cos(wt), sn = Math.sin(wt), W = WX();
+  const drift = time * (6 + 7 * wind.w);
+  // long swell rolling downwind: bands across the wind, drawn in wind-aligned coordinates
+  const cs = [[x0, y0], [x1, y0], [x0, y1], [x1, y1]].map(([x, y]) => [x * c + y * sn, -x * sn + y * c]);
+  const u0 = Math.min(...cs.map(p => p[0])), u1 = Math.max(...cs.map(p => p[0]));
+  const v0 = Math.min(...cs.map(p => p[1])), v1 = Math.max(...cs.map(p => p[1]));
+  const SW = 70 + 45 * W.roll;                      // swells get longer and bigger as the wind rises
+  const a = Math.min(0.08, 0.025 + 0.018 * W.roll);
+  const stepV = Math.max(25, (v1 - v0) / 40);
+  ctx.save(); ctx.transform(c, sn, -sn, c, 0, 0);
+  const k0 = Math.floor((u0 - drift) / SW) - 1, k1 = Math.ceil((u1 - drift) / SW) + 1;
+  for (let k = k0; k <= k1; k++) {
+    const u = k * SW + drift;
+    ctx.beginPath();
+    let first = true;
+    for (let v = v0 - stepV; v <= v1 + stepV; v += stepV) {
+      const uu = u + Math.sin(v * 0.006 + k * 1.7) * SW * 0.18 + Math.sin(v * 0.017 + k) * SW * 0.05;
+      if (first) { ctx.moveTo(uu, v); first = false; } else ctx.lineTo(uu, v);
+    }
+    // crests are short and broken, never one long line
+    const r1 = srand(k * 3.3), r2 = srand(k * 7.1);
+    ctx.setLineDash([SW * (1.2 + 2 * r1), SW * (0.8 + 1.5 * r2), SW * (0.6 + r2), SW * (1 + r1)]); ctx.lineDashOffset = SW * 9 * r2;
+    ctx.strokeStyle = 'rgba(0,18,38,' + (a * (0.6 + 0.6 * r1)) + ')'; ctx.lineWidth = SW * 0.3;
+    ctx.save(); ctx.translate(SW * 0.26, 0); ctx.stroke(); ctx.restore();
+    ctx.strokeStyle = 'rgba(255,255,255,' + (a * (0.5 + 0.6 * r2)) + ')'; ctx.lineWidth = SW * 0.12; ctx.stroke();
   }
-  ctx.strokeStyle = 'rgba(255,255,255,' + (0.08 + 0.05 * wind.w) + ')'; ctx.lineWidth = 1.3 / z; ctx.stroke();
+  ctx.setLineDash([]); ctx.lineDashOffset = 0;
+  ctx.restore();
+  // whitecaps: breaking crests that come and go — none in light airs, everywhere in a gale
+  const caps = { light: 0.03, breeze: 0.2, strong: 0.45, gale: 0.8 }[weatherKey] ?? 0.2;
+  const G = z < 0.5 ? 110 : 60;
+  const gx0 = Math.floor(x0 / G) - 1, gx1 = Math.ceil(x1 / G) + 1, gy0 = Math.floor(y0 / G) - 1, gy1 = Math.ceil(y1 / G) + 1;
+  ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#FFFFFF';
+  for (let gx = gx0; gx <= gx1; gx++) for (let gy = gy0; gy <= gy1; gy++) {
+    const h1 = srand(gx * 73.1 + gy * 151.7);
+    if (h1 > caps) continue;
+    const h2 = srand(gx * 11.3 + gy * 7.9), h3 = srand(gx * 3.7 + gy * 41.1);
+    const ph = (time * (0.12 + 0.1 * h2) + h3 * 7) % 1;
+    if (ph > 0.4) continue;
+    const al = Math.sin(ph / 0.4 * Math.PI) * (0.3 + 0.35 * h2);
+    const x = gx * G + h2 * G + c * ph * 12, y = gy * G + h3 * G + sn * ph * 12;
+    const r = (2.5 + 4 * h3) * (0.7 + 0.35 * W.roll);
+    // a ragged patch of foam: a few blobs along the crest, with a faint streak blown downwind
+    ctx.globalAlpha = al;
+    ctx.beginPath();
+    for (let j = -1; j <= 1; j++) { const o = j * r * 0.9, rr = r * (0.45 + 0.3 * srand(h2 * 9 + j)); ctx.moveTo(x - sn * o + rr, y + c * o); ctx.arc(x - sn * o, y + c * o, rr, 0, TAU); }
+    ctx.fill();
+    ctx.globalAlpha = al * 0.25;
+    ctx.beginPath(); ctx.ellipse(x + c * r * 1.3, y + sn * r * 1.3, r * 1.3, r * 0.6, wt, 0, TAU); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
 }
 function drawArcs(ctx, s, colLoaded, colEmpty, alpha) {
   for (const side of SIDES) {
@@ -1622,6 +1802,16 @@ function drawAdvice(ctx) {
   a.alts.forEach(o => lab(o, 'Other', '#FFD58A'));
   if (!sameAsBest) lab(a.hold, 'Hold course', '#EEE');
 }
+// A soft, round puff of smoke, drawn once per colour and reused.
+const puffs = {};
+function puffSprite(rgb) {
+  if (puffs[rgb]) return puffs[rgb];
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(' + rgb + ',1)'); gr.addColorStop(0.45, 'rgba(' + rgb + ',0.75)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  return (puffs[rgb] = c);
+}
 function renderSea() {
   const { w, h } = fit(seaCv);
   const ctx = seaCtx;
@@ -1633,6 +1823,7 @@ function renderSea() {
   const pal = SEAS[seaKey];
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.fillStyle = pal.sea; ctx.fillRect(0, 0, w, h);
+  { const sg = ctx.createLinearGradient(0, 0, w * 0.6, h); sg.addColorStop(0, 'rgba(255,255,255,0.09)'); sg.addColorStop(0.5, 'rgba(255,255,255,0)'); sg.addColorStop(1, 'rgba(0,15,35,0.22)'); ctx.fillStyle = sg; ctx.fillRect(0, 0, w, h); }
   if (weatherKey === 'gale') { ctx.fillStyle = 'rgba(20,30,40,0.28)'; ctx.fillRect(0, 0, w, h); }
   ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * (w / 2 - cam.x * z + shx), dpr * (h / 2 - cam.y * z + shy));
   const x0 = cam.x - w / 2 / z, y0 = cam.y - h / 2 / z, x1 = cam.x + w / 2 / z, y1 = cam.y + h / 2 / z;
@@ -1643,13 +1834,24 @@ function renderSea() {
   if (y0 < 0) ctx.fillRect(Math.max(0, x0), y0, Math.min(WORLD.w, x1) - Math.max(0, x0), -y0);
   if (y1 > WORLD.h) ctx.fillRect(Math.max(0, x0), WORLD.h, Math.min(WORLD.w, x1) - Math.max(0, x0), y1 - WORLD.h);
   // wakes
+  // churned foam astern, and the two arms of the V-shaped wake spreading out behind
+  ctx.lineCap = 'round';
   for (const s of ships) {
-    for (const p of s.wake) {
-      const a = (time - p.t) / 7;
-      ctx.fillStyle = 'rgba(255,255,255,' + (0.2 * (1 - a)) + ')';
-      ctx.beginPath(); ctx.arc(p.x, p.y, s.cls.beam * 0.3 + a * 14, 0, TAU); ctx.fill();
+    const wk = s.wake, B = s.cls.beam;
+    const arm = (r, o, ag) => { const off = o * (B * 0.4 + ag * Math.min(r.v || 4, 25) * 0.36); return [r.x - Math.sin(r.h) * off, r.y + Math.cos(r.h) * off]; };
+    for (let i = 1; i < wk.length; i++) {
+      const p = wk[i], q = wk[i - 1];
+      if (p.t - q.t > 0.6 || p.h == null) continue;
+      const age = time - p.t, ageQ = time - q.t, f = 1 - age / 7;
+      if (f <= 0) continue;
+      ctx.strokeStyle = 'rgba(240,248,255,' + (0.3 * f * f) + ')'; ctx.lineWidth = B * 0.5 + age * 3.5;
+      ctx.beginPath(); ctx.moveTo(q.x, q.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.36 * f) + ')'; ctx.lineWidth = 1.5 + age * 0.25;
+      for (const o of [-1, 1]) { const a1 = arm(q, o, ageQ), a2 = arm(p, o, age); ctx.beginPath(); ctx.moveTo(a1[0], a1[1]); ctx.lineTo(a2[0], a2[1]); ctx.stroke(); }
     }
   }
+  ctx.lineCap = 'butt';
+  drawSceneryTop(ctx);
   // gun arcs
   if (cam.arcs && alive(player) && mode !== 'intro') {
     drawArcs(ctx, player, '#9BE38A', '#9AA3A8', 0.1);
@@ -1665,9 +1867,11 @@ function renderSea() {
   for (const p of parts) {
     if (p.k !== 'splash') continue;
     const a = p.t / p.life;
-    ctx.strokeStyle = 'rgba(255,255,255,' + (0.8 * (1 - a)) + ')'; ctx.lineWidth = 1.2 / z;
-    ctx.beginPath(); ctx.arc(p.x, p.y, 2 + a * 9, 0, TAU); ctx.stroke();
-    if (a < 0.4) { ctx.fillStyle = 'rgba(255,255,255,' + (0.8 - a * 2) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.2, 0, TAU); ctx.fill(); }
+    if (a < 0.35) { ctx.fillStyle = 'rgba(255,255,255,' + (0.9 - a * 2.4) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, 2.5 + a * 6, 0, TAU); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.7 * (1 - a)) + ')'; ctx.lineWidth = 1.2 / z;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 3 + a * 12, 0, TAU); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,' + (0.8 * (1 - a)) + ')';
+    for (let i = 0; i < 7; i++) { const an = srand(p.x + i * 7.3) * TAU, rr = (4 + srand(p.y + i) * 6) * (0.4 + a * 1.6); ctx.fillRect(p.x + Math.cos(an) * rr - 0.6, p.y + Math.sin(an) * rr - 0.6, 1.2, 1.2); }
   }
   for (const s of ships) if (!s.sunk) drawShipTop(ctx, s);
   // cannonballs
@@ -1689,9 +1893,10 @@ function renderSea() {
   for (const p of smoke) {
     if (p.delay > 0) continue;
     const a = p.t / p.life, al = p.a * (1 - a) * Math.min(1, p.t * 4);
-    ctx.fillStyle = p.pq ? 'rgba(214,160,240,' + al + ')' : (p.dark ? 'rgba(50,45,42,' + al + ')' : 'rgba(236,233,226,' + al + ')');
-    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, TAU); ctx.fill();
+    const img = puffSprite(p.pq ? '214,160,240' : (p.dark ? '50,45,42' : '236,233,226'));
+    ctx.globalAlpha = Math.min(1, al * 1.5); ctx.drawImage(img, p.x - p.r * 1.35, p.y - p.r * 1.35, p.r * 2.7, p.r * 2.7);
   }
+  ctx.globalAlpha = 1;
   if (advice) drawAdvice(ctx);
 
   // ---- screen space ----
@@ -1725,6 +1930,19 @@ function renderSea() {
     if (tag) { ctx.font = '600 11px Georgia, serif'; ctx.fillStyle = tag === 'PRIZE' ? '#B6F5A8' : '#FFD35A'; ctx.fillText(tag, sx, sy + r + 12); }
   }
   ctx.textAlign = 'left';
+  {
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const dk = darkness(clockH), wm = weatherKey === 'gale' ? 0 : warmth(clockH);
+    if (wm > 0) { ctx.fillStyle = 'rgba(255,140,60,' + (0.12 * wm) + ')'; ctx.fillRect(0, 0, w, h); }
+    if (dk > 0) {
+      ctx.fillStyle = 'rgba(6,12,38,' + (0.5 * dk) + ')'; ctx.fillRect(0, 0, w, h);
+      for (const s of ships) {
+        if (!alive(s)) continue;
+        const sx = (s.x - Math.cos(s.h) * s.cls.len * 0.42 - cam.x) * z + w / 2, sy = (s.y - Math.sin(s.h) * s.cls.len * 0.42 - cam.y) * z + h / 2;
+        glowAt(ctx, sx, sy, (s.isPlayer ? 34 : 22) * Math.max(0.7, z), 0.6 * dk, '255,200,110');
+      }
+    }
+  }
   drawCompass(ctx, 52, 54);
   drawMinimap(ctx, w, h);
   if (paused && !advice && mode === 'battle') {
@@ -1910,17 +2128,29 @@ function drawProfile(ctx, s, cx, wy, L, facing) {
       const px = -108 + i * (226 / (m - 1));
       const gunsLeft = Math.min(s.guns.port, s.guns.stbd) / s.gunsMax;
       const dismounted = srand(s.id * 7 + i * 13 + d) > gunsLeft;
+      if (!closed) { ctx.fillStyle = '#7E2418'; ctx.fillRect(px - 3.5, by - 8.4, 7, 2.6); }   // port lid hinged up, painted red inside
       ctx.fillStyle = closed ? 'rgba(0,0,0,0.25)' : '#140D08';
       ctx.fillRect(px - 3.5, by - 3.5, 7, 7);
       if (!closed && !dismounted) { ctx.fillStyle = '#2E2E2E'; ctx.beginPath(); ctx.arc(px, by, 1.8, 0, TAU); ctx.fill(); }
     }
   }
+  { const hg = ctx.createLinearGradient(0, top - 14, 0, 22); hg.addColorStop(0, 'rgba(255,255,255,0.10)'); hg.addColorStop(0.55, 'rgba(0,0,0,0)'); hg.addColorStop(1, 'rgba(0,0,0,0.4)'); ctx.fillStyle = hg; ctx.fillRect(-170, top - 20, 340, 50); }
   ctx.fillStyle = '#F3D98B';
   for (let r = 0; r < Math.min(n, 2) + 1; r++) for (let i = 0; i < 2; i++) ctx.fillRect(-146 + i * 6, top - 8 + r * 9, 4, 5);
   ctx.restore();
   ctx.strokeStyle = '#7A5A33'; ctx.lineWidth = 2.5;
   ctx.beginPath(); ctx.moveTo(-148, top - 14); ctx.lineTo(-120, top - 14); ctx.lineTo(-112, top - 6); ctx.quadraticCurveTo(10, top + 4, 118, top - 4); ctx.lineTo(132, top - 10); ctx.stroke();
   ctx.fillStyle = '#D6A443'; ctx.beginPath(); ctx.ellipse(152, top + 4, 4, 7, -0.4, 0, TAU); ctx.fill();
+  // bow wave and wake along the waterline
+  const spd = alive(s) ? clamp(s.v / s.cls.maxSpd, 0, 1.3) : 0;
+  if (spd > 0.08) {
+    ctx.fillStyle = 'rgba(255,255,255,' + (0.35 + 0.4 * spd) + ')';
+    ctx.beginPath(); ctx.moveTo(116, 6); ctx.quadraticCurveTo(140, -3 - 12 * spd, 166 + 10 * spd, 6); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,' + (0.16 + 0.24 * spd) + ')';
+    ctx.beginPath(); ctx.moveTo(-118, 6);
+    for (let x = -118; x >= -250; x -= 10) ctx.lineTo(x, 2 - 4 * spd * (1 - (-118 - x) / 140) + Math.sin(x * 0.2 + time * 4) * 1.2);
+    ctx.lineTo(-250, 8); ctx.closePath(); ctx.fill();
+  }
   // crew along the rail
   ctx.fillStyle = 'rgba(30,20,12,0.85)';
   const heads = Math.round(10 * s.crew / s.crewMax);
@@ -1933,7 +2163,7 @@ function drawProfile(ctx, s, cx, wy, L, facing) {
     ctx.scale(-1, 1); drawFlag(ctx, s.nation, 0, 0, 40, 25); ctx.restore();
   }
   // muzzle flashes and gun smoke
-  if (since < 3.5 && !closedAll(s)) {
+  if (since < 9 && !closedAll(s)) {
     for (let d = 0; d < n; d++) {
       if (WX().closeLower && n >= 2 && d === 0) continue;
       const by = -11 - d * 14;
@@ -1947,9 +2177,9 @@ function drawProfile(ctx, s, cx, wy, L, facing) {
           ctx.fillStyle = 'rgba(255,140,40,' + (1 - age / 0.16) + ')';
           ctx.beginPath(); ctx.arc(px, by + 6, 4, 0, TAU); ctx.fill();
         }
-        if (age < 3) {
-          ctx.fillStyle = 'rgba(232,228,220,' + (0.55 * (1 - age / 3)) + ')';
-          ctx.beginPath(); ctx.arc(px - age * 10, by + 8 - age * 9, 6 + age * 13, 0, TAU); ctx.fill();
+        if (age < 8) {
+          ctx.fillStyle = 'rgba(232,228,220,' + (0.5 * (1 - age / 8)) + ')';
+          ctx.beginPath(); ctx.arc(px - age * 14, by + 8 - age * 6, 6 + age * 11, 0, TAU); ctx.fill();
         }
       }
     }
@@ -1982,27 +2212,57 @@ function renderGlass() {
   const { w, h } = fit(glassCv);
   const ctx = glassCtx;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const pal = SEAS[seaKey];
-  const g = ctx.createLinearGradient(0, 0, 0, h);
-  g.addColorStop(0, weatherKey === 'gale' ? '#6D7680' : pal.sky); g.addColorStop(0.75, weatherKey === 'gale' ? '#A9B0B5' : pal.skyLow);
-  ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = weatherKey === 'gale' ? 'rgba(90,95,100,0.6)' : 'rgba(255,255,255,0.75)';
-  for (let i = 0; i < 5; i++) {
-    const cx = ((i * 260 + time * (4 + 3 * wind.w)) % (w + 300)) - 150, cy = 22 + (i % 3) * 18;
-    ctx.beginPath(); ctx.ellipse(cx, cy, 60, 12, 0, 0, TAU); ctx.ellipse(cx + 30, cy - 8, 36, 10, 0, 0, TAU); ctx.fill();
-  }
+  if (camKey === 'glass' || !player) { renderSpy(ctx, w, h); return; }
+  const fn = { deck: renderDeck, nest: renderNest, guns: renderGuns, cabin: renderCabin }[camKey];
+  ctx.save();
+  const note = fn(ctx, w, h);
+  ctx.restore();
+  $('glass-note').textContent = note || '';
+}
+let hazeCv = null;
+// Draw something through the haze of distance: it fades toward the colour of the sky.
+function drawHazed(ctx, w, h, amt, col, draw) {
+  if (amt < 0.02) { draw(ctx); return; }
+  if (!hazeCv) hazeCv = document.createElement('canvas');
+  const W = Math.ceil(w * dpr), H = Math.ceil(h * dpr);
+  if (hazeCv.width !== W || hazeCv.height !== H) { hazeCv.width = W; hazeCv.height = H; }
+  const c = hazeCv.getContext('2d');
+  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H);
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  draw(c);
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalCompositeOperation = 'source-atop'; c.globalAlpha = amt; c.fillStyle = col; c.fillRect(0, 0, W, H);
+  c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(hazeCv, 0, 0); ctx.restore();
+}
+// A ship seen side-on, cut off at the waterline so the hull sits in the sea (and sinks into it).
+function drawAfloat(ctx, w, s, cx, wy, L, facing) {
+  const k = L / 300, amp = (0.8 + 0.9 * WX().roll) * k;
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(-10, -10); ctx.lineTo(w + 10, -10);
+  for (let x = w + 10; x >= -10; x -= 8) ctx.lineTo(x, wy + 4 * k + Math.sin(x * 0.045 / Math.max(k, 0.3) + time * 1.8) * amp);
+  ctx.closePath(); ctx.clip();
+  drawProfile(ctx, s, cx, wy, L, facing);
+  ctx.restore();
+}
+function renderSpy(ctx, w, h) {
+  const hz = h * 0.64, t = glassTarget();
+  const viewDir = player ? (t ? bearing(player, t) : player.h) : 0;
+  const S = drawSkyBox(ctx, w, hz, viewDir, 70 * DEG);
+  drawSeaBand(ctx, w, hz, h, S);
+  ctx.fillStyle = 'rgba(255,255,255,' + (0.18 * (1 - S.d)) + ')'; ctx.fillRect(0, hz, w, 1.5);
   const wy = h * 0.79;
-  ctx.fillStyle = pal.gsea; ctx.fillRect(0, h * 0.64, w, h);
-  ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(0, h * 0.64, w, 1.5);
-  const t = glassTarget();
   const maxL = Math.min(w * 0.3, h * 1.05, 280);
   let note = '';
   if (player) {
     const Lp = maxL * player.cls.len / 96;
     if (t) {
-      drawProfile(ctx, t, w * 0.73, wy, maxL * t.cls.len / 96 * (dist(t, player) > 600 ? 0.8 : 1), -1);
-      drawProfile(ctx, player, w * 0.27, wy, Lp, 1);
       const d = Math.round(dist(t, player));
+      // the farther she is, the smaller, the nearer the horizon and the hazier she looks
+      const far = clamp((d - 250) / 1500, 0, 1);
+      const Lt = maxL * t.cls.len / 96 * (1 - far * 0.5), wyT = wy - (wy - hz) * far * 0.5;
+      drawHazed(ctx, w, h, far * 0.5 * (1 - S.d * 0.5), S.low, c => drawAfloat(c, w, t, w * 0.73, wyT, Lt, -1));
+      drawAfloat(ctx, w, player, w * 0.27, wy, Lp, 1);
       const rel = ad(bearing(player, t), player.h) / DEG;
       const where = Math.abs(rel) < 25 ? 'dead ahead' : Math.abs(rel) > 155 ? 'astern' : (rel > 0 ? 'on our starboard ' : 'on our port ') + (Math.abs(rel) < 65 ? 'bow' : Math.abs(rel) < 115 ? 'beam' : 'quarter');
       const rk = rakeInfo(player, t), rkThem = rakeInfo(t, player);
@@ -2022,14 +2282,14 @@ function renderGlass() {
       infoTag(ctx, player, 10, h - 26, 'left');
       infoTag(ctx, t, w - 10, h - 26, 'right');
     } else {
-      drawProfile(ctx, player, w * 0.5, wy, Lp, 1);
+      drawAfloat(ctx, w, player, w * 0.5, wy, Lp, 1);
       infoTag(ctx, player, 10, h - 26, 'left');
       note = 'No enemy in sight';
     }
   }
   // foreground swell
   for (let layer = 0; layer < 2; layer++) {
-    ctx.fillStyle = layer ? pal.gdeep : 'rgba(255,255,255,0.12)';
+    ctx.fillStyle = layer ? S.deep : 'rgba(255,255,255,0.12)';
     ctx.beginPath(); ctx.moveTo(0, h);
     const amp = (2 + 2.5 * WX().roll) * (layer ? 1 : 0.8), base = wy + 6 + layer * 8;
     for (let x = 0; x <= w; x += 8) ctx.lineTo(x, base + Math.sin(x * 0.03 + time * (1.4 + layer * 0.5)) * amp + Math.sin(x * 0.011 - time) * amp);
@@ -2044,6 +2304,7 @@ function renderGlass() {
   const vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.45, w / 2, h / 2, Math.max(w, h) * 0.7);
   vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(20,12,4,0.45)');
   ctx.fillStyle = vg; ctx.fillRect(0, 0, w, h);
+  nightShade(ctx, w, h, 0.35 * S.d);
   $('glass-note').textContent = note;
 }
 function infoTag(ctx, s, x, y, align) {
@@ -2054,6 +2315,573 @@ function infoTag(ctx, s, x, y, align) {
   const bx = align === 'left' ? x : x - tw;
   ctx.fillStyle = 'rgba(244,236,216,0.85)'; ctx.fillRect(bx, y, tw, 19);
   ctx.fillStyle = s.side === 'us' ? '#1E3553' : '#8E2A1E'; ctx.fillText(txt, bx + 6, y + 14);
+}
+
+/* ======================= day & night ======================= */
+const DAY_SECONDS = 1200;                     // one day at sea = 20 minutes of play (at Time ×1)
+function hex2rgb(c) { const n = parseInt(c.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
+function mixc(a, b, t) {
+  t = clamp(t, 0, 1);
+  const A = hex2rgb(a), B = hex2rgb(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+}
+function darkness(hr) {
+  if (hr >= 6 && hr < 18) return 0;
+  if (hr >= 18 && hr < 20) return (hr - 18) / 2;
+  if (hr >= 20 || hr < 5) return 1;
+  return 6 - hr;
+}
+function warmth(hr) { return Math.max(0, 1 - Math.abs(hr - 18.9) / 1.3, 1 - Math.abs(hr - 5.6) / 1.0); }
+function skyAt() {
+  const d = darkness(clockH), wm = weatherKey === 'gale' ? 0 : warmth(clockH), pal = SEAS[seaKey], gale = weatherKey === 'gale';
+  const top = mixc(gale ? '#6D7680' : pal.sky, '#D9784A', wm * 0.45);
+  const low = mixc(gale ? '#A9B0B5' : pal.skyLow, '#FFC27A', wm * 0.7);
+  return { d, wm, top: mixc(top, '#0A1030', d * 0.93), low: mixc(low, '#1A2548', d * 0.9), sea: mixc(pal.gsea, '#07142B', d * 0.8), deep: mixc(pal.gdeep, '#040B1C', d * 0.85) };
+}
+function clockStr() { const hh = Math.floor(clockH), mm = Math.floor((clockH - hh) * 12) * 5; return String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0'); }
+function partOfDay() {
+  const hr = clockH;
+  return hr < 5 ? 'Night' : hr < 7 ? 'Dawn' : hr < 12 ? 'Morning' : hr < 17 ? 'Afternoon' : hr < 20 ? 'Evening' : 'Night';
+}
+function tickClock(dt) {
+  const prev = clockH;
+  clockH += dt * 24 / DAY_SECONDS;
+  if (clockH >= 24) { clockH -= 24; day++; }
+  if (sleeping) { sleeping.el += dt * 24 / DAY_SECONDS; if (prev < 6 && clockH >= 6) wakeUp(true); }
+}
+
+/* ======================= peaceful-voyage scenery ======================= */
+function spawnScenery() {
+  scenery = [];
+  if (!voyage) return;
+  const kinds = ['merchant', 'merchant', 'merchant', 'merchant', 'fisher', 'fisher', 'birds', 'birds'];
+  kinds.forEach((kind, i) => {
+    let x, y, n = 0;
+    do { x = rnd(300, WORLD.w - 300); y = rnd(300, WORLD.h - 300); n++; } while (n < 30 && player && Math.hypot(x - player.x, y - player.y) < 700);
+    scenery.push({ kind, x, y, h: rnd(0, TAU), v: kind === 'birds' ? rnd(18, 26) : (kind === 'merchant' ? rnd(4, 7) : rnd(2, 4)), L: kind === 'merchant' ? rnd(52, 70) : 30, seed: i * 13.7 });
+  });
+}
+function sceneryStep(dt) {
+  for (const o of scenery) {
+    o.h += Math.sin(time * 0.05 + o.seed) * 0.05 * dt;
+    if (o.kind !== 'birds') {
+      const off = ad(o.h, wind.from);
+      if (Math.abs(off) < 70 * DEG) o.h = wind.from + (off >= 0 ? 1 : -1) * 70 * DEG;
+    }
+    o.x += Math.cos(o.h) * o.v * dt; o.y += Math.sin(o.h) * o.v * dt;
+    if (o.x < 200 || o.y < 200 || o.x > WORLD.w - 200 || o.y > WORLD.h - 200) {
+      const c = bearing(o, { x: WORLD.w / 2, y: WORLD.h / 2 });
+      o.h += ad(c, o.h) * 0.5 * dt;
+      o.x = clamp(o.x, 60, WORLD.w - 60); o.y = clamp(o.y, 60, WORLD.h - 60);
+    }
+  }
+}
+function drawSceneryTop(ctx) {
+  for (const o of scenery) {
+    ctx.save(); ctx.translate(o.x, o.y); ctx.rotate(o.h);
+    if (o.kind === 'birds') {
+      ctx.strokeStyle = 'rgba(250,250,245,0.8)'; ctx.lineWidth = 1.6;
+      for (let i = 0; i < 5; i++) {
+        const bx = -i * 9, by = (i % 2 ? 1 : -1) * i * 5, f = Math.sin(time * 9 + i) * 2;
+        ctx.beginPath(); ctx.moveTo(bx - 4, by - 4 - f); ctx.lineTo(bx, by); ctx.lineTo(bx - 4, by + 4 + f); ctx.stroke();
+      }
+    } else {
+      hullPath(ctx, o.L, o.L * 0.27); ctx.fillStyle = o.kind === 'merchant' ? '#5E4A33' : '#6E5C45'; ctx.fill();
+      ctx.fillStyle = 'rgba(246,240,224,0.92)';
+      const n = o.kind === 'merchant' ? 2 : 1;
+      for (let i = 0; i < n; i++) ctx.fillRect(-o.L * 0.15 + i * o.L * 0.3 - 2, -o.L * 0.2, 4, o.L * 0.4);
+    }
+    ctx.restore();
+  }
+}
+
+/* ======================= sleeping ======================= */
+function sleepBlock() {
+  if (sleeping) return 'You are already asleep.';
+  if (mode !== 'battle' || outcome || !alive(player)) return 'You cannot sleep right now.';
+  if (darkness(clockH) < 0.75) return 'You can only sleep at night (from about 19:30). It is ' + clockStr() + ' now.';
+  if (foesOf(player).length) return 'You may not rest now — there are enemy ships nearby!';
+  if (player.fire) return 'You cannot sleep — the ship is on fire!';
+  return '';
+}
+function startSleep() {
+  const why = sleepBlock();
+  if (why) { warnOnce('nosleep', why, 'warn', 2); return; }
+  if (advice) closeAdvice();
+  paused = false; updatePauseBtn();
+  sleeping = { el: 0, total: ((6 - clockH) + 24) % 24 || 24 };
+  $('overlay').classList.add('sleep');
+  $('ov-card').innerHTML =
+    '<div class="kicker">Captain\'s cabin</div><h2>Zzz… sleeping</h2>' +
+    '<p>You climb into your cot. The officer of the watch has the deck — ' + fullName(player) + ' sails on through the night.</p>' +
+    '<div class="sleep-clock" id="sleep-clock"></div><div class="sleep-bar"><i id="sleep-bar"></i></div>' +
+    '<button class="big alt" id="leave-bed">Leave Bed</button>';
+  $('overlay').hidden = false;
+  $('leave-bed').onclick = () => wakeUp(false);
+  log('You turn in for the night at ' + clockStr() + '. The officer of the watch has the deck.', 'good');
+}
+function wakeUp(natural) {
+  if (!sleeping) return;
+  sleeping = null;
+  $('overlay').hidden = true; $('overlay').classList.remove('sleep');
+  if (natural) {
+    const fixHull = Math.round(Math.min(player.hullMax - player.hull, player.hullMax * 0.2)), fixRig = Math.round(Math.min(100 - player.rig, 25));
+    player.hull += fixHull; player.rig += fixRig;
+    snd.bell();
+    log('Good morning, Captain ' + captain + '! Day ' + day + ', ' + clockStr() + '. ' + (fixHull + fixRig > 0 ? 'The carpenters made repairs in the night.' : 'A quiet night at sea.'), 'good');
+  } else log('You leave your bed at ' + clockStr() + '.', 'warn');
+}
+function updateSleepUI() {
+  if (!sleeping) return;
+  $('sleep-clock').textContent = 'Day ' + day + ' · ' + clockStr();
+  $('sleep-bar').style.width = Math.round(clamp(sleeping.el / sleeping.total, 0, 1) * 100) + '%';
+}
+// While the captain sleeps the officer of the watch keeps her in open water and out of irons.
+function watchOfficer(s) {
+  if (WX().strain && s.sail === 2) s.sail = 1;
+  if (s.helmTarget != null) return;
+  const m = 380;
+  if (s.x < m || s.y < m || s.x > WORLD.w - m || s.y > WORLD.h - m) {
+    const c = bearing(s, { x: WORLD.w / 2, y: WORLD.h / 2 });
+    if (Math.abs(ad(c, s.h)) > 35 * DEG) s.helmTarget = pqOn(s, 'sails') ? c : avoidIrons(c);
+  } else if (!pqOn(s, 'sails') && Math.abs(ad(s.h, wind.from)) < 68 * DEG) s.helmTarget = avoidIrons(s.h);
+}
+
+/* ======================= cameras ======================= */
+const CAMS = {
+  glass: { name: 'Through the spyglass', icon: 'ti-telescope' },
+  deck:  { name: 'Quarterdeck · at the wheel', icon: 'ti-steering-wheel' },
+  nest:  { name: 'Crow\'s nest', icon: 'ti-binoculars' },
+  guns:  { name: 'Gun deck', icon: 'ti-bomb' },
+  cabin: { name: 'Captain\'s cabin', icon: 'ti-bed' },
+};
+const CAM_ORDER = Object.keys(CAMS);
+function setCam(k) {
+  camKey = k;
+  document.querySelectorAll('#camtabs button').forEach(b => b.classList.toggle('on', b.dataset.cam === k));
+  $('cam-title').textContent = CAMS[k].name;
+  $('look-ctl').hidden = k !== 'nest';
+}
+function capBox(ctx, txt, x, y, align) {
+  ctx.font = '13px "IM Fell English", Georgia, serif';
+  const tw = ctx.measureText(txt).width + 14;
+  const bx = align === 'right' ? x - tw : (align === 'center' ? x - tw / 2 : x);
+  ctx.fillStyle = 'rgba(244,236,216,0.86)'; ctx.fillRect(bx, y, tw, 20);
+  ctx.fillStyle = '#2B2117'; ctx.textAlign = 'left'; ctx.fillText(txt, bx + 7, y + 14);
+}
+function glowAt(ctx, x, y, r, a, rgb) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  g.addColorStop(0, 'rgba(' + rgb + ',' + a + ')'); g.addColorStop(1, 'rgba(' + rgb + ',0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill();
+}
+// Sky with sun, moon, stars and clouds, for a camera looking along viewDir with field of view fov.
+function drawSkyBox(ctx, w, hz, viewDir, fov) {
+  const S = skyAt();
+  const g = ctx.createLinearGradient(0, 0, 0, hz);
+  g.addColorStop(0, S.top); g.addColorStop(1, S.low);
+  ctx.fillStyle = g; ctx.fillRect(-2, -2, w + 4, hz + 3);
+  const place = (th, el) => ({ x: w / 2 + ad(th, viewDir) / fov * w, y: hz - el * hz * 0.85 - 6 });
+  if (S.d > 0.15 && weatherKey !== 'gale') {
+    for (let i = 0; i < 90; i++) {
+      const p = place(srand(i * 3.1) * TAU, 0.08 + srand(i * 7.7) * 0.9);
+      if (p.x < 0 || p.x > w) continue;
+      ctx.globalAlpha = S.d * (0.55 + 0.45 * Math.sin(time * 2.3 + i));
+      ctx.fillStyle = '#FFFBEA'; const sz = i % 6 === 0 ? 2 : 1.2; ctx.fillRect(p.x, p.y, sz, sz);
+    }
+    ctx.globalAlpha = 1;
+  }
+  const hr = clockH;
+  if (hr >= 6 && hr < 18 && weatherKey !== 'gale') {
+    const f = (hr - 6) / 12, el = Math.sin(f * Math.PI), p = place(f * Math.PI, el);
+    if (p.x > -60 && p.x < w + 60) {
+      glowAt(ctx, p.x, p.y, 70, 0.45, '255,225,160');
+      ctx.fillStyle = mixc('#FF9A4A', '#FFF6D0', el * 3); ctx.beginPath(); ctx.arc(p.x, p.y, 13, 0, TAU); ctx.fill();
+    }
+  }
+  const mf = hr >= 18 ? (hr - 18) / 12 : (hr < 6 ? (hr + 6) / 12 : -1);
+  if (mf > 0 && mf < 1 && weatherKey !== 'gale') {
+    const p = place(mf * Math.PI, Math.sin(mf * Math.PI));
+    if (p.x > -40 && p.x < w + 40) {
+      glowAt(ctx, p.x, p.y, 46, 0.3 * S.d, '220,230,255');
+      ctx.fillStyle = '#F2F0E2'; ctx.beginPath(); ctx.arc(p.x, p.y, 11, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(160,160,150,0.35)'; ctx.beginPath(); ctx.arc(p.x - 3, p.y - 2, 3, 0, TAU); ctx.arc(p.x + 4, p.y + 3, 2, 0, TAU); ctx.fill();
+    }
+  }
+  ctx.fillStyle = weatherKey === 'gale' ? mixc('#7D858D', '#1A2030', S.d) : mixc('#FFFFFF', '#28304E', S.d * 0.9);
+  ctx.globalAlpha = weatherKey === 'gale' ? 0.8 : 0.7;
+  for (let i = 0; i < 6; i++) {
+    const cx = ((srand(i * 5.3) * w * 1.5 + time * (3 + 2 * wind.w)) % (w + 320)) - 160, cy = hz * (0.15 + 0.5 * srand(i * 2.3));
+    ctx.beginPath(); ctx.ellipse(cx, cy, 58, 11, 0, 0, TAU); ctx.ellipse(cx + 28, cy - 7, 34, 9, 0, 0, TAU); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+  return S;
+}
+function drawSeaBand(ctx, w, hz, h, S) {
+  const g = ctx.createLinearGradient(0, hz, 0, h);
+  g.addColorStop(0, mixc(S.sea, S.low, 0.35)); g.addColorStop(0.3, S.sea); g.addColorStop(1, S.deep);
+  ctx.fillStyle = g; ctx.fillRect(-2, hz, w + 4, h - hz + 2);
+  const roll = WX().roll;
+  for (let r = 0; r < 12; r++) {
+    const t = (r + 0.5) / 12, y = hz + (h - hz) * t * t + 1;
+    ctx.strokeStyle = 'rgba(255,255,255,' + ((0.05 + 0.1 * t) * (1 - S.d * 0.7)) + ')';
+    ctx.lineWidth = 0.8 + t * 2;
+    ctx.beginPath();
+    for (let x = -10; x <= w + 10; x += 10) {
+      const yy = y + Math.sin(x * 0.02 / (0.3 + t) + time * (0.8 + t) + r * 1.7) * (0.6 + t * 4) * (0.6 + roll * 0.4);
+      if (x === -10) ctx.moveTo(x, yy); else ctx.lineTo(x, yy);
+    }
+    ctx.stroke();
+  }
+}
+function drawFarShip(ctx, x, yb, Lpx, aspect, o, dk) {
+  const hullH = Math.max(2, Lpx * 0.11), len = Math.max(Lpx * 0.25, Lpx * aspect);
+  const hullCol = mixc(o.merchant ? '#5A4530' : '#1E1A16', '#04060E', dk * 0.75);
+  const sails = mixc('#EFE6CF', '#2C3352', dk * 0.85);
+  const n = o.merchant ? (o.small ? 1 : 2) : 3;
+  for (let i = 0; i < n; i++) {
+    const mx = x + (n === 1 ? 0 : (i - (n - 1) / 2) * len * 0.32), mh = Lpx * (o.merchant ? 0.5 : 0.66) * (i === Math.floor(n / 2) ? 1 : 0.86);
+    ctx.strokeStyle = hullCol; ctx.lineWidth = Math.max(0.8, Lpx * 0.012);
+    ctx.beginPath(); ctx.moveTo(mx, yb - hullH); ctx.lineTo(mx, yb - hullH - mh); ctx.stroke();
+    const sw = Math.max(3, Lpx * 0.16) * (0.55 + 0.45 * (1 - aspect * 0.4));
+    ctx.fillStyle = sails;
+    if (o.sails === 0) { ctx.fillRect(mx - sw / 2, yb - hullH - mh * 0.9, sw, Math.max(1, Lpx * 0.015)); continue; }
+    ctx.beginPath();
+    ctx.moveTo(mx - sw / 2, yb - hullH - mh * 0.92); ctx.lineTo(mx + sw / 2, yb - hullH - mh * 0.92);
+    ctx.quadraticCurveTo(mx + sw * 0.62, yb - hullH - mh * 0.5, mx + sw * 0.55, yb - hullH - mh * 0.14);
+    ctx.lineTo(mx - sw * 0.55, yb - hullH - mh * 0.14);
+    ctx.quadraticCurveTo(mx - sw * 0.62, yb - hullH - mh * 0.5, mx - sw / 2, yb - hullH - mh * 0.92);
+    ctx.fill();
+  }
+  ctx.fillStyle = hullCol;
+  ctx.beginPath(); ctx.moveTo(x - len / 2, yb - hullH); ctx.lineTo(x + len / 2, yb - hullH); ctx.lineTo(x + len * 0.42, yb); ctx.lineTo(x - len * 0.42, yb); ctx.closePath(); ctx.fill();
+  if (o.col) { ctx.fillStyle = mixc(o.col, '#04060E', dk * 0.6); ctx.fillRect(x - len * 0.44, yb - hullH * 0.62, len * 0.88, Math.max(1, hullH * 0.2)); }
+  if (o.sinking) { ctx.fillStyle = 'rgba(40,35,32,0.5)'; ctx.beginPath(); ctx.arc(x, yb - Lpx * 0.4, Lpx * 0.2, 0, TAU); ctx.fill(); }
+  if (dk > 0.35) glowAt(ctx, x - len * 0.38, yb - hullH * 1.3, Math.max(6, Lpx * 0.14), 0.85 * dk, '255,200,110');
+}
+// Every ship and boat the camera could see, as seen from our ship.
+function sceneObjs() {
+  const out = [];
+  for (const s of ships) {
+    if (s === player || s.sunk) continue;
+    out.push({ x: s.x, y: s.y, h: s.h, L: s.cls.len, sails: s.struck ? 0 : s.sail, col: NATIONS[s.nation].color, foe: s.side === 'them' && !s.struck, name: fullName(s), sinking: s.sinking });
+  }
+  for (const o of scenery) out.push({ x: o.x, y: o.y, h: o.h, L: o.L, sails: 1, merchant: o.kind !== 'birds', small: o.kind === 'fisher', birds: o.kind === 'birds', name: o.kind === 'merchant' ? 'Merchantman' : 'Fishing boat' });
+  return out;
+}
+function drawSceneShips(ctx, w, hz, h, viewDir, fov, kind, S, labels) {
+  const pxRad = w / fov;
+  const list = sceneObjs().map(o => ({ o, d: Math.max(40, Math.hypot(o.x - player.x, o.y - player.y)), b: Math.atan2(o.y - player.y, o.x - player.x) }))
+    .filter(e => Math.abs(ad(e.b, viewDir)) < fov / 2 + 0.25).sort((a, b) => b.d - a.d);
+  for (const e of list) {
+    const x = w / 2 + ad(e.b, viewDir) / fov * w;
+    if (e.o.birds) {
+      const y = hz * 0.45 + Math.sin(time * 0.7 + e.o.x) * 8;
+      ctx.strokeStyle = S.d > 0.5 ? 'rgba(200,205,220,0.5)' : 'rgba(40,40,50,0.7)'; ctx.lineWidth = 1.3;
+      for (let i = 0; i < 5; i++) {
+        const bx = x + i * 11 - 22, by = y + (i % 2) * 6, f = Math.sin(time * 8 + i) * 3;
+        ctx.beginPath(); ctx.moveTo(bx - 5, by - 2 - f); ctx.quadraticCurveTo(bx - 2, by - 3, bx, by); ctx.quadraticCurveTo(bx + 2, by - 3, bx + 5, by - 2 - f); ctx.stroke();
+      }
+      continue;
+    }
+    const Lpx = clamp(e.o.L / e.d * pxRad, 5, w * 0.7);
+    const aspect = Math.abs(Math.sin(ad(e.o.h, e.b)));
+    const yb = kind === 'nest' ? hz + (h - hz) * 0.7 / (1 + e.d / 380) + 2 : hz + Math.min(h * 0.12, 7000 / e.d);
+    drawFarShip(ctx, x, yb, Lpx, aspect, e.o, S.d);
+    if (labels && (e.o.foe || e.d < 1600)) {
+      const txt = (e.o.foe ? 'Enemy! ' : '') + e.o.name + ' · ' + Math.round(e.d) + ' yds';
+      ctx.font = '12px "IM Fell English", Georgia, serif';
+      const tw = ctx.measureText(txt).width + 10, ty = yb - Lpx * 0.85 - 18;
+      ctx.fillStyle = e.o.foe ? 'rgba(142,42,30,0.85)' : 'rgba(244,236,216,0.8)'; ctx.fillRect(x - tw / 2, ty, tw, 16);
+      ctx.fillStyle = e.o.foe ? '#FFF4DA' : '#2B2117'; ctx.textAlign = 'center'; ctx.fillText(txt, x, ty + 12); ctx.textAlign = 'left';
+    }
+  }
+}
+function rainStreaks(ctx, w, h) {
+  if (weatherKey !== 'gale') return;
+  ctx.strokeStyle = 'rgba(220,230,240,0.3)'; ctx.lineWidth = 1; ctx.beginPath();
+  for (let i = 0; i < 70; i++) { const x = (srand(i) * w + time * 300) % w, y = (srand(i * 7) * h + time * 500) % h; ctx.moveTo(x, y); ctx.lineTo(x - 5, y + 14); }
+  ctx.stroke();
+}
+function nightShade(ctx, w, h, a) { if (a > 0) { ctx.fillStyle = 'rgba(4,8,26,' + a + ')'; ctx.fillRect(0, 0, w, h); } }
+
+/* ---- Quarterdeck: at the wheel, looking forward ---- */
+function renderDeck(ctx, w, h) {
+  const vd = player.h, fov = 1.8, roll = WX().roll;
+  const tilt = Math.sin(time * 0.9 + player.id * 2) * 0.03 * roll, bob = Math.sin(time * 1.3 + player.id) * 3 * roll;
+  const hz = h * 0.44 + bob;
+  ctx.save(); ctx.translate(w / 2, hz); ctx.rotate(tilt); ctx.translate(-w / 2, -hz);
+  ctx.save(); ctx.translate(-w * 0.1, -h * 0.1); ctx.scale(1.2, 1.2);
+  const S = drawSkyBox(ctx, w, hz / 1.2 + h * 0.1 / 1.2, vd, fov);
+  ctx.restore();
+  drawSeaBand(ctx, w, hz, h * 1.2, S);
+  drawSceneShips(ctx, w, hz, h, vd, fov, 'deck', S, true);
+  ctx.restore();
+  nightShade(ctx, w, h, 0.25 * S.d);
+  const dk = S.d, wood = c => mixc(c, '#06070F', dk * 0.7);
+  const vy = hz + 10;
+  // deck planks running forward to the bow
+  ctx.fillStyle = wood('#8A6A45');
+  ctx.beginPath(); ctx.moveTo(w * 0.12, h); ctx.lineTo(w * 0.88, h); ctx.lineTo(w * 0.56, vy); ctx.lineTo(w * 0.44, vy); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = 'rgba(40,25,10,0.35)'; ctx.lineWidth = 1;
+  for (let i = -7; i <= 7; i++) { ctx.beginPath(); ctx.moveTo(w * 0.5 + i * w * 0.052, h); ctx.lineTo(w * 0.5 + i * w * 0.0085, vy); ctx.stroke(); }
+  for (let k = 1; k < 8; k++) {
+    const t = (k / 8) * (k / 8), y = vy + (h - vy) * t;
+    ctx.beginPath(); ctx.moveTo(w * 0.44 - w * 0.32 * t, y); ctx.lineTo(w * 0.56 + w * 0.32 * t, y); ctx.stroke();
+  }
+  // bowsprit far ahead
+  ctx.strokeStyle = wood('#3A2816'); ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(w * 0.5, vy); ctx.lineTo(w * 0.5, vy - h * 0.1); ctx.stroke();
+  // bulwarks (the ship's sides)
+  for (const sgn of [-1, 1]) {
+    const X = f => w / 2 + sgn * (f - w / 2);
+    ctx.fillStyle = wood('#5A3F26');
+    ctx.beginPath(); ctx.moveTo(X(0), hz + h * 0.14); ctx.lineTo(X(w * 0.4), vy - 3); ctx.lineTo(X(w * 0.44), vy); ctx.lineTo(X(w * 0.12), h); ctx.lineTo(X(0), h); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = wood('#B08A55'); ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(X(0), hz + h * 0.14); ctx.lineTo(X(w * 0.4), vy - 3); ctx.stroke();
+    // carronades along the rail
+    for (let i = 0; i < 3; i++) {
+      const t = 0.25 + i * 0.25, gx = X(w * 0.4 - w * 0.36 * t), gy = vy + (h - vy) * t * 0.55, s = 6 + t * 16;
+      ctx.fillStyle = wood('#2A2420'); ctx.fillRect(gx - s * 0.5, gy - s * 0.4, s, s * 0.6);
+    }
+  }
+  // the mainmast and its sail
+  const sl = player.struck ? 0 : player.sail, sway = Math.sin(time * 0.9) * 2 * roll;
+  const foot = [h * 0.07, h * 0.2, h * 0.29][sl], sc = mixc('#EFE6CF', '#2A3150', dk * 0.85);
+  if (player.mastsLost < 3) {
+    ctx.strokeStyle = 'rgba(30,20,10,0.55)'; ctx.lineWidth = 1;
+    for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(w * 0.5, 0); ctx.lineTo(w * (0.04 + i * 0.05), hz + h * 0.14 - i * 4); ctx.moveTo(w * 0.5, 0); ctx.lineTo(w * (0.96 - i * 0.05), hz + h * 0.14 - i * 4); ctx.stroke(); }
+    ctx.fillStyle = sc;
+    ctx.beginPath(); ctx.moveTo(w * 0.1, -2); ctx.lineTo(w * 0.9, -2); ctx.lineTo(w * 0.88, foot + sway);
+    ctx.quadraticCurveTo(w * 0.5, foot + (sl ? h * 0.06 : 0) + sway, w * 0.12, foot + sway); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = 'rgba(80,60,30,0.35)'; ctx.stroke();
+    if (player.rig < 80) { ctx.fillStyle = 'rgba(20,20,30,0.6)'; for (let i = 0; i < Math.floor((100 - player.rig) / 15); i++) { ctx.beginPath(); ctx.arc(w * (0.2 + srand(i) * 0.6), foot * (0.2 + srand(i * 3) * 0.6), 4, 0, TAU); ctx.fill(); } }
+    ctx.fillStyle = wood('#4A3320'); ctx.fillRect(w * 0.5 - 7, 0, 14, vy + (h - vy) * 0.3);
+  } else capBox(ctx, 'The mainmast is shot away!', w / 2, 8, 'center');
+  // the wheel turns with the helm
+  const R = Math.min(h * 0.3, w * 0.14), cx = w * 0.5, cy = h + R * 0.12;
+  ctx.save(); ctx.translate(cx, cy); ctx.rotate(-(player.rudder || 0) * 1.6 + (player.helmTarget != null ? Math.sin(time * 3) * 0.05 : 0));
+  ctx.strokeStyle = wood('#6A4A2A'); ctx.lineWidth = R * 0.12; ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+  ctx.lineWidth = R * 0.05;
+  for (let i = 0; i < 8; i++) {
+    const a = i * TAU / 8;
+    ctx.strokeStyle = wood('#6A4A2A'); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(a) * R * 1.2, Math.sin(a) * R * 1.2); ctx.stroke();
+    ctx.fillStyle = wood('#8C6A3C'); ctx.beginPath(); ctx.arc(Math.cos(a) * R * 1.2, Math.sin(a) * R * 1.2, R * 0.07, 0, TAU); ctx.fill();
+  }
+  ctx.fillStyle = wood('#B8923E'); ctx.beginPath(); ctx.arc(0, 0, R * 0.14, 0, TAU); ctx.fill();
+  ctx.restore();
+  if (dk > 0.3) glowAt(ctx, w * 0.5 + R + 40, h - 26, 60, 0.5 * dk, '255,200,110');
+  rainStreaks(ctx, w, h);
+  capBox(ctx, 'Heading ' + compass(vd) + ' ' + Math.round(bearingDeg(vd)) + '° · ' + (player.v * 0.6).toFixed(1) + ' kn · ' + pointOfSail(player), 10, h - 28, 'left');
+  return 'Steering ' + compass(vd);
+}
+
+/* ---- Crow's nest: high up the mainmast, can look all around ---- */
+function renderNest(ctx, w, h) {
+  const vd = player.h + lookOff, fov = 2.3, roll = WX().roll;
+  const tilt = Math.sin(time * 0.9 + player.id * 2) * 0.07 * roll, hz = h * 0.3 + Math.sin(time * 1.3) * 6 * roll;
+  ctx.save(); ctx.translate(w / 2, h); ctx.rotate(tilt); ctx.translate(-w / 2, -h);
+  const S = drawSkyBox(ctx, w, hz, vd, fov);
+  drawSeaBand(ctx, w, hz, h + 40, S);
+  ctx.save(); ctx.translate(0, 0);
+  // our own topsail far below, in the direction of our bow
+  const rel = ad(player.h, vd);
+  if (Math.abs(rel) < fov / 2 + 0.4 && player.mastsLost < 3) {
+    const sx = w / 2 + rel / fov * w, sc = mixc('#EFE6CF', '#2A3150', S.d * 0.85);
+    ctx.strokeStyle = mixc('#3A2816', '#06070F', S.d * 0.7); ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(sx, h); ctx.lineTo(sx + Math.sin(rel) * 40, h * 0.72); ctx.stroke();
+    if (player.sail > 0) { ctx.fillStyle = sc; ctx.beginPath(); ctx.ellipse(sx, h * 0.86, w * 0.16 * (1 - Math.abs(rel) / 3), h * 0.1 * player.sail, 0, Math.PI, TAU); ctx.fill(); }
+  }
+  ctx.restore();
+  drawSceneShips(ctx, w, hz, h, vd, fov, 'nest', S, true);
+  // compass bearings along the horizon
+  ctx.fillStyle = 'rgba(255,250,235,0.75)'; ctx.font = '12px Georgia, serif'; ctx.textAlign = 'center';
+  for (let deg = 0; deg < 360; deg += 15) {
+    const th = (deg - 90) * DEG, r = ad(th, vd);
+    if (Math.abs(r) > fov / 2) continue;
+    const x = w / 2 + r / fov * w, major = deg % 90 === 0;
+    ctx.fillRect(x - 0.5, hz - (major ? 9 : 5), 1, major ? 9 : 5);
+    if (deg % 45 === 0) ctx.fillText(COMPASS[deg / 22.5], x, hz - 12);
+  }
+  ctx.textAlign = 'left';
+  ctx.restore();
+  nightShade(ctx, w, h, 0.2 * S.d);
+  // the rim of the wooden top and the shrouds
+  const wood = c => mixc(c, '#06070F', S.d * 0.7);
+  ctx.strokeStyle = wood('#2E2015'); ctx.lineWidth = 2;
+  for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.moveTo(w * (0.08 + i * 0.03), h); ctx.lineTo(w * (0.0 + i * 0.012), 0); ctx.moveTo(w * (0.92 - i * 0.03), h); ctx.lineTo(w * (1 - i * 0.012), 0); ctx.stroke(); }
+  ctx.fillStyle = wood('#6B4A2A');
+  ctx.beginPath(); ctx.moveTo(0, h); ctx.lineTo(0, h * 0.86); ctx.quadraticCurveTo(w / 2, h * 0.78, w, h * 0.86); ctx.lineTo(w, h); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = wood('#A07A48'); ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(0, h * 0.86); ctx.quadraticCurveTo(w / 2, h * 0.78, w, h * 0.86); ctx.stroke();
+  rainStreaks(ctx, w, h);
+  const lookName = Math.abs(lookOff) < 0.1 ? 'ahead' : Math.abs(Math.abs(lookOff) - Math.PI) < 0.1 ? 'astern' : (lookOff > 0 ? 'to starboard' : 'to port');
+  const foes = foesOf(player);
+  return foes.length ? 'Sail ho! ' + foes.length + ' enemy ship' + (foes.length > 1 ? 's' : '') + ' in sight · looking ' + lookName : 'Looking ' + lookName + ' (' + compass(vd) + ')';
+}
+
+/* ---- Gun deck: the side facing the enemy ---- */
+function gunSide() {
+  const t = glassTarget();
+  if (t) return ad(bearing(player, t), player.h) > 0 ? 'stbd' : 'port';
+  return 'port';
+}
+function renderGuns(ctx, w, h) {
+  const S = skyAt(), dk = S.d, side = gunSide(), L = player.load[side], roll = WX().roll;
+  const wood = c => mixc(c, '#06070F', 0.25 + dk * 0.45);
+  ctx.fillStyle = wood('#6A4A2C'); ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(25,14,4,0.35)'; ctx.lineWidth = 1;
+  for (let y = h * 0.12; y < h * 0.8; y += h * 0.055) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  ctx.fillStyle = wood('#3A2614'); ctx.fillRect(0, 0, w, h * 0.12);
+  for (let x = w * 0.05; x < w; x += w / 7) { ctx.fillRect(x, 0, w * 0.035, h * 0.16); }
+  ctx.fillStyle = wood('#4E3520'); ctx.fillRect(0, h * 0.8, w, h * 0.2);
+  ctx.strokeStyle = 'rgba(20,10,2,0.4)';
+  for (let x = -w; x < w * 2; x += w / 12) { ctx.beginPath(); ctx.moveTo(x, h); ctx.lineTo(w / 2 + (x - w / 2) * 0.7, h * 0.8); ctx.stroke(); }
+  const n = w > 640 ? 6 : 4, cw = w / n, since = time - player.lastFire[side];
+  const closed = WX().closeLower && player.cls.decks >= 2;
+  const shake = since < 0.5 ? (1 - since / 0.5) * 5 : 0;
+  const loading = L.t > 0, rt = reloadTime(player), crewN = crewF(player) > 0.55 ? 2 : 1;
+  const pcol = NATIONS[player.nation].color;
+  for (let i = 0; i < n; i++) {
+    const gx = cw * (i + 0.5) + (Math.random() - 0.5) * shake, pw = cw * 0.42, py0 = h * 0.24, py1 = h * 0.5;
+    // the port and the sea outside
+    ctx.save(); ctx.beginPath(); ctx.rect(gx - pw / 2, py0, pw, py1 - py0); ctx.clip();
+    if (closed) { ctx.fillStyle = wood('#7A2E1E'); ctx.fillRect(gx - pw / 2, py0, pw, py1 - py0); }
+    else {
+      const hy = (py0 + py1) / 2 + Math.sin(time * 1.1) * (py1 - py0) * 0.25 * roll;
+      const g = ctx.createLinearGradient(0, py0, 0, hy); g.addColorStop(0, S.top); g.addColorStop(1, S.low);
+      ctx.fillStyle = g; ctx.fillRect(gx - pw / 2, py0, pw, hy - py0);
+      ctx.fillStyle = S.sea; ctx.fillRect(gx - pw / 2, hy, pw, py1 - hy);
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.25 * (1 - dk)) + ')'; ctx.fillRect(gx - pw / 2, hy, pw, 1.5);
+      if (since < 0.15) { ctx.fillStyle = 'rgba(255,220,130,0.9)'; ctx.fillRect(gx - pw / 2, py0, pw, py1 - py0); }
+    }
+    ctx.restore();
+    ctx.strokeStyle = wood('#2A1A0C'); ctx.lineWidth = 4; ctx.strokeRect(gx - pw / 2, py0, pw, py1 - py0);
+    // gun smoke drifting in
+    if (since < 3 && !closed) { ctx.fillStyle = 'rgba(225,222,214,' + (0.6 * (1 - since / 3)) + ')'; ctx.beginPath(); ctx.arc(gx, py1 - since * 12, pw * 0.4 + since * 18, 0, TAU); ctx.fill(); }
+    // the cannon, seen from behind; it recoils when fired and is run out when loaded
+    const back = loading ? h * 0.05 : (since < 0.6 ? (1 - since / 0.6) * h * 0.07 : 0);
+    const by = h * 0.72 + back, my = h * 0.49 + back * 0.6, bw = pw * 0.34;
+    ctx.fillStyle = wood('#7A2E1E');
+    ctx.fillRect(gx - bw * 1.05, my + h * 0.06, bw * 0.38, by - my - h * 0.02); ctx.fillRect(gx + bw * 0.67, my + h * 0.06, bw * 0.38, by - my - h * 0.02);
+    ctx.fillStyle = wood('#2B2724');
+    ctx.beginPath(); ctx.moveTo(gx - bw * 0.62, by); ctx.lineTo(gx + bw * 0.62, by); ctx.lineTo(gx + bw * 0.3, my); ctx.lineTo(gx - bw * 0.3, my); ctx.closePath(); ctx.fill();
+    ctx.beginPath(); ctx.arc(gx, by, bw * 0.4, 0, TAU); ctx.fill();
+    ctx.fillStyle = wood('#1A1614');
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(gx + sx * bw * 0.86, by + h * 0.035, bw * 0.24, 0, TAU); ctx.fill(); }
+    // the gun crew: ramming and sponging while she loads, standing by when she is ready
+    for (let c = 0; c < crewN; c++) {
+      const sx = c === 0 ? -1 : 1, fx = gx + sx * pw * 0.62;
+      const work = loading ? Math.sin(time * 6 + i + c * 2) : 0;
+      const fy = h * 0.8 + Math.abs(work) * 3;
+      ctx.fillStyle = wood(mixc(pcol, '#FFFFFF', 0.15));
+      ctx.fillRect(fx - 7, fy - h * 0.2, 14, h * 0.12);
+      ctx.fillStyle = wood('#E8D0B0'); ctx.beginPath(); ctx.arc(fx, fy - h * 0.23, 7, 0, TAU); ctx.fill();
+      ctx.fillStyle = wood('#EFE6CF'); ctx.fillRect(fx - 6, fy - h * 0.08, 5, h * 0.08); ctx.fillRect(fx + 1, fy - h * 0.08, 5, h * 0.08);
+      ctx.strokeStyle = wood('#E8D0B0'); ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(fx, fy - h * 0.17);
+      if (loading) ctx.lineTo(fx - sx * pw * 0.3, fy - h * 0.2 - work * h * 0.06); else ctx.lineTo(fx - sx * 4, fy - h * 0.1);
+      ctx.stroke();
+      if (loading && c === 0) { ctx.strokeStyle = wood('#8A6A45'); ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(fx - sx * pw * 0.3, fy - h * 0.2 - work * h * 0.06); ctx.lineTo(gx, my + h * 0.02); ctx.stroke(); }
+    }
+  }
+  // round shot in the racks
+  ctx.fillStyle = wood('#1E1C1A');
+  for (let r = 0; r < 3; r++) for (let k = 0; k <= r; k++) { ctx.beginPath(); ctx.arc(w * 0.03 + k * 9 + (2 - r) * 4.5, h * 0.94 - (2 - r) * 8, 4.5, 0, TAU); ctx.fill(); }
+  // lantern swinging with the roll of the ship
+  const sw = Math.sin(time * 1.1) * 0.2 * roll, lx = w / 2 + Math.sin(sw) * h * 0.1, ly = h * 0.12 + Math.cos(sw) * h * 0.08;
+  ctx.strokeStyle = wood('#1A1208'); ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(w / 2, h * 0.12); ctx.lineTo(lx, ly); ctx.stroke();
+  const shade = ctx.createRadialGradient(lx, ly, 10, lx, ly, w * 0.65);
+  shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(6,4,12,' + (0.35 + 0.45 * dk) + ')');
+  ctx.fillStyle = shade; ctx.fillRect(0, 0, w, h);
+  glowAt(ctx, lx, ly + 8, 70, 0.35 + 0.35 * dk, '255,190,90');
+  ctx.fillStyle = '#F6C35A'; ctx.fillRect(lx - 5, ly, 10, 14);
+  const g = effGuns(player, side);
+  const status = closed ? 'ports closed — too rough!' : loading ? 'loading ' + SHOT[L.type].name.toLowerCase() + ' · ' + Math.ceil(L.t) + 's' : SHOT[L.type].name.toLowerCase() + ' loaded — ready to fire!';
+  capBox(ctx, (side === 'port' ? 'Port' : 'Starboard') + ' battery · ' + g + ' guns · ' + status, 10, 8, 'left');
+  if (loading) { ctx.fillStyle = 'rgba(0,0,0,0.4)'; ctx.fillRect(10, 32, 180, 5); ctx.fillStyle = '#F6C35A'; ctx.fillRect(10, 32, 180 * (1 - L.t / rt), 5); }
+  return glassTarget() ? 'The guns facing ' + fullName(glassTarget()) : 'No enemy in sight';
+}
+
+/* ---- Captain's cabin: stern windows, cot, desk ---- */
+let cotBox = null;
+function renderCabin(ctx, w, h) {
+  const S = skyAt(), dk = S.d, roll = WX().roll;
+  const wood = c => mixc(c, '#06070F', 0.15 + dk * 0.5);
+  const g0 = ctx.createLinearGradient(0, 0, 0, h); g0.addColorStop(0, wood('#5C3E22')); g0.addColorStop(1, wood('#3F2915'));
+  ctx.fillStyle = g0; ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(20,10,0,0.25)'; ctx.lineWidth = 1;
+  for (let x = 0; x < w; x += w / 22) { ctx.beginPath(); ctx.moveTo(x, h * 0.07); ctx.lineTo(x, h * 0.84); ctx.stroke(); }
+  ctx.fillStyle = wood('#2E1E0E'); ctx.fillRect(0, 0, w, h * 0.07);
+  // stern windows: looking back over our wake
+  const wx0 = w * 0.3, wx1 = w * 0.7, wy0 = h * 0.12, wy1 = h * 0.56, ww = wx1 - wx0, wh = wy1 - wy0;
+  ctx.save(); ctx.beginPath(); ctx.rect(wx0, wy0, ww, wh); ctx.clip(); ctx.translate(wx0, wy0);
+  const tilt = Math.sin(time * 0.9 + player.id * 2) * 0.03 * roll;
+  ctx.translate(ww / 2, wh / 2); ctx.rotate(-tilt); ctx.translate(-ww / 2, -wh / 2);
+  const vd = player.h + Math.PI, fov = 1.3, hz = wh * 0.5 + Math.sin(time * 1.3) * 4 * roll;
+  ctx.save(); ctx.translate(-ww * 0.1, -wh * 0.1); ctx.scale(1.2, 1.2);
+  drawSkyBox(ctx, ww, (hz + wh * 0.1) / 1.2, vd, fov);
+  ctx.restore();
+  drawSeaBand(ctx, ww, hz, wh * 1.2, S);
+  if (player.v > 1) {
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.55 * (1 - dk * 0.6)) + ')'; ctx.lineWidth = 2; ctx.setLineDash([10, 9]); ctx.lineDashOffset = -time * 30;
+    for (const k of [-1, 0, 1]) { ctx.beginPath(); ctx.moveTo(ww / 2 + k * ww * 0.25, wh * 1.1); ctx.lineTo(ww / 2 + k * ww * 0.012, hz + 2); ctx.stroke(); }
+    ctx.setLineDash([]);
+  }
+  drawSceneShips(ctx, ww, hz, wh, vd, fov, 'deck', S, false);
+  ctx.restore();
+  ctx.strokeStyle = wood('#2A1A0C'); ctx.lineWidth = 10; ctx.strokeRect(wx0, wy0, ww, wh);
+  ctx.lineWidth = 5;
+  for (let i = 1; i < 4; i++) { ctx.beginPath(); ctx.moveTo(wx0 + ww * i / 4, wy0); ctx.lineTo(wx0 + ww * i / 4, wy1); ctx.stroke(); }
+  ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(wx0, wy0 + wh * 0.4); ctx.lineTo(wx1, wy0 + wh * 0.4); ctx.stroke();
+  ctx.fillStyle = wood('#7A5530'); ctx.fillRect(wx0 - 14, wy1 + 4, ww + 28, h * 0.03);
+  // our flag, framed on the wall
+  drawFlag(ctx, player.nation, w * 0.8, h * 0.14, w * 0.12, w * 0.075);
+  ctx.strokeStyle = wood('#B8923E'); ctx.lineWidth = 3; ctx.strokeRect(w * 0.8, h * 0.14, w * 0.12, w * 0.075);
+  // the ship's clock
+  const ckx = w * 0.15, cky = h * 0.24, ckr = Math.min(w, h) * 0.08;
+  ctx.fillStyle = wood('#EFE6CF'); ctx.beginPath(); ctx.arc(ckx, cky, ckr, 0, TAU); ctx.fill();
+  ctx.strokeStyle = wood('#B8923E'); ctx.lineWidth = 3; ctx.stroke();
+  ctx.strokeStyle = '#2B2117'; ctx.lineWidth = 2.5;
+  const ha = (clockH % 12) / 12 * TAU - Math.PI / 2, ma = (clockH % 1) * TAU - Math.PI / 2;
+  ctx.beginPath(); ctx.moveTo(ckx, cky); ctx.lineTo(ckx + Math.cos(ha) * ckr * 0.5, cky + Math.sin(ha) * ckr * 0.5); ctx.stroke();
+  ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(ckx, cky); ctx.lineTo(ckx + Math.cos(ma) * ckr * 0.8, cky + Math.sin(ma) * ckr * 0.8); ctx.stroke();
+  // floor and rug
+  ctx.fillStyle = wood('#3A2612'); ctx.fillRect(0, h * 0.84, w, h * 0.16);
+  ctx.fillStyle = wood('#7A2E2A'); ctx.beginPath(); ctx.ellipse(w * 0.5, h * 0.93, w * 0.2, h * 0.05, 0, 0, TAU); ctx.fill();
+  // the cot (a hanging bed) swinging with the ship
+  const cs = Math.sin(time * 0.9 + player.id * 2) * 4 * roll;
+  const bx = w * 0.03 + cs, by = h * 0.6, bw = w * 0.23, bh = h * 0.2;
+  ctx.strokeStyle = wood('#C8B48A'); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(w * 0.05, h * 0.07); ctx.lineTo(bx + 4, by); ctx.moveTo(w * 0.24, h * 0.07); ctx.lineTo(bx + bw - 4, by); ctx.stroke();
+  ctx.fillStyle = wood('#5A3A1A'); ctx.fillRect(bx, by, bw, bh);
+  ctx.fillStyle = wood('#E8DCC0'); ctx.fillRect(bx + 4, by - 6, bw - 8, 10);
+  ctx.fillStyle = wood('#F6F0E0'); ctx.beginPath(); ctx.ellipse(bx + bw * 0.16, by - 6, bw * 0.12, 7, 0, 0, TAU); ctx.fill();
+  ctx.fillStyle = wood(mixc(NATIONS[player.nation].color, '#203050', 0.35)); ctx.fillRect(bx + bw * 0.32, by - 9, bw * 0.64, bh * 0.5);
+  cotBox = { x: bx, y: by - 14, w: bw, h: bh + 14 };
+  // desk with chart, globe and candle
+  ctx.fillStyle = wood('#7A5530');
+  ctx.beginPath(); ctx.moveTo(w * 0.53, h * 0.66); ctx.lineTo(w * 0.98, h * 0.66); ctx.lineTo(w * 0.96, h * 0.72); ctx.lineTo(w * 0.55, h * 0.72); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = wood('#5A3C20'); ctx.fillRect(w * 0.55, h * 0.72, w * 0.41, h * 0.14);
+  ctx.fillStyle = wood('#B8923E'); for (const kx of [0.65, 0.86]) { ctx.beginPath(); ctx.arc(w * kx, h * 0.79, 3, 0, TAU); ctx.fill(); }
+  ctx.fillStyle = wood('#EDE0BE'); ctx.fillRect(w * 0.58, h * 0.625, w * 0.17, h * 0.05);
+  ctx.strokeStyle = 'rgba(90,60,30,0.6)'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(w * 0.6, h * 0.66); ctx.lineTo(w * 0.66, h * 0.635); ctx.lineTo(w * 0.72, h * 0.655); ctx.stroke();
+  ctx.fillStyle = wood('#3D6B8A'); ctx.beginPath(); ctx.arc(w * 0.8, h * 0.6, h * 0.05, 0, TAU); ctx.fill();
+  ctx.fillStyle = wood('#5E8A4A'); ctx.beginPath(); ctx.ellipse(w * 0.795, h * 0.595, h * 0.02, h * 0.03, 0.4, 0, TAU); ctx.fill();
+  ctx.fillStyle = wood('#4A3320'); ctx.fillRect(w * 0.795, h * 0.645, 4, h * 0.02);
+  const fl = 0.85 + 0.15 * Math.sin(time * 9) * Math.sin(time * 5.3);
+  const cx = w * 0.92, cy = h * 0.6;
+  ctx.fillStyle = '#F2EAD6'; ctx.fillRect(cx - 4, cy, 8, h * 0.06);
+  // lighting: daylight from the windows, candlelight at night
+  const shade = ctx.createRadialGradient(w / 2, h * 0.35, w * 0.15, w / 2, h * 0.35, w * 0.75);
+  shade.addColorStop(0, 'rgba(0,0,0,0)'); shade.addColorStop(1, 'rgba(6,4,12,' + (0.25 + 0.4 * dk) + ')');
+  ctx.fillStyle = shade; ctx.fillRect(0, 0, w, h);
+  glowAt(ctx, cx, cy - 6, w * 0.22 * fl, (0.18 + 0.35 * dk) * fl, '255,190,90');
+  ctx.fillStyle = '#FFD27A'; ctx.beginPath(); ctx.ellipse(cx, cy - 6, 3, 7 * fl, 0, 0, TAU); ctx.fill();
+  const why = sleepBlock();
+  const hint = sleeping ? 'Zzz…' : (why ? (darkness(clockH) < 0.75 ? 'Your cot — come back at night to sleep' : why) : 'Click the cot (or press Z) to sleep');
+  capBox(ctx, hint, bx, by - 40, 'left');
+  return partOfDay() + ' · Day ' + day + ' · ' + clockStr();
 }
 
 /* ======================= HUD ======================= */
@@ -2092,7 +2920,11 @@ function updateHud() {
   $('board-btn').disabled = !bt || mode !== 'battle';
   $('board-tx').textContent = p.board ? 'Boarding! ' + Math.round(p.board.att.crew * (p.board.att === p ? 0.6 : 1)) + ' vs ' + p.board.def.crew : (bt ? 'Board ' + fullName(bt) + ' (' + Math.round(p.crew * 0.6) + ' vs ' + bt.crew + ')' : 'Away boarders!');
   const lim = D().hints;
-  $('help-btn').disabled = mode !== 'battle' || !!outcome || hintsUsed >= lim;
+  $('help-btn').disabled = voyage || mode !== 'battle' || !!outcome || hintsUsed >= lim;
+  $('clock').textContent = 'Day ' + day + ' · ' + clockStr();
+  $('clock-ic').className = 'ti ' + (darkness(clockH) > 0.5 ? 'ti-moon' : 'ti-sun');
+  const sb = sleepBlock();
+  $('sleep-btn').disabled = !!sb; $('sleep-btn').title = sb || 'Sleep until morning';
   $('help-btn').innerHTML = '<i class="ti ti-bulb" aria-hidden="true"></i>' + (advice ? 'Close the advice' : 'Ask the First Lieutenant') + (lim !== Infinity ? ' (' + (lim - hintsUsed) + ' left)' : '') + ' <kbd>H</kbd>';
   $('score').textContent = score;
   renderLog();
@@ -2102,7 +2934,8 @@ function updateTexts() {
   $('subline').textContent = 'Captain ' + captain + ' of ' + fullName(player) + ', ' + nat.navy + ' — against ' + NATIONS[enemyKey].navy + ' ' + SEAS[seaKey].name;
   $('ship-title').textContent = fullName(player);
   $('ship-class').textContent = player.cls.rate + ' · ' + player.cls.guns + ' guns · ' + player.cls.decks + ' gun deck' + (player.cls.decks > 1 ? 's' : '');
-  $('battle-label').textContent = 'Battle ' + (battleIdx + 1) + ' of ' + BATTLES.length + ' · ' + BATTLES[battleIdx].name;
+  $('battle-label').textContent = voyage ? 'Peaceful voyage' : 'Battle ' + (battleIdx + 1) + ' of ' + BATTLES.length + ' · ' + BATTLES[battleIdx].name;
+  if (voyage) $('subline').textContent = 'Captain ' + captain + ' of ' + fullName(player) + ', ' + nat.navy + ' — on a peaceful voyage ' + SEAS[seaKey].name;
 }
 function updatePauseBtn() {
   $('pause-ic').className = 'ti ' + (paused ? 'ti-player-play' : 'ti-player-pause');
@@ -2114,7 +2947,12 @@ let last = performance.now(), acc = 0;
 const DT = 1 / 30;
 function frame(now) {
   const el = Math.min(0.1, (now - last) / 1000); last = now;
-  if (mode === 'battle' && !paused) {
+  if (mode === 'battle' && sleeping) {
+    // Asleep: the night races by (about 5 real seconds) while the ship sails on.
+    const k = Math.min(160, Math.ceil(el * 80 / DT));
+    for (let n = 0; n < k && sleeping && !outcome; n++) step(DT);
+    acc = 0; updateSleepUI();
+  } else if (mode === 'battle' && !paused) {
     acc += el * timeScale;
     let n = 0;
     while (acc >= DT && n < 12) { step(DT); acc -= DT; n++; }
@@ -2129,7 +2967,7 @@ function frame(now) {
 }
 
 /* ======================= input ======================= */
-function playerCan() { return mode === 'battle' && !paused && alive(player) && !outcome; }
+function playerCan() { return mode === 'battle' && !paused && !sleeping && alive(player) && !outcome; }
 function setRudder(r) { if (!player) return; player.rudder = clamp(r, -1, 1); player.helmTarget = null; }
 function setSail(sv) { if (!player) return; player.sail = clamp(sv, 0, 2); }
 function setShot(type) {
@@ -2158,6 +2996,7 @@ function playerBoard() {
   startBoarding(player, t);
 }
 function togglePause() {
+  if (sleeping) { wakeUp(false); return; }
   if (mode !== 'battle' || outcome) return;
   if (advice) { closeAdvice(); return; }
   paused = !paused; updatePauseBtn();
@@ -2216,7 +3055,8 @@ $('sel-weather').addEventListener('change', () => {
 });
 $('sel-sea').addEventListener('change', () => { seaKey = $('sel-sea').value; updateTexts(); });
 
-// map: drag to pan, click the sea to set a course, click an enemy to target her, wheel to zoom
+// map: drag to pan, click the sea to set a course, click an enemy to target her, Ctrl/⌘ + wheel (or trackpad pinch) to zoom.
+// A plain wheel scrolls the page, so the map never traps the scroll.
 let drag = null;
 seaCv.addEventListener('pointerdown', e => { drag = { x: e.clientX, y: e.clientY, cx: cam.x, cy: cam.y, moved: false }; seaCv.setPointerCapture(e.pointerId); });
 seaCv.addEventListener('pointermove', e => {
@@ -2242,12 +3082,27 @@ seaCv.addEventListener('pointerup', e => {
   player.helmTarget = safe;
   snd.click();
 });
-seaCv.addEventListener('wheel', e => { e.preventDefault(); cam.z = clamp(cam.z * (e.deltaY < 0 ? 1.12 : 1 / 1.12), 0.25, 2.6); }, { passive: false });
+let zoomHintT = null, overSea = false;
+seaCv.addEventListener('pointerenter', () => { overSea = true; });
+seaCv.addEventListener('pointerleave', () => { overSea = false; });
+seaCv.addEventListener('wheel', e => {
+  if (!e.ctrlKey && !e.metaKey) {
+    // let the page scroll; just remind the player how to zoom
+    const h = $('zoom-hint'); h.classList.add('show');
+    clearTimeout(zoomHintT); zoomHintT = setTimeout(() => h.classList.remove('show'), 1200);
+    return;
+  }
+  e.preventDefault(); // trackpad pinch arrives as ctrl+wheel with small deltas
+  const d = clamp(e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY, -60, 60);
+  cam.z = clamp(cam.z * Math.exp(-d * 0.003), 0.25, 2.6);
+}, { passive: false });
 
 document.addEventListener('keydown', e => {
   if (e.target.closest && e.target.closest('select, input, textarea')) return;
   const k = e.key.toLowerCase();
   if (k === 'h') { audio(); askAdvice(); return; }
+  if (k === 'z') { audio(); if (sleeping) wakeUp(false); else startSleep(); return; }
+  if (k === 'c') { setCam(CAM_ORDER[(CAM_ORDER.indexOf(camKey) + 1) % CAM_ORDER.length]); return; }
   if (k === 'p' || k === 'escape') { togglePause(); return; }
   if (k === 't') { $('speed-btn').click(); return; }
   if (k === '+' || k === '=') { $('zoom-in').click(); return; }
@@ -2255,6 +3110,7 @@ document.addEventListener('keydown', e => {
   if (k === 'f') { $('follow-btn').click(); return; }
   if (k === 'enter' && !$('overlay').hidden) { const b = $('ov-card').querySelector('button'); if (b) b.click(); return; }
   if (!player || mode !== 'battle') return;
+  if (k.startsWith('arrow') && !overSea) return; // arrows scroll the page unless the pointer is on the map
   if (k === 'a' || k === 'arrowleft') { setRudder((player.helmTarget != null ? 0 : player.rudder) - 0.5); e.preventDefault(); }
   else if (k === 'd' || k === 'arrowright') { setRudder((player.helmTarget != null ? 0 : player.rudder) + 0.5); e.preventDefault(); }
   else if (k === 'x') setRudder(0);
@@ -2267,15 +3123,156 @@ document.addEventListener('keydown', e => {
   else if (k === '3') setShot('grape');
   else if (k === 'b') playerBoard();
 });
-document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'battle' && !paused && !outcome) { paused = true; updatePauseBtn(); } });
+$('camtabs').addEventListener('click', e => { const b = e.target.closest('button[data-cam]'); if (b) setCam(b.dataset.cam); });
+$('sleep-btn').addEventListener('click', () => { audio(); startSleep(); });
+$('look-ctl').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const d = +b.dataset.look; lookOff = d === 0 ? 0 : ad(lookOff + d * 45 * DEG, 0); });
+glassCv.addEventListener('click', e => {
+  if (camKey !== 'cabin' || !cotBox) return;
+  const r = glassCv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  if (x >= cotBox.x && x <= cotBox.x + cotBox.w && y >= cotBox.y && y <= cotBox.y + cotBox.h) { audio(); startSleep(); }
+});
+$('sel-mode').addEventListener('change', () => { voyage = $('sel-mode').value === 'voyage'; startCampaign(); });
 window.addEventListener('resize', () => { dpr = Math.min(2, window.devicePixelRatio || 1); });
 
+/* ======================= guided demo (about 3½ minutes) ======================= */
+// Each step runs `go` when it starts, then any `at` events at so many seconds in, then moves on after `dur` seconds.
+// The presenter can skip ahead (→), hold the current step (Space) or end the demo (Esc).
+const demo = { on: false, i: 0, t: 0, hold: false, done: 0, auto: false, autoT: 0, hl: [], timer: null, last: 0, start: 0 };
+function demoHL(...sels) {
+  demo.hl.forEach(e => e.classList.remove('demo-hl')); demo.hl = [];
+  for (const s of sels) { const e = document.querySelector(s); if (e) { e.classList.add('demo-hl'); demo.hl.push(e); } }
+  // keep the highlighted part in view above the caption bar
+  const e = demo.hl[0]; if (!e) return;
+  const r = e.getBoundingClientRect(), barH = $('demo-bar').offsetHeight + 30, room = innerHeight - barH;
+  let dy = 0;
+  if (r.height > room - 12 || r.top < 12) dy = r.top - 12;
+  else if (r.bottom > room) dy = r.bottom - room;
+  if (Math.abs(dy) > 4) scrollBy({ top: dy, behavior: 'smooth' });
+}
+function demoSpeed(n) { while (timeScale !== n) $('speed-btn').click(); }
+function demoPQ(k, on) { if (pq[k] !== on) document.querySelector('#pq [data-pq="' + k + '"]').click(); }
+function demoGo() { if (!$('overlay').hidden && $('go-btn')) $('go-btn').click(); }
+function demoAuto(on) { demo.auto = on; demo.autoT = 0; $('fire-will').checked = on; }
+// Autopilot: the same planner the First Lieutenant uses picks our course every couple of seconds.
+function demoPilot(dt) {
+  if (!demo.auto || mode !== 'battle' || paused || sleeping || outcome || !alive(player) || player.board) return;
+  demo.autoT -= dt * timeScale; if (demo.autoT > 0) return;
+  demo.autoT = 2;
+  const far = nearestFoe(player); if (!far) return;
+  const r = plan(player, { H: 8, dt: 0.5, step: 20, sails: [1, 2], far, ideal: 200 });
+  if (r.options.length) { player.helmTarget = r.options[0].heading; player.sail = r.options[0].sail; }
+}
+const DEMO = [
+  { title: 'Ships of the Line · 1805', dur: 14, sel: ['.setup'],
+    text: 'A sailing-warship battle game that runs in any browser. Pick your navy, the enemy, your ship, your rank, the weather and the sea. Today: Sweden against the Royal Navy in the Caribbean.',
+    go() {
+      const set = { 'sel-nation': 'sweden', 'sel-enemy': 'britain', 'sel-ship': 'seventyfour', 'sel-diff': 'midshipman', 'sel-weather': 'breeze', 'sel-sea': 'caribbean', 'sel-mode': 'battle' };
+      for (const id in set) $(id).value = set[id];
+      nationKey = 'sweden'; enemyKey = 'britain'; shipKey = 'seventyfour'; diffKey = 'midshipman'; weatherKey = 'breeze'; seaKey = 'caribbean'; voyage = false;
+      demoPQ('sails', false); demoPQ('guns', false); demoPQ('armor', false); demoSpeed(1); setCam('glass');
+      startCampaign();
+    } },
+  { title: 'The battle briefing', dur: 12, sel: ['#ov-card'],
+    text: 'Every battle opens with orders: your squadron, the enemy\'s guns, the wind — and who holds the weather gauge. Being upwind lets you choose when to attack.' },
+  { title: 'The battle map', dur: 24, sel: ['.sea-wrap'],
+    text: 'Seen from above. The wind rules everything — a square-rigger can\'t sail into it. Click the sea to steer. The shaded arcs show where each broadside can hit.',
+    go() { demoGo(); demoAuto(true); demoSpeed(2); } },
+  { title: 'Ask the First Lieutenant', dur: 18, sel: ['#advice', '#help-btn'],
+    text: 'Stuck? The game pauses, looks ahead and shows the best move, the risky ones, and what the enemy is likely to do — drawn right on the map.',
+    go() { if (!advice) askAdvice(); },
+    at: [[12, () => { if (advice) applyOption(advice.best); }]] },
+  { title: 'Broadsides', dur: 28, sel: ['.fire-grid', '#shots'],
+    text: 'Turn side-on and fire. Round shot smashes hulls, chain shot brings down masts, grapeshot clears the decks. Cross her bow or stern to rake her end to end.',
+    go() { setCam('guns'); demoSpeed(1); },
+    at: [[14, () => setCam('glass')]] },
+  { title: 'Five cameras on board', dur: 20, sel: ['#camtabs'],
+    text: 'Watch the fight through the spyglass, from the wheel, up the crow\'s nest, on the gun deck with the crews loading — or from the captain\'s cabin.',
+    go() { setCam('deck'); },
+    at: [[4, () => setCam('nest')], [8, () => setCam('guns')], [12, () => setCam('cabin')], [16, () => setCam('glass')]] },
+  { title: 'Parpillan Quantitian upgrades', dur: 20, sel: ['#pq'],
+    text: 'A fun mode for younger players: magic sails, guns that sink any ship in one shot, and armour nobody can beat. Switch them all off for a real 1805 battle.',
+    go() { demoSpeed(1); },
+    at: [[2, () => demoPQ('armor', true)], [4, () => demoPQ('guns', true)], [7, () => demoHL('.sea-wrap')]] },
+  { title: 'Victory', dur: 10, sel: ['#ov-card'],
+    text: 'Sunk, prizes taken, men lost and score — then on to a squadron action and a full fleet battle. Three battles make a campaign.' },
+  { title: 'A peaceful voyage', dur: 24, sel: ['.glass-wrap'],
+    text: 'No enemies — just sail. A full day and night cycle: the sun goes down, the stars and moon come out, ships and islands pass by.',
+    go() {
+      demoAuto(false); demoPQ('guns', false); demoPQ('armor', false);
+      $('sel-mode').value = 'voyage'; voyage = true; startCampaign();
+      setTimeout(() => { if (demo.on) { demoGo(); clockH = 19.0; setCam('deck'); } }, 1200);
+    },
+    at: [[12, () => { clockH = 21.5; setCam('nest'); }]] },
+  { title: 'Go to sleep', dur: 12, sel: ['#ov-card'],
+    text: 'At night the captain turns in. The officer of the watch keeps her sailing, the night races by — and the carpenters make repairs before morning.',
+    go() { if (clockH < 20) clockH = 21.5; startSleep(); },
+    at: [[8, () => setCam('glass')]] },
+  { title: 'Thank you!', dur: 0, sel: [],
+    text: 'Ships of the Line · 1805 — one HTML file, no install. Pick a navy and give it a try!',
+    go() { $('sel-mode').value = 'battle'; } },
+];
+function demoShow() {
+  const s = DEMO[demo.i];
+  $('demo-step').textContent = 'Demo · ' + (demo.i + 1) + ' of ' + DEMO.length;
+  $('demo-title').textContent = s.title;
+  $('demo-text').textContent = s.text;
+  $('demo-next').textContent = demo.i === DEMO.length - 1 ? 'Finish' : 'Next ▶';
+  $('demo-hold').hidden = !s.dur;
+}
+function demoEnter(i) {
+  demo.i = i; demo.t = 0; demo.done = 0; demo.hold = false; $('demo-hold').textContent = 'Hold';
+  const s = DEMO[i];
+  demoShow();
+  if (s.go) s.go();
+  demoHL(...s.sel);
+}
+function demoTick() {
+  if (!demo.on) return;
+  const now = performance.now(), dt = Math.min(0.25, (now - demo.last) / 1000); demo.last = now;
+  demoPilot(dt);
+  const s = DEMO[demo.i];
+  if (!demo.hold) demo.t += dt;
+  const ev = s.at || [];
+  while (demo.done < ev.length && demo.t >= ev[demo.done][0]) ev[demo.done++][1]();
+  $('demo-prog').style.width = (s.dur ? Math.min(100, demo.t / s.dur * 100) : 100) + '%';
+  const tot = Math.floor((now - demo.start) / 1000);
+  $('demo-clock').textContent = (demo.hold ? 'held · ' : '') + Math.floor(tot / 60) + ':' + String(tot % 60).padStart(2, '0');
+  if (s.dur && demo.t >= s.dur && !demo.hold) demoNext();
+}
+function demoNext() { if (demo.i < DEMO.length - 1) demoEnter(demo.i + 1); else demoStop(); }
+function demoStart() {
+  audio();
+  demo.on = true; demo.last = demo.start = performance.now();
+  $('demo-bar').hidden = false; document.body.classList.add('demo-on');
+  clearInterval(demo.timer); demo.timer = setInterval(demoTick, 100);
+  demoEnter(0);
+}
+function demoStop() {
+  demo.on = false; clearInterval(demo.timer);
+  demoAuto(false); demoHL();
+  $('demo-bar').hidden = true; document.body.classList.remove('demo-on');
+}
+function demoToggleHold() { demo.hold = !demo.hold; $('demo-hold').textContent = demo.hold ? 'Resume' : 'Hold'; }
+$('demo-btn').addEventListener('click', () => { if (demo.on) demoStop(); else demoStart(); });
+$('demo-next').addEventListener('click', demoNext);
+$('demo-end').addEventListener('click', demoStop);
+$('demo-hold').addEventListener('click', demoToggleHold);
+document.addEventListener('keydown', e => {
+  if (!demo.on) return;
+  if (e.key === 'ArrowRight') demoNext();
+  else if (e.key === ' ') demoToggleHold();
+  else if (e.key === 'Escape') demoStop();
+  else return;
+  e.preventDefault(); e.stopImmediatePropagation();
+}, true);
+
 // debug handle for testing
-window.__sail = { get ships() { return ships; }, get player() { return player; }, step, plan, get advice() { return advice; }, setMode: m => { mode = m; }, get time() { return time; }, battle: i => { battleIdx = i; setupBattle(); }, get outcome() { return outcome; } };
+window.__sail = { get ships() { return ships; }, get player() { return player; }, step, plan, get advice() { return advice; }, setMode: m => { mode = m; }, get time() { return time; }, battle: i => { battleIdx = i; setupBattle(); }, get outcome() { return outcome; }, get clock() { return { clockH, day, sleeping }; }, setClock: hr => { clockH = hr; }, setCam, startSleep };
 
 /* ======================= go ======================= */
 nationKey = $('sel-nation').value; enemyKey = $('sel-enemy').value; syncEnemySelect();
 shipKey = $('sel-ship').value; diffKey = $('sel-diff').value; weatherKey = $('sel-weather').value; seaKey = $('sel-sea').value;
+voyage = $('sel-mode').value === 'voyage';
 startCampaign();
 requestAnimationFrame(frame);
 })();
